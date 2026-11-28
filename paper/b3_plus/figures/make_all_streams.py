@@ -88,7 +88,7 @@ def write_tables(rows):
              r"Stream & $K$ & $P_0$ & P3b & P6 & Ours & Cost saved & Labels P3b$\to$ours \\", r"\midrule"]
     for r in rows:
         lines.append(f"{tex_name(r['name'])} & {r['K']} & {r['P0']:.2f} & {r['P3b']:.2f} & "
-                     f"{r['P6']:.2f} & {r['P7s']:.2f} & {r['cost_saving']:+.2f}\\% & "
+                     f"{r['P6']:.2f} & {r['P7s']:.2f} & ${r['cost_saving']:+.2f}$\\% & "
                      f"{r['P3b_lab']:.0f}$\\to${r['P7s_lab']:.0f} \\\\")
     (TABLES / "table1_main.tex").write_text("\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     head = r"Stream & $d$ & $\Delta$ cost & 95\% episode interval & $\Delta$ loss & $\Delta$ query cost & $\Delta$ switch cost \\"
