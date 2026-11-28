@@ -72,6 +72,9 @@ class PlusParams:
     # the budget-paced excess once the deployment decision is settled.
     settled_floor: float = 0.0
     use_hopeless: bool = True  # pre-promotion hopeless gate; see Phase 1d note
+    # Round-5 diagnostic only: True drops the p_min floor in the settled state (q = 0), i.e. stop
+    # buying labels after promotion while the challenger stays ahead. Default keeps the floor.
+    settled_stop: bool = False
     acq_shape: str = "gate_recent"  # Phase 1 selected. "gate_recent" | "gate" | "decay"
     promo_gate: bool = True  # False keeps P3b's crossing rule (used by P7b)
 
@@ -116,6 +119,9 @@ class CertPlus:
         self.t_prom = np.full(n, np.nan)
         self.loss = np.zeros(n)
         self.q_sum = np.zeros(n)
+        # events spent in each gated state (counted at issue time, per seed)
+        self.ev_settled = np.zeros(n, dtype=np.int64)
+        self.ev_hopeless = np.zeros(n, dtype=np.int64)
         self.min_factor = np.full(n, np.inf)  # min of 1 + lam*y over released events
         self.min_grid_factor = np.full(n, np.inf)  # same over margin-grid factors
         self.k = 1 if self.is_p4 else plus.lb_K
@@ -168,6 +174,7 @@ class CertPlus:
         pace = self.rem / np.maximum(rate * h_eff, 1e-9)
         cq_future = cq * np.minimum(self.rem, rate * h_eff * p.pmin)
         lcb_i = ucb_i = gap = r = np.zeros(self.n)
+        settled_now = np.zeros(self.n, dtype=bool)
         if self.acq_dv:
             lcb_i, ucb_i = self.lcb(), self.ucb()
             gap = cs + cq_future - lcb_i * h_eff
@@ -198,6 +205,9 @@ class CertPlus:
                 # be pushed much lower than the hopeless one.
                 settled = (self.dep == 1) & (self.pst < 0)
                 hopeless = hopeless & (self.pst < 0) & pl.use_hopeless
+                settled_now = settled
+                self.ev_settled += settled & (self.rem > 0)
+                self.ev_hopeless += hopeless & (self.dep == 0) & (self.rem > 0)
                 r = np.where(
                     self.dep == 1,
                     np.where(settled, pl.settled_floor, pl.r_max),
@@ -235,6 +245,8 @@ class CertPlus:
                 r = np.where(self.dep == 1, 1.0, r)
             pace = r * pace
         q = np.clip(pace, p.pmin, 1.0)
+        if self.plus.settled_stop:
+            q = np.where(settled_now, 0.0, q)
         q = np.where(self.rem > 0, q, 0.0)
         ask = dis & (u < q)
         x = np.where(ask, (l0t - l1t) / np.where(q > 0, q, 1.0), 0.0)
@@ -323,6 +335,8 @@ class CertPlus:
             "rollbacks": self.rollbacks,
             "t_prom": self.t_prom,
             "q_issued_mean": self.q_issued_mean,
+            "ev_settled": self.ev_settled,
+            "ev_hopeless": self.ev_hopeless,
         }
 
 

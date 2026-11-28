@@ -9,6 +9,7 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{proposition}{Proposition}
 \input{tables/numbers_all}
+\input{tables/numbers_round5}
 
 \title{What Does It Cost to Keep a Certificate? Label-Efficient Sequential Certification for Model
 Switching under Budgeted and Delayed Feedback}
@@ -39,8 +40,11 @@ compared with the same procedure without the gate, it uses \MeanSaving\% fewer l
 \MedSaving\%), and deployment loss, switches and rollbacks are identical for the two procedures on
 every query seed in \NSameEpisodes{} of \NEpisodes{} episodes. Net cost is lower on \NCheaper{} of
 the \NStreams{} datasets (mean \MeanCostChange\%, median \MedCostChange\%); label spend is at most
-10 of the 104 to 483 cost units per episode. The episode-bootstrap interval for the cost
-difference lies below zero on 17 of the 18 datasets with at least five episodes.
+10 of the 104 to 483 cost units per episode. Measured against a variant that buys no labels while
+the decision is settled, keeping the certificate costs the ungated procedure \RVPremUngated{} cost
+units per episode on average, and the gate removes a median \RVPremRemovedMed\% of that premium.
+The saving comes from the post-promotion state on all \NStreams{} datasets, and giving the ungated
+procedure the gate's label count instead raises its cost on \RVMatchBDearer{} of them.
 \end{abstract}
 
 \section{Introduction}
@@ -58,8 +62,9 @@ cannot roll back~\citep{karampatziakis2021offpolicy,balachandran2026discern}, or
 deployed model without a label budget~\citep{podkopaev2022tracking}. We therefore construct
 \textsf{P3b} (Section~\ref{sec:method}), which keeps its certificate alive for rollback under a
 hard budget; on \texttt{spam} it spends most of its labels after the decision. Lowering its budget
-would not remove that spend selectively, because a smaller budget also slows the pre-promotion
-evidence that drives promotion. Cutting post-promotion spend is constrained in three ways: stopping
+does not remove that spend selectively: with the gate's label count as its budget, \textsf{P3b}
+promotes later on every dataset (on \texttt{spam} at event 494 instead of 244) and costs more than
+both the gate and its own full-budget run on \RVMatchBDearer{} of the \NStreams{}. Cutting post-promotion spend is constrained in three ways: stopping
 altogether removes rollback, labels arrive $d$ events late, and a query rule that reacts to the
 evidence must not invalidate the test that the evidence feeds.
 
@@ -82,7 +87,11 @@ identical for the two procedures on every query seed in \NSameEpisodes{} of \NEp
 Measured against label spend the saving is large: on \texttt{metro} the ungated procedure spends
 its full 10 cost units of labels and the gate saves 6.78 of them. Net cost is lower on \NCheaper{}
 of the datasets, by \MeanCostChange\% on average (median \MedCostChange\%). Label spend is at
-most 10 of the 104 to 483 cost units per episode.
+most 10 of the 104 to 483 cost units per episode. The answer to the title's question follows from a
+variant that buys no labels while the decision is settled: relative to it, keeping the certificate
+costs \textsf{P3b} \RVPremUngated{} cost units per episode on average and the gate
+\RVPremOurs{}, so the gate removes a median \RVPremRemovedMed\% of the premium while still buying
+about \RVFloorLabels{} floor-rate labels per episode for monitoring.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -92,8 +101,11 @@ most 10 of the 104 to 483 cost units per episode.
   (Proposition~\ref{prop:validity}).
   \item We evaluate the gate as an ablation of that procedure on \NStreams{} real datasets
   (Section~\ref{sec:results}), decompose every cost difference into loss, query and switch
-  components, and show that on \texttt{spam} and \texttt{rialto} the saving is entirely due to
-  the \textsc{settled} state (Section~\ref{sec:ablation}).
+  components, and show that the saving is due to the \textsc{settled} state on every dataset and
+  that deployment differences come only from rollbacks (Section~\ref{sec:ablation}).
+  \item We price the certificate itself: against buying no labels while settled and against a
+  budget-matched ungated procedure, we measure what keeping rollback capability costs and how
+  much of that cost the gate removes (Section~\ref{sec:premium}).
 \end{itemize}
 
 \section{Related Work}\label{sec:related}
@@ -211,7 +223,8 @@ paced rate for most of the remaining horizon.
 
 \paragraph{Settled-decision acquisition.} The gate changes only $r_t$. Let
 $A_t$ be the recent discounted paired advantage, an exponential average ($\gamma_A=0.97$) of the
-released increments of the current segment, so $A_t<0$ means the deployed model has recently been
+released increments of the current segment, including the zero increments of released events
+that were not queried, so $A_t<0$ means the deployed model has recently been
 ahead. While the incumbent is deployed, we run mirrored e-processes on a grid of margins
 $m\in\{0,0.01,\dots,0.30\}$ for the nulls $\mathbb{E}[\Delta]\ge m$, started at ten staggered offsets 150 events apart and
 tested at $\log(10/\alpha)$; the upper bound $\mathrm{UCB}_t$ is the smallest rejected margin, or
@@ -347,7 +360,8 @@ settled-decision acquisition uses \MeanSaving\% fewer labels than \textsf{P3b} (
 \MedSaving\%, up to \MaxSaving\%), and deployment summaries match in \NSameEpisodes{} of
 \NEpisodes{} episodes and in all episodes of \NSameStreams{} streams. Net cost is lower on
 \NCheaper{} datasets and higher on \NDearer{}, by \MeanCostChange\% on average (median
-\MedCostChange\%).
+\MedCostChange\%). The episode-bootstrap interval for the cost difference lies below zero on 17 of
+the 18 datasets with at least five episodes.
 
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Primary results for every real dataset. Net cost and labels are means per episode.
@@ -382,14 +396,16 @@ mean and median, respectively.}
 \end{figure}
 
 \paragraph{Where the saving comes from.} Appendix~\ref{app:streams} decomposes each cost
-difference. The gate never increases switching cost: the switch-cost difference is zero or
-negative on every stream. On 10 streams the whole saving is query cost. On the other 10 the gate
-buys less evidence and switches less often: switch cost falls on all 10, and deployment loss falls
-on 7 (for example \texttt{air\_Tiantan}, $-1.36$ against a query difference of $-1.76$),
-consistent with some of the ungated procedure's extra labels triggering switches that did not pay
-off. On the remaining 3 (\texttt{air\_Dongsi}, \texttt{air\_Shunyi} and \texttt{elec\_MT\_041})
-loss rises, consistent with either slower reversal detection under floor-rate monitoring
-(Section~\ref{sec:method}) or \textsc{hopeless} delaying a promotion.
+difference, and Table~\ref{tab:mechanism} reports rollbacks and promotion per stream. The gate
+does not change promotion: on every stream the promotion rate agrees within 0.005 and the mean
+promotion event within \RVMaxPromTimeGap{} events. Deployment differences therefore come from
+rollbacks. \textsf{P3b} rolls back on \RVRollbackStreams{} streams, at most \RVMaxRollbacks{}
+times per episode, and these are exactly the 10 streams on which deployment changes; on the other
+10 the whole saving is query cost. With fewer post-promotion labels the gate rolls back less, so
+its switch cost is lower on all 10. Its deployment loss is lower on 7 of them (for example
+\texttt{air\_Tiantan}, $-1.36$ against a query difference of $-1.76$), where the ungated
+procedure's extra rollbacks raised loss, and higher on 3 (\texttt{air\_Dongsi},
+\texttt{air\_Shunyi} and \texttt{elec\_MT\_041}), where they lowered it.
 On \texttt{elec\_MT\_041} the loss increase ($+1.18$) outweighs the query ($-0.65$) and switch
 ($-0.31$) savings, so net cost rises by 0.09\%. Separately, never switching (212.20) is cheaper
 than both certified procedures (228.61 and 228.83) on that stream, and more expensive than both on
@@ -409,6 +425,35 @@ monitoring: it runs one fixed-sample test on 50 labels and never rolls back. The
 the certified procedures therefore concerns deployments that require rollback, which \textsf{P6}
 does not provide.
 
+\subsection{What keeping the certificate costs}\label{sec:premium}
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Every variant against the ungated procedure on all \NStreams{} datasets: dataset-level
+reductions in labels and net cost (positive is better than \textsf{P3b}) and the number of
+datasets on which the variant is cheaper or dearer. The floor variants are compared with
+\textsf{P3b} at the same $p_{\min}$.}
+\label{tab:variants}
+\input{tables/table6_variants}
+\end{table}
+
+To price the certificate we add a variant that buys no labels while the decision is settled: in
+\textsc{settled} its query probability is $0$ rather than $p_{\min}$, so labels issued before the
+state was entered can still be released and restore the full rate, but no new evidence is bought
+while the promoted challenger stays ahead. Its cost difference from a certified procedure is the
+premium that procedure pays for keeping its certificate alive (Table~\ref{tab:variants}). If
+rollback is not required, buying no labels while settled is cheaper than ours on all \NStreams{}
+datasets. The premium is \RVPremUngated{} cost units per episode for \textsf{P3b} and \RVPremOurs{}
+for the gate, averaged over datasets, so the gate removes a median \RVPremRemovedMed\% of it (mean
+\RVPremRemovedMean\%). The remainder is the price of rollback monitoring at the floor rate, about
+\RVFloorLabels{} labels per episode. The one exception is \texttt{elec\_MT\_041}, the stream on
+which the gate is dearer than \textsf{P3b}.
+
+Lowering the ungated procedure's budget does not achieve the same saving. With each episode's
+budget set to the gate's mean label count there, \textsf{P3b} uses \RVMatchBLabMean\% fewer labels
+on average but is dearer than both the gate and its own full-budget run on \RVMatchBDearer{}
+datasets, all but \texttt{elec\_MT\_041} (mean net-cost change \RVMatchBCostMean\% against
+\textsf{P3b}): a uniform budget cut also slows the evidence that drives promotion, which
+comes later on every dataset (on \texttt{metro} at event 357 instead of 146).
+
 \section{Mechanism and Ablations}\label{sec:ablation}
 \begin{table}[!t]\centering\small
 \caption{Ablation on \texttt{spam} and \texttt{rialto} under the primary configuration; $\Delta$ is
@@ -418,12 +463,17 @@ the paired cost difference against \textsf{P3b}.}
 \end{table}
 
 This section isolates which state produces the saving, compares gating acquisition with gating
-promotion, and varies $B$, $c_s$, $d$ and $c_q$. Both \texttt{spam} and \texttt{rialto} promote
-early, so the \textsc{hopeless}-only variant leaves cost unchanged and the saving on these streams
-is entirely due to the \textsc{settled} state (Table~\ref{tab:ablation}). Deployment loss,
-switches and rollbacks match there, so the cost difference is entirely query cost. Cost-aware
-promotion with a declared horizon of 150 events delays a promotion that pays off and costs
-$+127.87$ and $+106.29$ on these streams, whereas gating acquisition leaves the decision intact.
+promotion, and varies $B$, $c_s$, $d$, $c_q$ and $p_{\min}$. On all \NStreams{} datasets the
+\textsc{settled}-only rule matches the full rule (Table~\ref{tab:variants}; mean net-cost saving
+\RVSettledCostMean\% against \RVOursCostMean\%), and the \textsc{hopeless}-only rule changes
+per-stream cost by at most $0.33$ in either direction. \textsc{hopeless} does fire, on 15
+streams and for up to 164 events per episode, but its effect on cost is negligible, so the saving
+is due to the \textsc{settled} state. On \texttt{spam} and \texttt{rialto}
+(Table~\ref{tab:ablation}) deployment loss, switches and rollbacks match, so the cost difference
+is entirely query cost. Cost-aware promotion delays a promotion that pays off: with a declared
+horizon of 150 events it costs $+127.87$ and $+106.29$ on these streams, and with the full
+remaining horizon $+108.79$ on \texttt{spam} and again $+106.29$ on \texttt{rialto}, where it
+never promotes. Gating acquisition leaves the decision intact.
 
 \begin{table}[!htb]\centering\small
 \caption{Sensitivity of the paired cost difference (ours minus \textsf{P3b}) on \texttt{spam},
@@ -456,17 +506,22 @@ Doubling the label delay changes the cost difference to $-6.18$ on \texttt{spam}
 \textsc{settled} withholds queries. The benefit depends on unspent budget that \textsf{P3b} would
 otherwise consume: raising $B$ to $400$ increases the gain on \texttt{spam} and
 \texttt{openml\_ldpa}, but leaves \texttt{rialto} essentially unchanged: its disagreement rate caps
-queries near $165$, so the larger budget does not bind.
+queries near $165$, so the larger budget does not bind. The floor trades monitoring for labels
+across all \NStreams{} datasets (Table~\ref{tab:variants}): against \textsf{P3b} at the same floor,
+the gate saves \RVPminLoCostMean\% of net cost at $p_{\min}=0.02$ and \RVPminHiCostMean\% at
+$p_{\min}=0.10$, against \RVOursCostMean\% at $0.05$.
 
 \section{Limitations}\label{sec:limits}
 Streams within a family are correlated, so stream counts are descriptive rather than independent
 trials. Episodes of one stream are windows of the same series and may be temporally dependent, so
 the episode bootstrap may understate uncertainty; of the streams, \NLowPower{} contribute fewer
-than five episodes and have no interval. The gate's settings ($\gamma_A$, the \textsc{hopeless} multiplier, the margin
-grid and $p_{\min}$) are not varied. Reduced post-promotion monitoring rests on the floor-rate queries and
-can detect a reversal later than \textsf{P3b}. The contribution of the \textsc{hopeless} state is
-not isolated: the ablation streams promote early, and on the remaining streams its effect is not
-separated from that of the \textsc{settled} state. Proposition~\ref{prop:validity} controls the error of each certificate segment; it
+than five episodes and have no interval. The gate's settings were fixed on synthetic development
+regimes, including one in which the challenger's advantage reverses, before the real-data
+evaluation; $\gamma_A$ and the margin grid are not varied here. The value of rollback monitoring is
+not shown on these streams: \textsf{P3b} rolls back at most \RVMaxRollbacks{} times per episode,
+and buying no labels while settled is cheaper on all \NStreams{}. Reduced post-promotion
+monitoring rests on the floor-rate queries and can detect a reversal later than \textsf{P3b}.
+Proposition~\ref{prop:validity} controls the error of each certificate segment; it
 does not bound errors accumulated over a sequence of promotions and rollbacks, each of which
 restarts at the threshold $\log(1/\alpha)$. Matching deployment summaries do not imply identical
 event-by-event actions. The event order of \texttt{openml\_ldpa} is inferred from undocumented
@@ -478,9 +533,11 @@ promotion at event 244; settled-decision acquisition spent 67 with the same depl
 summaries. Across \NStreams{} real datasets the
 gate uses \MeanSaving\% fewer labels (median \MedSaving\%) and lowers net cost on \NCheaper{} of
 them, by \MeanCostChange\% on average (median \MedCostChange\%), while the certificate and its type-I
-error guarantee are retained and rollback monitoring continues at the floor rate $p_{\min}$. The
-saving grows with the label price: in this configuration the gate is cheaper on every dataset once
-a label costs more than about $0.067$.
+error guarantee are retained and rollback monitoring continues at the floor rate $p_{\min}$.
+Keeping the certificate costs the ungated procedure \RVPremUngated{} cost units per episode
+relative to buying no labels while settled, and the gate removes a median \RVPremRemovedMed\% of
+that premium. The saving grows with the label price: in this configuration the gate is cheaper on
+every dataset once a label costs more than about $0.067$.
 
 \bibliography{references}
 \bibliographystyle{tmlr}
@@ -489,4 +546,15 @@ a label costs more than about $0.067$.
 \appendix
 \section{Per-Stream Cost Decomposition}\label{app:streams}
 {\footnotesize\setlength{\tabcolsep}{3pt}\input{tables/table5_streams}}
+
+\section{Rollbacks, Promotion and State Occupancy}\label{app:mechanism}
+\begin{table}[!h]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Per-stream mechanism. Rollbacks are means per episode. Promoted is the promotion rate and
+Promotion event the mean promotion event of \textsf{P3b}, with the gate's value after a slash
+where it differs. \textsc{hopeless} events counts events per episode spent in that state under the
+gate. The last two columns give the cost of buying no labels while settled and of \textsf{P3b} at
+the gate's label count, each minus the gate's cost.}
+\label{tab:mechanism}
+\input{tables/table7_mechanism}
+\end{table}
 \end{document}
