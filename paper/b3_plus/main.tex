@@ -58,7 +58,7 @@ deployed and remains ahead, those labels mainly provide rollback monitoring.
 Existing certified-update procedures either stop querying once the verdict is reached, and so
 cannot roll back~\citep{karampatziakis2021offpolicy,balachandran2026discern}, or monitor a
 deployed model without a label budget~\citep{podkopaev2022tracking}. We therefore construct a
-budgeted certified switching procedure with rollback, \textsf{P3b} (Section~\ref{sec:method}), as
+budgeted certified switching procedure with rollback, \textsf{Ungated} (Section~\ref{sec:method}), as
 the base of the proposed procedure; on \texttt{spam} it spends most of its labels after the
 decision. Cutting post-promotion spend is constrained in three ways: stopping altogether removes
 rollback, labels arrive $d$ events late, and a query rule that reacts to the evidence must not
@@ -77,16 +77,16 @@ propensity, the type-I error bound of each certificate is preserved
 process, its propensity-matched bet cap and the promotion and rollback tests are unchanged, so
 decisions differ only where the purchased evidence differs.
 
-Across \NStreams{} real datasets the gate uses \MeanSaving\% fewer labels than \textsf{P3b}
+Across \NStreams{} real datasets the gate uses \MeanSaving\% fewer labels than \textsf{Ungated}
 (median \MedSaving\%, up to \MaxSaving\%), and deployment loss, switch count and rollback count are
 identical for the two procedures on every query seed in \NSameEpisodes{} of \NEpisodes{} episodes.
 Net cost is lower on \NCheaper{} of the datasets, by \MeanCostChange\% on average (median
-\MedCostChange\%); label spend is at most 10 of \textsf{P3b}'s 104 to 483 cost units per episode,
+\MedCostChange\%); label spend is at most 10 of \textsf{Ungated}'s 104 to 483 cost units per episode,
 and on \texttt{metro} the gate saves 6.78 of those 10. Relative to a variant that buys no labels
 while settled, which is the acquisition behaviour of stop-at-verdict methods, keeping the
-certificate costs \textsf{P3b} \RVPremUngated{} cost units per episode on average and the gate
+certificate costs \textsf{Ungated} \RVPremUngated{} cost units per episode on average and the gate
 \RVPremOurs{}, a median reduction of \RVPremRemovedMed\% (Section~\ref{sec:premium}). Lowering
-\textsf{P3b}'s budget to the gate's label count instead delays promotion on every dataset and
+\textsf{Ungated}'s budget to the gate's label count instead delays promotion on every dataset and
 raises cost on \RVMatchBDearer{} of them.
 
 \paragraph{Contributions.}
@@ -201,12 +201,12 @@ multipliers; the positive propensity floor applies in all states.}
 \end{figure}
 
 \section{Method}\label{sec:method}
-We first state the budgeted certified switching procedure \textsf{P3b}, then show where its budget
+We first state the budgeted certified switching procedure \textsf{Ungated}, then show where its budget
 goes, introduce the gate, and show that the error bound is preserved.
 
-\paragraph{Certified switching.} Let $a$ be the deployed model and $\Delta_s=\ell_a[s]-\ell_{1-a}[s]$
+\paragraph{Certified switching.} Let $a$ be the deployed model and $z_s=\ell_a[s]-\ell_{1-a}[s]$
 the paired advantage of the other model at event $s$. A released label contributes the
-importance-weighted increment $x_s=Q_s\Delta_s/q_s$ to the wealth $W_t=\prod_{s}(1+\lambda_s x_s)$,
+importance-weighted increment $x_s=Q_sz_s/q_s$ to the wealth $W_t=\prod_{s}(1+\lambda_s x_s)$,
 where the product runs over released events of the current segment. The bet is
 $\lambda_s=\mathrm{clip}\bigl(\hat\mu_s/(\hat m_s+\hat\mu^2_s),\,0,\,q_s/2\bigr)$, where
 $\hat\mu_s$ and $\hat m_s$ are discounted ($\gamma_b=0.99$) means of the released increments and
@@ -224,13 +224,13 @@ therefore the same test run against the newly deployed model. Queries follow a b
   \widehat{\text{rate}}_t=\frac{\sum_{s<t}D_s+5}{t-1+20},
 \end{equation}
 where $\mathrm{rem}_t$ is the unspent budget and $\widehat{\text{rate}}_t$ is the disagreement rate
-estimated with a prior rate of $0.25$ worth 20 events. \textsf{P3b}, the ungated procedure, uses
+estimated with a prior rate of $0.25$ worth 20 events. \textsf{Ungated} uses
 $r_t\equiv1$.
 
 \paragraph{Where the budget goes.} In the configuration of Section~\ref{sec:setup}, under
-\textsf{P3b} mean promotion time is event $244$ on
+\textsf{Ungated} mean promotion time is event $244$ on
 \texttt{spam} (over 100 query seeds) and event $425$ on \texttt{rialto} (mean of its 16 episode
-means; median $352$). On both streams \textsf{P3b} promotes under every query seed of every episode, after which querying continues at the
+means; median $352$). On both streams \textsf{Ungated} promotes under every query seed of every episode, after which querying continues at the
 paced rate for most of the remaining horizon.
 
 \paragraph{Settled-decision acquisition.} The gate changes only $r_t$. Let
@@ -238,7 +238,7 @@ $A_t$ be the recent discounted paired advantage, an exponential average ($\gamma
 released increments of the current segment, including the zero increments of released events
 that were not queried, so $A_t<0$ means the deployed model has recently been
 ahead. While the incumbent is deployed, we run mirrored e-processes on a grid of margins
-$m\in\{0,0.01,\dots,0.30\}$ for the nulls $\mathbb{E}[\Delta]\ge m$, started at ten staggered offsets 150 events apart and
+$m\in\{0,0.01,\dots,0.30\}$ for the nulls $\mathbb{E}[z]\ge m$, started at ten staggered offsets 150 events apart and
 tested at $\log(10/\alpha)$; the upper bound $\mathrm{UCB}_t$ is the smallest rejected margin, or
 1 if none is rejected. Two states are gated, the second of which is an optional safeguard whose
 effect on cost is small (Section~\ref{sec:ablation}):
@@ -262,7 +262,7 @@ multiplier of $0$ still queries at $p_{\min}$ because $q_t$ is clipped there, so
 monitoring continues; when $A_t$ turns non-negative, a reversal signal, the full paced rate
 returns. In \textsc{settled}, a disagreement rate $\rho$ gives $p_{\min}\rho$ labels per event in
 expectation, so after a reversal the first floor-rate label arrives after about $1/(p_{\min}\rho)$
-events, 80 for $\rho=0.25$, against about $1/(q_t\rho)$ at \textsf{P3b}'s paced rate $q_t$ (about 10
+events, 80 for $\rho=0.25$, against about $1/(q_t\rho)$ at \textsf{Ungated}'s paced rate $q_t$ (about 10
 events at $q_t=0.4$); both become usable $d$ events later. A single adverse floor-rate label moves
 $A_t$ by about $(1-\gamma_A)/p_{\min}=0.6$ and can restore the full rate on its own, so the expected
 extra delay is about $1/(p_{\min}\rho)-1/(q_t\rho)$ events.
@@ -286,7 +286,7 @@ accumulated. Let $\mathcal{G}_s$ be generated by the losses and query seeds of e
 
 \begin{proposition}\label{prop:validity}
 Fix a segment with deployed model $a$, started at a stopping time $\sigma$. Suppose that under the
-null $H_0$, $\mathbb{E}[\Delta_s\mid\mathcal{G}_{s-1}]\le0$ for every event $s\ge\sigma$, and that
+null $H_0$, $\mathbb{E}[z_s\mid\mathcal{G}_{s-1}]\le0$ for every event $s\ge\sigma$, and that
 $u_s$ is independent of $\mathcal{G}_{s-1}$ and of the losses at $s$. If $q_s$, $\lambda_s$ and
 $r_s$ are $\mathcal{G}_{s-1}$-measurable, $q_s>0$ whenever a label may be requested and
 $0\le\lambda_s\le q_s/2$, then $\Pr_{H_0}\bigl(\exists t:\log W_t\ge\log(1/\alpha)\bigr)\le\alpha$.
@@ -295,8 +295,8 @@ In particular, the bound holds for every predictable choice of the acquisition m
 
 \begin{proof}
 Given $\mathcal{G}_{s-1}$ and the losses at $s$, $\mathbb{E}[Q_s/q_s]=D_s\mathbf{1}\{\mathrm{rem}_s>0\}$,
-and $\Delta_s=0$ when $D_s=0$, so $\mathbb{E}[x_s\mid\mathcal{G}_{s-1}]=\mathbf{1}\{\mathrm{rem}_s>0\}
-\,\mathbb{E}[\Delta_s\mid\mathcal{G}_{s-1}]\le0$. Since $|x_s|\le1/q_s$ and $\lambda_s\le q_s/2$,
+and $z_s=0$ when $D_s=0$, so $\mathbb{E}[x_s\mid\mathcal{G}_{s-1}]=\mathbf{1}\{\mathrm{rem}_s>0\}
+\,\mathbb{E}[z_s\mid\mathcal{G}_{s-1}]\le0$. Since $|x_s|\le1/q_s$ and $\lambda_s\le q_s/2$,
 each factor $1+\lambda_s x_s$ lies in $[1/2,3/2]$, and $\lambda_s\ge0$ is predictable, so the
 product over $s\ge\sigma$ is a non-negative supermartingale with initial value 1. Ville's
 inequality bounds the probability that it ever reaches $1/\alpha$ by $\alpha$; the wealth observed
@@ -305,12 +305,12 @@ predictable.
 \end{proof}
 
 In our replay the losses are fixed and only the query seeds are random, so $H_0$ reduces to
-$\Delta_s\le0$ for every event of the segment; the replay therefore measures cost, while the
+$z_s\le0$ for every event of the segment; the replay therefore measures cost, while the
 type-I guarantee concerns the stochastic-loss model of the proposition. The floor $p_{\min}$ is not needed for validity; it
 keeps the test able to accumulate evidence and keeps rollback monitoring active.
 
 \section{Experimental Setup}\label{sec:setup}
-The experiments ask how many labels and how much net cost the gate saves relative to \textsf{P3b}
+The experiments ask how many labels and how much net cost the gate saves relative to \textsf{Ungated}
 (Section~\ref{sec:results}), where the saving comes from (Sections~\ref{sec:results}
 and~\ref{sec:ablation}), what keeping the certificate costs (Section~\ref{sec:premium}), and how
 the saving depends on $c_q$ and $p_{\min}$ on all datasets and on $B$, $c_s$ and $d$ on three of
@@ -345,18 +345,18 @@ air-quality and demand streams and 96 on the 15-minute electricity meters, one d
 both cases, and 50 on \texttt{spam} and 100 on \texttt{rialto} and \texttt{openml\_ldpa}. The
 \texttt{spam} running example has a single episode and illustrates the mechanism; the evidence is
 the aggregate over all \NStreams{} datasets. We compare settled-decision acquisition
-(ours) with three policies on the same episodes and seeds: $P_0$, which never switches;
-\textsf{P3b}, the ungated certified procedure of Section~\ref{sec:method}, which differs from ours
-only in $r_t$; and \textsf{P6}, which queries disagreements with \textsf{P3b}'s pacing and runs a
+(ours) with three policies on the same episodes and seeds: \textsf{Never}, which never switches;
+\textsf{Ungated}, the ungated certified procedure of Section~\ref{sec:method}, which differs from ours
+only in $r_t$; and \textsf{OneShot}, which queries disagreements with \textsf{Ungated}'s pacing and runs a
 single exact binomial (McNemar) test~\citep{mcnemar1947note} on the first 50 released disagreement
 labels, promoting on rejection and never rolling back. The ablation also includes cost-aware
-promotion (\textsf{P4ref}), which keeps \textsf{P3b}'s acquisition but promotes only when the
+promotion (\textsf{CostAware}), which keeps \textsf{Ungated}'s acquisition but promotes only when the
 certificate fires and a single-offset lower confidence bound on the advantage at level $\alpha$,
 multiplied by a declared persistence horizon of $\min(150,T-t)$ events, is larger than $c_s$.
 
 \paragraph{Aggregation and uncertainty.}
 Policy costs and label counts are averaged over query seeds, then over episodes within a stream.
-The headline results are arithmetic means of the percentage reduction relative to \textsf{P3b},
+The headline results are arithmetic means of the percentage reduction relative to \textsf{Ungated},
 computed separately for each dataset, with equal weight per dataset; medians of the same
 reductions are reported alongside them. We report paired 95\% episode-bootstrap intervals, which
 resample episodes rather than query seeds, using 10,000 resamples when a stream has at least five
@@ -365,7 +365,7 @@ switch count and rollback count agree on every query seed.
 
 \section{Results}\label{sec:results}
 Averaged equally across \NStreams{} datasets,
-settled-decision acquisition uses \MeanSaving\% fewer labels than \textsf{P3b} (median
+settled-decision acquisition uses \MeanSaving\% fewer labels than \textsf{Ungated} (median
 \MedSaving\%, up to \MaxSaving\%), and deployment summaries match in \NSameEpisodes{} of
 \NEpisodes{} episodes and in all episodes of \NSameStreams{} streams. Net cost is lower on
 \NCheaper{} datasets and higher on \NDearer{}, by \MeanCostChange\% on average (median
@@ -373,8 +373,8 @@ settled-decision acquisition uses \MeanSaving\% fewer labels than \textsf{P3b} (
 the 18 datasets with at least five episodes.
 
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Primary results for every real dataset. Net cost and labels are means per episode.
-Positive cost saved means ours is cheaper than \textsf{P3b}. Costs use unrounded records; label
+\caption{Primary results for every real dataset. Net cost and labels are means per episode; the last column gives labels under \textsf{Ungated}$\to$ours.
+Positive cost saved means ours is cheaper than \textsf{Ungated}. Costs use unrounded records; label
 counts are rounded only for display.}
 \label{tab:main}
 \input{tables/table1_main}
@@ -389,7 +389,7 @@ show the dataset-level savings with their mean and median. The largest percentag
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_netcost.pdf}
 \caption{Net cost is \MeanCostChange\% lower on average across \NStreams{} datasets
-(median \MedCostChange\%). Bars show each dataset's percentage reduction relative to \textsf{P3b};
+(median \MedCostChange\%). Bars show each dataset's percentage reduction relative to \textsf{Ungated};
 negative values indicate increased cost. Dashed and dotted lines mark the mean and median,
 respectively. Episode-bootstrap intervals for cost differences are in Appendix~\ref{app:streams}.}
 \label{fig:netcost}
@@ -398,7 +398,7 @@ respectively. Episode-bootstrap intervals for cost differences are in Appendix~\
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_labels.pdf}
 \caption{Settled-decision acquisition uses \MeanSaving\% fewer labels on average
-(median \MedSaving\%). Bars show the share of \textsf{P3b}'s labels saved on each of the
+(median \MedSaving\%). Bars show the share of \textsf{Ungated}'s labels saved on each of the
 \NStreams{} datasets, in the order of Figure~\ref{fig:netcost}. Dashed and dotted lines mark the
 mean and median, respectively.}
 \label{fig:labels}
@@ -409,14 +409,14 @@ decomposes each cost difference, and Table~\ref{tab:mechanism} in Appendix~\ref{
 reports rollbacks, promotion and state occupancy per stream. The gate
 does not change promotion: on every stream the promotion rate agrees within 0.005 and the mean
 promotion event within \RVMaxPromTimeGap{} events. Deployment differences therefore come from
-rollbacks. \textsf{P3b} rolls back on \RVRollbackStreams{} streams, at most \RVMaxRollbacks{}
+rollbacks. \textsf{Ungated} rolls back on \RVRollbackStreams{} streams, at most \RVMaxRollbacks{}
 times per episode, and these are exactly the 10 streams on which deployment changes; on the other
 10 the whole saving is query cost. With fewer post-promotion labels the gate rolls back less, so
 its switch cost is lower on all 10. Its deployment loss is lower on 7 of them (for example
 \texttt{air\_Tiantan}, $-1.36$ against a query difference of $-1.76$), where the ungated
 procedure's extra rollbacks raised loss, and higher on 3 (\texttt{air\_Dongsi},
 \texttt{air\_Shunyi} and \texttt{elec\_MT\_041}), where they lowered it. Across the 10 streams
-the gate's rollback rate falls from \textsf{P3b}'s (for example from 0.134 to 0.001 per episode on
+the gate's rollback rate falls from \textsf{Ungated}'s (for example from 0.134 to 0.001 per episode on
 \texttt{air\_Dongsi}); matching deployment summaries in \NSameEpisodes{} of \NEpisodes{} episodes
 therefore reflect that rollbacks are rare on these streams.
 
@@ -426,14 +426,15 @@ than both certified procedures (228.61 and 228.83) on that stream, and more expe
 the other 19.
 
 \begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
-\caption{Results by source family. Cheaper/equal/dearer compares ours with \textsf{P3b}. Matching
-summaries is the share of episodes with matching deployment summaries. P6 cheaper counts streams
-where \textsf{P6} has lower mean cost than ours.}
+\caption{Results by source family. Labels saved is the median over streams. Cheaper/equal/dearer
+compares ours with \textsf{Ungated}. Matching is the share of episodes with matching
+deployment summaries. The last column counts streams where \textsf{OneShot} has lower mean cost than
+ours.}
 \label{tab:families}
 \input{tables/table4_families}
 \end{table}
 
-Table~\ref{tab:families} breaks the result down by source family. \textsf{P6}, which runs one
+Table~\ref{tab:families} breaks the result down by source family. \textsf{OneShot}, which runs one
 fixed-sample test on 50 labels and never rolls back, is cheaper than ours on \NSixCheaper{}
 streams: \texttt{air\_Tiantan}, \texttt{air\_Shunyi}, \texttt{elec\_MT\_011},
 \texttt{elec\_MT\_027} and \texttt{elec\_MT\_043}, on which the certified procedures promote under
@@ -443,9 +444,9 @@ its lack of monitoring.
 \subsection{What keeping the certificate costs}\label{sec:premium}
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Every variant against the ungated procedure on all \NStreams{} datasets: dataset-level
-reductions in labels and net cost (positive is better than \textsf{P3b}) and the number of
+reductions in labels and net cost (positive is better than \textsf{Ungated}) and the number of
 datasets on which the variant is cheaper or dearer. The floor variants are compared with
-\textsf{P3b} at the same $p_{\min}$.}
+\textsf{Ungated} at the same $p_{\min}$.}
 \label{tab:variants}
 \input{tables/table6_variants}
 \end{table}
@@ -458,11 +459,11 @@ behaviour of stop-at-verdict methods such as gated deployment and DISCERN, adapt
 and delay. Its cost difference from a certified procedure is the premium that procedure pays for
 keeping its certificate alive (Table~\ref{tab:variants}, row ``Stop at verdict''). Without the
 requirement, this variant is the cheapest rule we evaluate, cheaper than ours on all \NStreams{}
-datasets. The premium is \RVPremUngated{} cost units per episode for \textsf{P3b} and \RVPremOurs{}
+datasets. The premium is \RVPremUngated{} cost units per episode for \textsf{Ungated} and \RVPremOurs{}
 for the gate, averaged over datasets, so the gate removes a median \RVPremRemovedMed\% of it (mean
 \RVPremRemovedMean\%). The remainder, about \RVFloorLabels{} floor-rate labels per episode, is the
 price of meeting the requirement. Only on \texttt{elec\_MT\_041} is the gate's premium larger
-than \textsf{P3b}'s (1.30 against 1.08 cost units).
+than \textsf{Ungated}'s (1.30 against 1.08 cost units).
 
 Whether that price pays depends on reversals, which these streams rarely show. Suppose the
 promoted challenger's advantage reverses with probability $\pi$ per episode, after which it loses
@@ -473,17 +474,17 @@ With $\rho=0.25$, $\delta=0.2$, $h=1000$, $d=24$ and the average premium of \RVP
 requires $\pi$ of about 3\% or more.
 
 Lowering the ungated procedure's budget does not achieve the gate's saving. With each episode's
-budget set to the gate's mean label count there, \textsf{P3b} uses \RVMatchBLabMean\% fewer labels
+budget set to the gate's mean label count there, \textsf{Ungated} uses \RVMatchBLabMean\% fewer labels
 on average but is dearer than both the gate and its own full-budget run on \RVMatchBDearer{}
 datasets, all but \texttt{elec\_MT\_041}; its mean net-cost change against full-budget
-\textsf{P3b} is \RVMatchBCostMean\%. A uniform budget cut also slows the evidence that drives
+\textsf{Ungated} is \RVMatchBCostMean\%. A uniform budget cut also slows the evidence that drives
 promotion, which comes later on every dataset (Table~\ref{tab:mechanism}; on \texttt{spam} at
 event 494 instead of 244).
 
 \section{Mechanism and Ablations}\label{sec:ablation}
 \begin{table}[!t]\centering\small
 \caption{Ablation on \texttt{spam} and \texttt{rialto} under the primary configuration; $\Delta$ is
-the paired cost difference against \textsf{P3b}.}
+the paired cost difference against \textsf{Ungated}.}
 \label{tab:ablation}
 \input{tables/table3_ablation}
 \end{table}
@@ -505,7 +506,7 @@ never promotes. On these two streams gating acquisition leaves every decision un
 all \NStreams{} it leaves promotion unchanged.
 
 \begin{table}[!htb]\centering\small
-\caption{Sensitivity of the paired cost difference (ours minus \textsf{P3b}) on \texttt{spam},
+\caption{Sensitivity of the paired cost difference (ours minus \textsf{Ungated}) on \texttt{spam},
 \texttt{rialto} and \texttt{openml\_ldpa}. S0 is the primary configuration; dashes mark a
 configuration not evaluated.}
 \label{tab:sens}
@@ -528,15 +529,15 @@ is $\Delta_{\text{loss}}+\Delta_{\text{switch}}+(c_q/0.05)\,\Delta_{\text{query}
 Appendix~\ref{app:streams}. Only \texttt{elec\_MT\_041} has a positive
 $\Delta_{\text{loss}}+\Delta_{\text{switch}}$ ($+0.87$) against a query saving of $0.65$, so it
 breaks even at $c_q\approx0.067$. At $c_s=5$ and $B=200$ the gate is therefore cheaper than
-\textsf{P3b} on all \NStreams{} datasets for any $c_q$ above that value.
+\textsf{Ungated} on all \NStreams{} datasets for any $c_q$ above that value.
 
 Doubling the label delay changes the cost difference to $-6.18$ on \texttt{spam} and $-4.14$ on
 \texttt{rialto}, consistent with a longer delay leaving fewer post-promotion events in which
-\textsc{settled} withholds queries. The benefit depends on unspent budget that \textsf{P3b} would
+\textsc{settled} withholds queries. The benefit depends on unspent budget that \textsf{Ungated} would
 otherwise consume: raising $B$ to $400$ increases the gain on \texttt{spam} and
 \texttt{openml\_ldpa}, but leaves \texttt{rialto} essentially unchanged: its disagreement rate caps
 queries near $165$, so the larger budget does not bind. Across all \NStreams{} datasets
-(Table~\ref{tab:variants}), lowering the floor increases the saving: against \textsf{P3b} at the
+(Table~\ref{tab:variants}), lowering the floor increases the saving: against \textsf{Ungated} at the
 same floor, the gate saves \RVPminLoCostMean\% of net cost at $p_{\min}=0.02$,
 \RVOursCostMean\% at $0.05$ and \RVPminHiCostMean\% at $0.10$.
 
@@ -549,11 +550,11 @@ streams only.
 
 The gate's settings were fixed on synthetic development regimes, including one in which the
 challenger's advantage reverses, before the real-data evaluation; $\gamma_A$ and the margin grid
-are not varied here. The value of rollback monitoring is not shown on these streams: \textsf{P3b}
+are not varied here. The value of rollback monitoring is not shown on these streams: \textsf{Ungated}
 rolls back at most \RVMaxRollbacks{} times per episode, buying no labels while settled is cheaper
-on all \NStreams{}, and these records do not separate \textsf{P3b}'s loss-raising rollbacks into
+on all \NStreams{}, and these records do not separate \textsf{Ungated}'s loss-raising rollbacks into
 false alarms and transient reversals. Reduced post-promotion monitoring rests on the floor-rate
-queries and can detect a reversal later than \textsf{P3b}.
+queries and can detect a reversal later than \textsf{Ungated}.
 
 Proposition~\ref{prop:validity} controls the error of each certificate segment; it
 does not bound errors accumulated over a sequence of promotions and rollbacks, each of which
@@ -585,9 +586,9 @@ every dataset once a label costs more than about $0.067$.
 \section{Rollbacks, Promotion and State Occupancy}\label{app:mechanism}
 \begin{table}[!h]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Per-stream mechanism, in the order of Table~\ref{tab:main}. Rollbacks are means per
-episode. Promoted is the promotion rate of \textsf{P3b}, with the gate's value after a slash where
-it differs by at least 0.005. Promotion event is the mean promotion event of \textsf{P3b}, which
-the gate matches within \RVMaxPromTimeGap{} events, and of \textsf{P3b} with its budget matched to
+episode. Promoted is the promotion rate of \textsf{Ungated}, with the gate's value after a slash where
+it differs by at least 0.005. Promotion event is the mean promotion event of \textsf{Ungated}, which
+the gate matches within \RVMaxPromTimeGap{} events, and of \textsf{Ungated} with its budget matched to
 the gate's label count. Events in state count events per episode spent in each gated state under
 the gate.}
 \label{tab:mechanism}
@@ -596,8 +597,8 @@ the gate.}
 
 \begin{table}[!h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Per-stream cost differences of the variants, in the order of Table~\ref{tab:main}: the
-\textsc{settled}-only rule minus the full gate, the \textsc{hopeless}-only rule minus \textsf{P3b},
-buying no labels while settled minus the gate, and \textsf{P3b} with a matched budget minus the
+\textsc{settled}-only rule minus the full gate, the \textsc{hopeless}-only rule minus \textsf{Ungated},
+buying no labels while settled minus the gate, and \textsf{Ungated} with a matched budget minus the
 gate.}
 \label{tab:deltas}
 \input{tables/table8_variant_deltas}

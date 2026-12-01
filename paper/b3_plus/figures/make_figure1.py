@@ -50,8 +50,8 @@ def main():
     ax = fig.add_axes([.115,.52,.84,.37])
     events = np.arange(21)*100
     for values, label, color, marker, line in (
-        (incumbent,"Certified procedure (P3b)",P["red_strong"],"s","--"),
-        (ours,"Settled-decision (ours)",P["blue_main"],"o","-"),
+        (incumbent,"Ungated",P["red_strong"],"s","--"),
+        (ours,"Settled-decision acquisition (ours)",P["blue_main"],"o","-"),
     ):
         cumulative = np.r_[0,np.cumsum(values)]
         ax.plot(events,cumulative,label=label,color=color,marker=marker,markevery=4,
@@ -65,26 +65,40 @@ def main():
     ax.set_xlabel("Event");ax.set_ylabel("Cumulative labels")
     ax.legend(loc="lower left",bbox_to_anchor=(0,1.01),ncol=2,fontsize=8.5,
               borderaxespad=0,handlelength=2.8,columnspacing=1.3)
-    fig.text(.025,.96,"(a) Same promotion, lower label spending",fontsize=10,fontweight="bold")
+    fig.text(.025,.96,"(a) Labels bought on spam",fontsize=10,fontweight="bold")
 
-    loop = fig.add_axes([.025,.055,.50,.30]);loop.axis("off")
-    loop.text(0,1.09,"(b) Preserve the decision procedure",fontsize=9,fontweight="bold")
-    for x,text in ((.0,"Issue\nquery + bet"),(.355,"Release\nwait d events"),(.71,"Decide\npromote / rollback")):
-        loop.add_patch(FancyBboxPatch((x,.36),.28,.44,boxstyle="round,pad=.015,rounding_size=.03",
+    loop = fig.add_axes([.02,.03,.53,.36]);loop.axis("off")
+    loop.set_xlim(0,1);loop.set_ylim(0,1)
+    loop.text(.01,.92,"(b) One event of the loop",fontsize=9,fontweight="bold")
+    boxes = ((.02,"Issue","set $q_t$, freeze $\\lambda_t$"),
+             (.36,"Release","label of event $t-d$"),
+             (.70,"Decide","promote / roll back"))
+    for x,head,body in boxes:
+        loop.add_patch(FancyBboxPatch((x,.38),.28,.36,boxstyle="round,pad=0,rounding_size=.03",
                                      fc="white",ec=P["dark"],lw=1.0))
-        loop.text(x+.14,.58,text,ha="center",va="center",fontsize=8)
-    for left in (.29,.645):
-        loop.annotate("",xy=(left+.055,.58),xytext=(left,.58),
-                      arrowprops=dict(arrowstyle="->",lw=1.1,color=P["dark"]))
-    loop.text(.0,.13,"Repeat at each event; act after released feedback.",fontsize=8)
+        loop.text(x+.14,.63,head,ha="center",va="center",fontsize=8.5,fontweight="bold")
+        loop.text(x+.14,.48,body,ha="center",va="center",fontsize=7.5)
+    arrow = dict(arrowstyle="-|>",lw=1.1,color=P["dark"],shrinkA=0,shrinkB=0,mutation_scale=9)
+    for left in (.30,.64):
+        loop.annotate("",xy=(left+.06,.56),xytext=(left,.56),arrowprops=arrow)
+    # return path: Decide back to Issue
+    loop.plot([.84,.84,.16],[.38,.19,.19],color=P["dark"],lw=1.1,solid_joinstyle="miter")
+    loop.annotate("",xy=(.16,.38),xytext=(.16,.188),arrowprops=arrow)
+    loop.text(.50,.14,"next event, $t+1$",ha="center",va="top",fontsize=8)
 
-    states = fig.add_axes([.595,.055,.38,.30]);states.axis("off")
-    states.text(0,1.09,"(c) Attenuate acquisition",fontsize=9,fontweight="bold")
-    for y,state,rate in ((.73,"Settled","0 × pace"),(.48,"Hopeless","¼ × pace"),(.23,"Otherwise","1 × pace")):
+    states = fig.add_axes([.60,.03,.375,.36]);states.axis("off")
+    states.set_xlim(0,1);states.set_ylim(0,1)
+    states.text(0,.92,"(c) Acquisition multiplier $r_t$",fontsize=9,fontweight="bold")
+    for y,state,detail,rate in (
+        (.70,"SETTLED","challenger deployed and ahead","0"),
+        (.47,"HOPELESS","promotion cannot repay $c_s$","0.25"),
+        (.24,"Otherwise","paced rate","1"),
+    ):
         states.text(0,y,state,fontsize=8.5,va="center")
-        states.text(.98,y,rate,fontsize=8.5,ha="right",va="center",fontweight="bold")
-    states.text(0,-.02,"Positive query floor in every state",fontsize=8)
-    fig.savefig(HERE / "fig1_method.pdf",facecolor="white")
+        states.text(0,y-.095,detail,fontsize=7.5,va="center",color=P["grey"])
+        states.text(1,y-.04,rate,fontsize=9.5,ha="right",va="center",fontweight="bold")
+    states.text(0,.01,"Every state keeps $q_t \\geq p_{\\min}$",fontsize=8)
+    fig.savefig(HERE / "fig1_method.pdf",facecolor="white",metadata={"CreationDate":None})
     fig.savefig(HERE / "fig1_method.png",dpi=300,facecolor="white")
     plt.close(fig)
 

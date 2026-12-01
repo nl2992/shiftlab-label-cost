@@ -17,7 +17,7 @@ PALETTE = {
 def apply_style(font_size: float = 8.5, axes_linewidth: float = 0.9) -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],  # matplotlib finds no bold face in Helvetica.ttc
         "font.size": font_size,
         "axes.titlesize": font_size + 0.5,
         "axes.labelsize": font_size,

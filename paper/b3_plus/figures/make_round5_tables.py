@@ -60,7 +60,7 @@ def main():
         ("P7s_settled", r"\textsc{settled} only", "P3b"),
         ("P7s_hopeless", r"\textsc{hopeless} only", "P3b"),
         ("P7s_stop", "Stop at verdict (no floor while settled)", "P3b"),
-        ("P3b_matchB", "Ungated, budget matched to ours", "P3b"),
+        ("P3b_matchB", r"\textsf{Ungated}, budget matched to ours", "P3b"),
         ("P7s_pmin0.02", r"Ours, $p_{\min}=0.02$", "P3b_pmin0.02"),
         ("P7s_pmin0.1", r"Ours, $p_{\min}=0.10$", "P3b_pmin0.1"),
     ]
@@ -163,12 +163,12 @@ def main():
         "& \\multicolumn{2}{c}{Rollbacks} & & \\multicolumn{2}{c}{Promotion event} & "
         "\\multicolumn{2}{c}{Events in state} \\\\\n"
         "\\cmidrule(lr){2-3}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}\n"
-        "Stream & P3b & Ours & Promoted & P3b & Matched $B$ & \\textsc{settled} & \\textsc{hopeless} "
+        "Stream & \\textsf{Ungated} & Ours & Promoted & \\textsf{Ungated} & Matched $B$ & \\textsc{settled} & \\textsc{hopeless} "
         "\\\\\n\\midrule\n" + "\n".join(mrows) + "\n\\bottomrule\n\\end{tabular}\n"
     )
     (TAB / "table8_variant_deltas.tex").write_text(
         "\\begin{tabular}{lrrrr}\n\\toprule\n"
-        "Stream & \\textsc{settled} only $-$ ours & \\textsc{hopeless} only $-$ P3b & "
+        "Stream & \\textsc{settled} only $-$ ours & \\textsc{hopeless} only $-$ \\textsf{Ungated} & "
         "Stop $-$ ours & Matched $B$ $-$ ours \\\\\n\\midrule\n"
         + "\n".join(vrows) + "\n\\bottomrule\n\\end{tabular}\n"
     )

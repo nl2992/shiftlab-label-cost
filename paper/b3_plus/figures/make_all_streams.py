@@ -73,7 +73,7 @@ def tex_name(name):
 
 def write_tables(rows):
     lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
-             r"Family & Streams & Episodes & Median labels saved & Cheaper / equal / dearer & Matching summaries & P6 cheaper \\", r"\midrule"]
+             r"Family & Streams & Episodes & Labels saved & Cheaper / equal / dearer & Matching & \textsf{OneShot} cheaper \\", r"\midrule"]
     for fam in (*FAMILIES, "All"):
         group = [r for r in rows if fam in ("All", r["family"])]
         win, tie, loss = counts(group)
@@ -85,7 +85,7 @@ def write_tables(rows):
                      f"{100*same:.0f}\\% & {p6} \\\\")
     (TABLES / "table4_families.tex").write_text("\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     lines = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
-             r"Stream & $K$ & $P_0$ & P3b & P6 & Ours & Cost saved & Labels P3b$\to$ours \\", r"\midrule"]
+             r"Stream & $K$ & \textsf{Never} & \textsf{Ungated} & \textsf{OneShot} & Ours & Cost saved & Labels \\", r"\midrule"]
     for r in rows:
         lines.append(f"{tex_name(r['name'])} & {r['K']} & {r['P0']:.2f} & {r['P3b']:.2f} & "
                      f"{r['P6']:.2f} & {r['P7s']:.2f} & ${r['cost_saving']:+.2f}$\\% & "
@@ -93,7 +93,7 @@ def write_tables(rows):
     (TABLES / "table1_main.tex").write_text("\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n")
     head = r"Stream & $d$ & $\Delta$ cost & 95\% episode interval & $\Delta$ loss & $\Delta$ query cost & $\Delta$ switch cost \\"
     lines = [r"\begin{longtable}{lrrrrrr}",
-             r"\caption{Per-stream differences (ours minus P3b). Intervals use 10,000 paired episode-bootstrap resamples; dashes indicate fewer than five episodes.}\label{tab:streams}\\",
+             r"\caption{Per-stream differences (ours minus \textsf{Ungated}). Intervals use 10,000 paired episode-bootstrap resamples; dashes indicate fewer than five episodes.}\label{tab:streams}\\",
              r"\toprule", head, r"\midrule", r"\endfirsthead", r"\toprule", head,
              r"\midrule", r"\endhead", r"\bottomrule", r"\endlastfoot"]
     for r in rows:
@@ -129,7 +129,7 @@ def write_numbers(rows):
     (TABLES / "table0_summary.tex").write_text(
         "\n".join([
             r"\begin{tabular}{lrr}", r"\toprule",
-            r"Metric relative to P3b & Mean & Median \\", r"\midrule",
+            r"Metric relative to \textsf{Ungated} & Mean & Median \\", r"\midrule",
             f"Net cost saved & {numbers['MeanCostChange']}\\% & {numbers['MedCostChange']}\\% \\\\",
             f"Labels saved & {numbers['MeanSaving']}\\% & {numbers['MedSaving']}\\% \\\\",
             r"\bottomrule", r"\end{tabular}", ""
@@ -151,7 +151,7 @@ def write_details():
     lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
              r"& \multicolumn{2}{c}{spam ($K=1$)} & \multicolumn{2}{c}{rialto ($K=16$)} \\",
              r"Variant & Cost & $\Delta$ & Cost & $\Delta$ \\", r"\midrule"]
-    variants = (("P3b", "Ungated certified switching (P3b)"), ("P4ref", "Cost-aware promotion"),
+    variants = (("P3b", r"\textsf{Ungated}"), ("P4ref", r"Cost-aware promotion (\textsf{CostAware})"),
                 ("P7b", r"Acquisition: \textsc{hopeless} only"),
                 ("P7s", r"Acquisition: both states"))
     eps = {n: records(base / "ablation" / f"{n}__S0__h2000.jsonl") for n in cases}
@@ -189,7 +189,7 @@ def write_details():
 
 def save_figure(fig, name):
     """Vector paper asset and 300-dpi preview, following figures4papers conventions."""
-    fig.savefig(HERE / f"{name}.pdf", facecolor="white")
+    fig.savefig(HERE / f"{name}.pdf", facecolor="white", metadata={"CreationDate": None})
     fig.savefig(HERE / f"{name}.png", dpi=300, facecolor="white")
     plt.close(fig)
 
@@ -197,8 +197,8 @@ def save_figure(fig, name):
 def draw(rows):
     apply_style(9, axes_linewidth=1.2)
     blue, dark, grey = P["blue_main"], P["dark"], P["grey"]
-    for key, xlabel, name in (("cost_saving", "Net cost saved relative to P3b (%)", "fig2_netcost"),
-                              ("saving", "Labels saved relative to P3b (%)", "fig3_labels")):
+    for key, xlabel, name in (("cost_saving", "Net cost saved relative to Ungated (%)", "fig2_netcost"),
+                              ("saving", "Labels saved relative to Ungated (%)", "fig3_labels")):
         fig, ax = plt.subplots(figsize=(6.5, 4.7))
         values = np.array([r[key] * (100 if key == "saving" else 1) for r in rows])
         mean, median = float(values.mean()), float(np.median(values))
@@ -211,9 +211,9 @@ def draw(rows):
         ax.set_yticks(range(len(rows)), [r["name"] for r in rows], fontsize=8.5)
         ax.invert_yaxis()
         ax.axvline(0, color=dark, lw=1.1, zorder=2)
-        ax.axvline(mean, color=dark, lw=1.35, ls="--", zorder=4,
+        ax.axvline(mean, color=dark, lw=1.35, ls="--", zorder=2,
                    label=f"Mean {mean:.2f}%" if key == "cost_saving" else f"Mean {mean:.0f}%")
-        ax.axvline(median, color=grey, lw=1.5, ls=":", zorder=4,
+        ax.axvline(median, color=grey, lw=1.5, ls=":", zorder=2,
                    label=f"Median {median:.2f}%" if key == "cost_saving" else f"Median {median:.0f}%")
         ax.legend(loc="lower left", bbox_to_anchor=(0, 1.015), ncol=2, fontsize=9,
                   borderaxespad=0, handlelength=2.4, columnspacing=1.8)
@@ -222,13 +222,16 @@ def draw(rows):
         ax.xaxis.grid(True, color="#E6E6E6", lw=.5)
         ax.tick_params(axis="y", length=0)
         ax.set_ylim(len(rows)-.4, -.7)
-        ax.set_xlim(-.45 if key == "cost_saving" else 0, 6.05 if key == "cost_saving" else 86)
+        ax.set_xlim(-.3 if key == "cost_saving" else 0, 5.4 if key == "cost_saving" else 80)
         for i, value in enumerate(values):
             label = f"{value:.2f}" if key == "cost_saving" else f"{value:.0f}"
-            ax.text(max(0, value) + (.07 if key == "cost_saving" else 1.2), i, label,
-                    va="center", fontsize=8.5, color=dark, zorder=5,
-                    bbox=dict(facecolor="white", edgecolor="none", pad=.15))
-        fig.subplots_adjust(left=.245, right=.985, bottom=.12, top=.9)
+            # values sit in a column right of the axes, clear of the mean and median lines
+            ax.text(1.07, i, label.replace("-", "\u2212"), transform=ax.get_yaxis_transform(),
+                    ha="right", va="center", fontsize=8.5, color=dark)
+        ax.text(1.07, -.95, "Saved (%)", transform=ax.get_yaxis_transform(), ha="right", va="bottom",
+                fontsize=8.5, color=grey)
+        ax.spines["left"].set_visible(False)
+        fig.subplots_adjust(left=.22, right=.91, bottom=.12, top=.9)
         save_figure(fig, name)
 
     # Headline aggregates and the full dataset distribution share the same zero baseline.
@@ -249,7 +252,7 @@ def draw(rows):
                    facecolors="white", edgecolors=dark, linewidths=.8, zorder=4)
         ax.axhline(0, color=dark, lw=.9)
         ax.set_xticks([0,1,2.25], ["Mean", "Median", "20 datasets"])
-        ax.set_ylabel("Saving relative to P3b (%)")
+        ax.set_ylabel("Saving relative to Ungated (%)")
         ax.set_title(title, loc="left", fontsize=10, fontweight="bold", pad=10)
         ax.set_xlim(-.6,2.7)
         ax.set_ylim(-.35 if key == "cost_saving" else 0,
