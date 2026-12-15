@@ -518,7 +518,18 @@ before any result, and ran a development and a confirmation split, the latter on
 code. Five streams are five clusters, and the reversals are synthetic, so nothing here estimates
 how often real deployments reverse.
 
-Detection is weak for every arm. At the moderate cell ($\varphi=0.8$, onset 50\%) no arm detects the
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_reversal_detection.pdf}
+\caption{Detection of a controlled reversal after promotion (confirmation split; the legend's
+``Ungated (P3b)'' is \textsf{Ungated} and ``Settled gate (P7s)'' is \textsf{Ours}; the fork with global
+alpha is a diagnostic). (a) Fraction of runs in which the reversal is detected before the episode
+ends, per stream, for a moderate reversal at 50\% onset; no arm reaches the 80\% target. (b) Detection
+averaged over streams for a full reversal against onset.}
+\label{fig:reversal}
+\end{figure}
+
+Figure~\ref{fig:reversal} shows that detection is weak for every arm. At the moderate cell ($\varphi=0.8$, onset 50\%) no arm detects the
 reversal in 80\% of runs; the ungated procedure detects it in 41 to 44\% on the three streams with
 the best power, \textsf{Ours} in 37, 37 and 7\%. \textsf{Ours} detects less than \textsf{Ungated} on all five
 streams (pooled difference $-0.11$) and more than a constant query rate of 0.05 on all five
