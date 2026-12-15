@@ -91,6 +91,14 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 - [x] F7 (paper pass and manual code pass of the core diffs done; no independent reviewer; reversal harness not line-reviewed) Adversarial review pass (code-review skill on the branch diff, plus a read of the paper for unsupported claims).
 - [ ] F8 BLOCKED U4: declarations and submission.
 
+### G. Method improvement against DISCERN (user decision 2026-12-15: "Improve method first")
+Rules for G: candidates are chosen and tuned on the DEV split (even episodes) of the 20 retained streams only, with leave-one-family-out checks; the confirm split and any D-confirmation data are never used to choose a variant. At most 3 candidate variants are pre-registered before any confirm-split run. The 7 families are shared with development, so an in-repo win is development evidence and the paper must say so; D remains the independent test.
+- [ ] G1 Diagnose where P7s loses to DISCERN-literal (labels 107 vs 79 at the same ~0.7 switches): pre- vs post-promotion label spend (`sota/g1_label_diagnostic.py`, dev split).
+- [ ] G2 Pre-register at most 3 candidate changes from G1 (`sota/G_PREREGISTRATION.md`), including the harm cost and the reversal-detection cost so a variant cannot win by dropping monitoring.
+- [ ] G3 Run candidates on dev only (net cost, C6b harm, reversal cost); keep only those that do not lose reversal detection.
+- [ ] G4 One confirm-split run of the surviving candidate(s) against the same comparators (C6 rule unchanged); report as negative if the gate is still not met.
+- [ ] G5 Update paper claims to whatever G4 shows (method section, Table tab:published, abstract).
+
 ## Log
 
 - 2026-12-14 0.1: branch and venv created; baseline 257 passed, 32 skipped.
