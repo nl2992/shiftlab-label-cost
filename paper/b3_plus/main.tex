@@ -514,6 +514,22 @@ These figures describe this benchmark and a synthetic harm scenario, not a popul
 deployments. The pre-registered requirement that \textsf{Ours} beat the strongest primary
 comparator was not met.
 
+\paragraph{A faster-acquisition variant.}
+Because the label budget is paced over the whole remaining horizon, \textsf{Ours} switches later
+than DISCERN as printed, which asks on every disagreement. Cutting labels after promotion explains
+little of the gap (on the development split it closes 1.9 of 8.3 cost units, at DISCERN's label
+count). We therefore pre-registered three variants that spread the remaining budget over at most
+$H\in\{500,200,1\}$ steps (a change to label spend only; the propensity stays predictable and at
+least $p_{\min}$, so Proposition~\ref{prop:validity} is untouched), chose among them on the
+development split by a rule fixed in advance (lower net cost, harm at most 2 units worse, and
+moderate-reversal detection at most 0.05 lower), and ran the winner ($H=200$) once on the
+confirmation split. It is cheaper than \textsf{Ours} by $3.3$ [1.0, 12.4] but not cheaper than
+DISCERN as printed ($+2.7$ [$-3.8$, $+8.5$] confirmation-split difference, one dataset won and
+seven lost), so the requirement above is still not met, and it buys more labels (128 against 83).
+On the development split its harm was $+7.6$ against $+6.9$, and its moderate-reversal detection did
+not fall. The three variants and the reversal checks used the development split of the same seven
+families, so this is a development-family result, not independent confirmation.
+
 \subsection{When monitoring after promotion pays}\label{sec:reversal}
 The streams above rarely reverse, so they cannot show what rollback monitoring is worth. We
 therefore built semi-synthetic reversals from the real paired-loss streams of five datasets (the
