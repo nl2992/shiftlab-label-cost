@@ -1,0 +1,26 @@
+# F3: final prior-art audit (searched 2026-12-15)
+
+Method: nine web searches in standard mode, then every arXiv identifier cited below was opened on arxiv.org and its title, authors and date read. "Abstract only" means I read the abstract page and search snippets, **not the paper**; every novelty judgement on such an item is provisional and must be checked against the full text before the paper rewrite (F6) states anything about it. The plan's list of "eight topics" is in the original plan text, which is not in the repository; I used the eight below, chosen from what the paper claims. If the plan's list differs, this audit needs a re-pass over the missing topics.
+
+## Topic map
+| # | Topic | Closest prior work found | Verification |
+|---|---|---|---|
+| 1 | Label only disagreements, stop when the verdict is settled | DISCERN (arXiv:2609.17560 v2, Balachandran, Jul 2026, revised 9 Dec 2026) | algorithm read in C2; strongest comparator in C6 |
+| 2 | Gated deployment / confidence-sequence promotion of a candidate policy | Karampatziakis, Mineiro, Ramdas, Off-policy Confidence Sequences, ICML 2021 (arXiv:2102.09540) | abstract + search; implemented as `gated_deployment` |
+| 3 | Active choice of which instances to label when comparing two models | Sawade, Landwehr, Scheffer, NeurIPS 2012 (stated: for 0-1 loss and two models the optimal sampler equals uniform sampling on disagreements, matching A^2 and IWAL) | paper text extracted earlier; credit required |
+| 4 | Active, anytime-valid inference under a label budget | Xu, Karampatziakis, Mineiro, arXiv:2406.10490 (NeurIPS 2024); Li et al., Active Sequential Two-Sample Testing, arXiv:2301.12616 | abstract only |
+| 5 | Anytime-valid sequential decisions on model updates with a labelling design | **Zhou, Optimal Labelling Designs for Sequential Decisions on Language Model Updates (SOLD), arXiv:2611.29416, 22 Nov 2026**: labels one item at a time, corrects the estimate with a judge, stops when evidence is conclusive, error bound at any stopping time | abstract only; new to this repository |
+| 6 | Repeated promotion with validity across candidates, cost-aware e-process | **Benhamou, PROMOTE, arXiv:2611.03384 (2 Nov 2026)**: each candidate gets predictable testing wealth at birth, cost-aware e-process, lifetime allocations summing to at most one bound the probability of ever promoting a null rule; **Guo, Evidence-Gated Research, arXiv:2610.01751 (1 Oct 2026)**: anytime-valid adoption gate for a moving incumbent | abstracts only; both new to this repository |
+| 7 | Monitoring a deployed model for harm, with delayed labels | Podkopaev and Ramdas, Tracking the risk of a deployed model, ICLR 2022 (arXiv:2110.06177); Lindon and Kallus, delayed outcomes, arXiv:2603.25971; Farran, PITMonitor, arXiv:2603.13156 | abstracts only |
+| 8 | Cost-aware retrain-or-keep and champion-challenger switching | Regol et al., When to retrain a machine learning model, ICML 2025 (arXiv:2505.14903); Digalakis, Pérignon, Saurin, The Challenger, arXiv:2512.18390; Katz, arXiv:2604.06438 | abstracts only |
+Also named in search snippets but **not verified** (no identifier found): a McNemar-style anytime-valid commit gate for self-evolving agents ("Shawn, 2026", cited in DISCERN's related work). Do not cite until located.
+
+## What this changes in the paper's claims
+1. **"Stop buying labels once settled" is DISCERN's idea**, and the printed DISCERN is cheaper than P7s here (C6). The paper may claim only: an economic and certified-switching setting (switch cost, budget, delay, repeated promotion and rollback) in which a settled-decision gate is evaluated, and that P7s beats gated deployment and never switching but not DISCERN as printed.
+2. **Disagreement-gated acquisition** for two models is Sawade 2012 (and A^2/IWAL); five 2020s acquisition rules collapse to it. Not a contribution.
+3. **Per-segment restart versus global alpha.** PROMOTE's lifetime-allocation argument (allocations sum to at most one, weighted Ville) is the same union-bound logic as our A1 theorem. A1 is therefore a restatement of a known technique in a model-update setting, not a new theorem; the paper should say so and cite it, once the full text confirms the correspondence.
+4. **SOLD** is the closest paper on "anytime-valid sequential decisions on model updates with a labelling design". It differs in using an LLM judge, a three-way verdict with a tolerance, and (apparently) a one-shot decision rather than repeated switching with a switch cost, but that difference must be confirmed by reading it. Until then the paper cannot claim to be the first anytime-valid sequential model-update decision procedure.
+5. **What may still be distinctive** (provisional): a cost model that includes a switch cost and delay together with a hard label budget; repeated promotion and rollback with segment restarts and the measured reversal economics (B7/B8); the explicit finding that the benchmark favours eager switching and the harm control (C6b, pending). None of these is established as novel against the abstract-only items.
+
+## Required before F6
+Read in full: DISCERN v2 (done for Algorithm 1 only), SOLD, PROMOTE, EGR, Podkopaev and Ramdas; locate the "Shawn 2026" commit-gate paper; write one related-work paragraph per topic with exact differences.
