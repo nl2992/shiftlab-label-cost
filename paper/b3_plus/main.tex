@@ -508,6 +508,37 @@ These figures describe this benchmark and a synthetic harm scenario, not a popul
 deployments. The pre-registered requirement that \textsf{Ours} beat the strongest primary
 comparator was not met.
 
+\subsection{When monitoring after promotion pays}\label{sec:reversal}
+The streams above rarely reverse, so they cannot show what rollback monitoring is worth. We
+therefore built semi-synthetic reversals from the real paired-loss streams of five datasets (the
+challenger's losses are swapped with the incumbent's on a fraction $\varphi\in\{0.65,0.8,1\}$ of
+events from an onset at 20, 50 or 75\% of the episode), froze the protocol and its decision tree
+before any result, and ran a development and a confirmation split, the latter once with unchanged
+code. Five streams are five clusters, and the reversals are synthetic, so nothing here estimates
+how often real deployments reverse.
+
+Detection is weak for every arm. At the moderate cell ($\varphi=0.8$, onset 50\%) no arm detects the
+reversal in 80\% of runs; the ungated procedure detects it in 41 to 44\% on the three streams with
+the best power, \textsf{Ours} in 37, 37 and 7\%. \textsf{Ours} detects less than \textsf{Ungated} on all five
+streams (pooled difference $-0.11$) and more than a constant query rate of 0.05 on all five
+($+0.16$), whose detection is at most 4\%; the state-dependent pacing, not the floor, carries the
+detection. Monitoring pays only when the reversal is strong and early: a finite break-even
+reversal probability exists on 4 of 5 streams for a full swap at onset 20\%, on 2 to 3 for a full
+swap at 50\%, and essentially never for late onsets or weak swaps. The sign of the net value agrees
+between the two splits in 41 of 45 cells, but the break-even probabilities moved by a factor of 2
+to 5 (for example 0.03 to 0.17 on \texttt{rialto}), so we report ranges, roughly 5 to 50\%
+depending on the stream, and no single figure.
+
+End to end against \textsf{Ungated}, \textsf{Ours} saves 4.5 cost units per episode when nothing
+reverses (cheaper on 5 of 5 streams), is about even under a moderate reversal ($-0.5$), and costs
+4.9 more under a full reversal at 50\% onset and 11.5 more at 20\% onset. Stopping at the verdict
+is cheapest without reversal (6.8 below \textsf{Ours}) and costs 40.6 more than \textsf{Ours} under a full
+reversal at 20\% onset. Our recommendation is therefore conditional: stop at the verdict if
+reversals are unlikely, late or mild; keep a certificate alive, with \textsf{Ungated}-style pacing if
+detection matters more than label cost, if a strong early reversal has probability above the range
+above. \textsf{Ours} is a cost-saving point whose price is weaker rollback power, not a method that
+keeps monitoring as effective as the ungated one. The sensitivity of these results to the label delay was not run.
+
 \subsection{What keeping the certificate costs}\label{sec:premium}
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Every variant against the ungated procedure on all \NStreams{} datasets: dataset-level
