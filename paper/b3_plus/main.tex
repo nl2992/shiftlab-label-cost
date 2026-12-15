@@ -521,7 +521,7 @@ Detection is weak for every arm. At the moderate cell ($\varphi=0.8$, onset 50\%
 reversal in 80\% of runs; the ungated procedure detects it in 41 to 44\% on the three streams with
 the best power, \textsf{Ours} in 37, 37 and 7\%. \textsf{Ours} detects less than \textsf{Ungated} on all five
 streams (pooled difference $-0.11$) and more than a constant query rate of 0.05 on all five
-($+0.16$), whose detection is at most 4\%; the state-dependent pacing, not the floor, carries the
+($+0.16$), whose detection is at most 4\% at the moderate cell; the state-dependent pacing, not the floor, carries the
 detection. Monitoring pays only when the reversal is strong and early: a finite break-even
 reversal probability exists on 4 of 5 streams for a full swap at onset 20\%, on 2 to 3 for a full
 swap at 50\%, and essentially never for late onsets or weak swaps. The sign of the net value agrees
@@ -532,8 +532,8 @@ depending on the stream, and no single figure.
 End to end against \textsf{Ungated}, \textsf{Ours} saves 4.5 cost units per episode when nothing
 reverses (cheaper on 5 of 5 streams), is about even under a moderate reversal ($-0.5$), and costs
 4.9 more under a full reversal at 50\% onset and 11.5 more at 20\% onset. Stopping at the verdict
-is cheapest without reversal (6.8 below \textsf{Ours}) and costs 40.6 more than \textsf{Ours} under a full
-reversal at 20\% onset. Our recommendation is therefore conditional: stop at the verdict if
+is cheapest without reversal (6.8 below \textsf{Ungated}, 2.4 below \textsf{Ours}) and costs 40.6 more than
+\textsf{Ungated} (29.2 more than \textsf{Ours}) under a full reversal at 20\% onset. Our recommendation is therefore conditional: stop at the verdict if
 reversals are unlikely, late or mild; keep a certificate alive, with \textsf{Ungated}-style pacing if
 detection matters more than label cost, if a strong early reversal has probability above the range
 above. \textsf{Ours} is a cost-saving point whose price is weaker rollback power, not a method that
