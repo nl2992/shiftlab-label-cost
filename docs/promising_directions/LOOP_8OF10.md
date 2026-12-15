@@ -41,7 +41,7 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 - [x] 0.1 Branch `research/label-cost-8of10` from `f334da80`; `.venv` built; baseline tests green.
 - [x] 0.2 Freeze the 20-dataset result set (record SHA-256 of the result files and loss caches in `docs/promising_directions/FREEZE_8OF10.json`).
 - [x] 0.3 Reconcile P7s spec vs implementation: `B3_PLUS_METHOD.md` vs `b3_plus_policy.py` vs `paper/b3_plus/main.tex`. Write the discrepancy list; fix docs (not results).
-- [ ] 0.4 Claim-to-evidence register: for each headline number (37% mean, 30% median, 1.43%, 0.95%, 19/20, 275/307, 4.50, 78%, P6 cheaper on 5, "no labels while settled cheaper on 20") record the source file and a re-derivation. Flag any mismatch.
+- [x] 0.4 Claim-to-evidence register: for each headline number (37% mean, 30% median, 1.43%, 0.95%, 19/20, 275/307, 4.50, 78%, P6 cheaper on 5, "no labels while settled cheaper on 20") record the source file and a re-derivation. Flag any mismatch.
 - [ ] 0.5 Provenance audit: list runs with `git_dirty: true` and placeholder paths.
 
 ### A. Global validity (P0)
@@ -95,3 +95,4 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 - 2026-12-14 0.1: branch and venv created; baseline 257 passed, 32 skipped.
 - 2026-12-14 0.2: froze 56 files under results/b3_plus (20 loss npz, results.json, summaries) in FREEZE_8OF10.json. Side finding for 0.5: provenance.json runs record git_head 0c09daed with git_dirty=true and '/<local-path>' placeholders (confirmed). No insight beyond that.
 - 2026-12-14 0.3: spec described P7 not P7s; wrote SPEC_RECONCILIATION_8OF10.md (7 discrepancies, all doc-side) and added section 6 to B3_PLUS_METHOD.md. Insight: P7s switches use only thr=log(1/alpha) (econ False; lb_thr gates acquisition only), and self.seg is a start time not a counter, so A2 needs a new switch counter. Answers A0 in part.
+- 2026-12-14 0.4: CLAIM_REGISTER_8OF10.md. All headline numbers reproduce from raw records. Insights: 37% is stream-weighted (episode-pooled 31.4%); stop-at-verdict beats P7s on net cost in 20/20 real streams (so B decides the economic claim); 0.22 is cost units, not percent. NBeatNever, NLowPower, CIs not yet re-derived (deferred to F5).
