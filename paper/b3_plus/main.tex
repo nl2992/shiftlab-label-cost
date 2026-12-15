@@ -34,7 +34,7 @@ procedure promotes the challenger at event~244 of 2000 on average and then spend
 200-label budget. We propose \emph{settled-decision acquisition}, which attenuates the paced query
 rate while the promoted challenger remains ahead. The construction of the evidence process, the
 promotion threshold and the rollback test are unchanged, so the type-I error bound of each
-certificate is preserved, and a positive query floor keeps a reversal detectable. On \NStreams{}
+certificate is preserved, and a positive query floor keeps a reversal detectable in principle (measured detection is weaker than \textsf{Ungated}'s, Section~\ref{sec:reversal}). On \NStreams{}
 real datasets (\NEpisodes{} episodes), settled-decision acquisition uses \MeanSaving\% fewer labels
 than the ungated procedure (median \MedSaving\%), deployment loss, switches and rollbacks are
 identical on every query seed in \NSameEpisodes{} of \NEpisodes{} episodes, and net cost is lower
@@ -73,7 +73,7 @@ multiplies the paced query probability by an acquisition multiplier $r_t$. The m
 in a post-promotion \textsc{settled} state, when the recent paired advantage still favours the
 deployed challenger, and $0.25$ in an optional pre-promotion \textsc{hopeless} state, when even an
 upper confidence bound on the challenger's advantage cannot repay the switching cost. A positive
-query floor keeps a reversal detectable, which answers the first constraint. The multiplier is
+query floor keeps a reversal detectable in principle, which answers the first constraint; Section~\ref{sec:reversal} measures how weak that detection is. The multiplier is
 computed only from labels released before each event, so it stays predictable under any fixed
 delay $d$, which answers the second, and because it enters only through that predictable
 propensity, the type-I error bound of each certificate is preserved
@@ -152,8 +152,9 @@ related decisions, and we have read their abstracts only. \citet{zhou2026sold} c
 single prompt to label, with a judge-corrected estimate, and stop when an anytime-valid test of a
 language-model update is conclusive. \citet{benhamou2026promote} give each candidate a share of
 testing wealth whose lifetime allocations sum to at most one, which bounds the probability of ever
-promoting a null rule; this is the union-bound argument behind our global-allocation schedule
-(Section~\ref{sec:limits}), which we therefore do not present as new. \citet{guo2026evidence}
+promoting a null rule; this is the standard union-bound argument that would give our procedure episode-level control
+with segment thresholds $\log(1/\alpha_j)$, $\sum_j\alpha_j\le\alpha$; we do not use it by default
+(Section~\ref{sec:limits}) and do not claim it as new. \citet{guo2026evidence}
 gate the adoption of a challenger over a moving incumbent. None of them is evaluated with a switching
 cost, label delay and a hard label budget together.
 
@@ -648,7 +649,7 @@ streams only.
 
 The gate's settings were fixed on synthetic development regimes, including one in which the
 challenger's advantage reverses, before the real-data evaluation; $\gamma_A$ and the margin grid
-are not varied here. The value of rollback monitoring is not shown on these streams: \textsf{Ungated}
+are not varied here. The value of rollback monitoring is not shown on these real streams (Section~\ref{sec:reversal} uses semi-synthetic reversals): \textsf{Ungated}
 rolls back at most \RVMaxRollbacks{} times per episode, buying no labels while settled is cheaper
 on all \NStreams{}, and these records do not separate \textsf{Ungated}'s loss-raising rollbacks into
 false alarms and transient reversals. Reduced post-promotion monitoring rests on the floor-rate
@@ -675,7 +676,7 @@ promotion at event 244; settled-decision acquisition spends 67 with the same dep
 summaries. Across \NStreams{} real datasets the
 gate uses \MeanSaving\% fewer labels (median \MedSaving\%) and lowers net cost on \NCheaper{} of
 them, by \MeanCostChange\% on average (median \MedCostChange\%), while the certificate and its type-I
-error guarantee are retained and rollback monitoring continues at the floor rate $p_{\min}$.
+error guarantee are retained, and rollback monitoring continues at the floor rate $p_{\min}$ with weaker detection than \textsf{Ungated} (Section~\ref{sec:reversal}).
 Keeping the certificate costs the ungated procedure \RVPremUngated{} cost units per episode
 relative to buying no labels while settled, and the gate removes a median \RVPremRemovedMed\% of
 that premium. The saving grows with the label price: in this configuration the gate is cheaper on
