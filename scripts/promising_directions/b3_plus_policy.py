@@ -24,6 +24,19 @@ B1_PATH = ROOT / "scripts/promising_directions/b1_certified_switching.py"
 B1_COMMIT = "041bc26"
 B1_SHA256 = "7565a647f3bb3f940d4fbd2a948597b9ffe42ef0485550a771d137e7930baebd"
 VARIANTS = ("P7", "P7a", "P7b", "P7c", "P7s", "P7sp", "P4ref")
+ALPHA_SCHEDULES = ("per_segment", "basel", "harmonic")
+
+
+def segment_alpha(schedule: str, alpha: float, j) -> np.ndarray | float:
+    """Level spent on segment ``j`` (1-based, scalar or array). Sums over j to at most ``alpha``."""
+    if schedule == "per_segment":
+        return alpha
+    j = np.asarray(j, dtype=float)
+    if schedule == "basel":
+        return 6.0 * alpha / (math.pi**2 * j**2)
+    if schedule == "harmonic":
+        return alpha / (j * (j + 1.0))
+    raise ValueError(schedule)
 UCB_TRIVIAL = 1.0  # |D| <= 1, so this is the bound when no margin null is rejected
 
 
@@ -77,6 +90,10 @@ class PlusParams:
     settled_stop: bool = False
     acq_shape: str = "gate_recent"  # Phase 1 selected. "gate_recent" | "gate" | "decay"
     promo_gate: bool = True  # False keeps P3b's crossing rule (used by P7b)
+    # Switch-threshold schedule over segments. "per_segment" (default) is the published rule: every
+    # segment restarts at log(1/alpha). "basel" and "harmonic" spend alpha across segments so that
+    # P(any false switch in the episode) <= alpha; see docs/promising_directions/GLOBAL_ALPHA_SPENDING.md.
+    alpha_schedule: str = "per_segment"  # "per_segment" | "basel" | "harmonic"
 
 
 class CertPlus:
@@ -100,6 +117,8 @@ class CertPlus:
     def __init__(self, n, budget, cs, cq, p, plus: PlusParams, trace=False):
         if plus.variant not in VARIANTS:
             raise ValueError(plus.variant)
+        if plus.alpha_schedule not in ALPHA_SCHEDULES:
+            raise ValueError(plus.alpha_schedule)
         self.n, self.budget, self.cs, self.cq, self.p, self.plus = n, budget, cs, cq, p, plus
         v = plus.variant
         self.econ = v in ("P7", "P7a", "P7c", "P7sp") and plus.promo_gate
@@ -139,6 +158,12 @@ class CertPlus:
             if trace
             else None
         )
+
+    def switch_threshold(self):
+        """log(1/alpha_j) for the current segment j = switches + 1 (scalar for per_segment)."""
+        if self.plus.alpha_schedule == "per_segment":
+            return self.thr
+        return -np.log(segment_alpha(self.plus.alpha_schedule, self.p.alpha, self.switches + 1))
 
     # ------------------------------------------------------------------ bounds
     def lcb(self) -> np.ndarray:
@@ -288,7 +313,7 @@ class CertPlus:
             self.min_grid_factor = np.minimum(self.min_grid_factor, gmin)
         self.xbuf[slot], self.lbuf[slot], self.lubuf[slot] = x, lam, lu
         # ---- decide (effective from t + 1)
-        cand_ev = self.logw >= self.thr
+        cand_ev = self.logw >= self.switch_threshold()
         lcb_d = self.lcb() if (self.econ or self.is_p4) else lcb_i
         if self.is_p4:
             ok = lcb_d * min(p.hazard_mean, p.T - 1 - t) > cs
