@@ -1,0 +1,15 @@
+{
+ "run": "c6b_swapped_roles",
+ "git_head": "f597e808e11d7cc35eaa93cf8f375843d33a897f",
+ "git_dirty": false,
+ "command": "python scripts/promising_directions/sota/run_p7s_comparisons.py --swap-roles --workers 7 --out docs/promising_directions/sota/runs/c6b.jsonl",
+ "files_sha256": {
+  "scripts/promising_directions/sota/run_p7s_comparisons.py": "76d2f80a34840c6a0caf54a2ecb15a96c1a73ae85057edf8591be767960bdc96",
+  "scripts/promising_directions/sota/common_evaluator.py": "1b1434c9da843d14b4379577505e3dd615f998e10b0c579f7c4dd8b20a81af1c",
+  "scripts/promising_directions/sota/run_vs_sota.py": "89ff66919fa675f1ec1638e897f6535431befc22927cf96f3632f91ecdae3ae3",
+  "scripts/promising_directions/sota/competitors/certificate_stops.py": "f6937e111ab7c42a26162ddd00b60a9c21a4f1ff4a4be17e2fdd04b3cbf2ed6d",
+  "docs/promising_directions/sota/C6B_PREREGISTRATION.md": "366fdf291551bca05d5d1b5dc0faa9109f317494cad6ebe950e1a430f48bef8f"
+ },
+ "python": "3.12.2",
+ "started_utc": "2026-12-15T08:07:24+00:00"
+}
