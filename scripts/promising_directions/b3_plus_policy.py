@@ -24,7 +24,8 @@ B1_PATH = ROOT / "scripts/promising_directions/b1_certified_switching.py"
 B1_COMMIT = "041bc26"
 B1_SHA256 = "7565a647f3bb3f940d4fbd2a948597b9ffe42ef0485550a771d137e7930baebd"
 VARIANTS = ("P7", "P7a", "P7b", "P7c", "P7s", "P7sp", "P4ref")
-ALPHA_SCHEDULES = ("per_segment", "basel", "harmonic")
+ALPHA_SCHEDULES = ("per_segment", "basel", "harmonic", "fork_basel")
+POST_MODES = ("native", "stop", "fixed", "full")
 
 
 def segment_alpha(schedule: str, alpha: float, j) -> np.ndarray | float:
@@ -36,6 +37,10 @@ def segment_alpha(schedule: str, alpha: float, j) -> np.ndarray | float:
         return 6.0 * alpha / (math.pi**2 * j**2)
     if schedule == "harmonic":
         return alpha / (j * (j + 1.0))
+    if schedule == "fork_basel":
+        # Diagnostic only (reversal protocol): segment 1 keeps alpha, later segments spend Basel.
+        # The sum can exceed alpha, so this is NOT an episode-level guarantee.
+        return np.where(j <= 1, alpha, 6.0 * alpha / (math.pi**2 * j**2))
     raise ValueError(schedule)
 UCB_TRIVIAL = 1.0  # |D| <= 1, so this is the bound when no margin null is rejected
 
@@ -93,7 +98,12 @@ class PlusParams:
     # Switch-threshold schedule over segments. "per_segment" (default) is the published rule: every
     # segment restarts at log(1/alpha). "basel" and "harmonic" spend alpha across segments so that
     # P(any false switch in the episode) <= alpha; see docs/promising_directions/GLOBAL_ALPHA_SPENDING.md.
-    alpha_schedule: str = "per_segment"  # "per_segment" | "basel" | "harmonic"
+    alpha_schedule: str = "per_segment"  # "per_segment" | "basel" | "harmonic" | "fork_basel"
+    # Reversal-protocol arms (docs/promising_directions/reversal/REVERSAL_PROTOCOL.md). Applies only
+    # while deployed on the challenger. "native" leaves the acquisition rule untouched; "stop" buys no
+    # labels; "fixed" asks with constant propensity ``post_floor``; "full" asks with propensity 1.
+    post_mode: str = "native"  # "native" | "stop" | "fixed" | "full"
+    post_floor: float = 0.0
 
 
 class CertPlus:
@@ -119,6 +129,10 @@ class CertPlus:
             raise ValueError(plus.variant)
         if plus.alpha_schedule not in ALPHA_SCHEDULES:
             raise ValueError(plus.alpha_schedule)
+        if plus.post_mode not in POST_MODES:
+            raise ValueError(plus.post_mode)
+        if not 0.0 <= plus.post_floor <= 1.0:
+            raise ValueError(plus.post_floor)
         self.n, self.budget, self.cs, self.cq, self.p, self.plus = n, budget, cs, cq, p, plus
         v = plus.variant
         self.econ = v in ("P7", "P7a", "P7c", "P7sp") and plus.promo_gate
@@ -272,6 +286,10 @@ class CertPlus:
         q = np.clip(pace, p.pmin, 1.0)
         if self.plus.settled_stop:
             q = np.where(settled_now, 0.0, q)
+        if pl.post_mode != "native":
+            post = self.dep == 1
+            override = {"stop": 0.0, "fixed": pl.post_floor, "full": 1.0}[pl.post_mode]
+            q = np.where(post, override, q)
         q = np.where(self.rem > 0, q, 0.0)
         ask = dis & (u < q)
         x = np.where(ask, (l0t - l1t) / np.where(q > 0, q, 1.0), 0.0)
