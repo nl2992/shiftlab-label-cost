@@ -44,3 +44,34 @@ Premium = extra cost of the arm over stop-at-verdict in the no-reversal control.
 ## Consequence for the plan (not yet a decision)
 
 By the plan's conditional tree this is the "yes, only under high reversal risk" branch, with an extra twist: the headline P7s is a cheaper but weaker insurance than P3b, and its advantage is confined to low reversal probability. Whether a risk-adaptive floor (Workstream E) is justified depends on the confirmation run; E0 should wait for it.
+
+## B6: break-even frontier (development split)
+
+Figures (development split, regenerated from the confirmation analysis before use in the paper): `figures_dev/fig_reversal_detection`,
+`fig_monitoring_frontier`, `fig_detection_delay` (pdf and png), made by `paper/b3_plus/figures/make_reversal_figures.py`. Axes covered:
+reversal probability (through `pi*`), severity (swap fraction), onset (remaining horizon), label price (0.0125 to 0.2 per label, re-priced from stored loss, labels
+and switches), monitoring floor (fixed-floor arms). **Not covered: delay.** Only native delays were run; the 24/50/100 override on `air_Dingling` and `rialto` listed as
+secondary in the protocol has not been run and stays open.
+
+**Stability across source families (cost 0.05; streams with a finite break-even, of 5; identical counts for P3b and P7s unless noted).**
+
+| onset | swap 0.65 | swap 0.80 | swap 1.00 |
+|---|---|---|---|
+| 20% | 1 | 3 | 4 |
+| 50% | 0 | 1 | 3 (P7s: 3, but only 1 at or below 0.5) |
+| 75% | 0 | 0 | 1 |
+
+The frontier is therefore stable across families only for strong, early reversals. For the moderate, mid-horizon case of the primary comparison, only one stream
+(`bike_hour`) shows a positive value, so the plan's success criterion "stable across multiple source families" is **not met** at moderate severity.
+
+**Label price.** `pi*` scales roughly linearly with the label price. Example, full reversal at onset 50%, `bike_hour` (P3b / P7s): 0.02 / 0.01 at 0.0125 per label,
+0.09 / 0.03 at 0.05, 0.35 / 0.15 at 0.20. `rialto`, full reversal at 20%: 0.03 / 0.01 at 0.0125; 0.12 / 0.03 at 0.05; 0.47 / 0.21 at 0.20. A weaker reversal on `openml_ldpa`
+(swap 0.8, onset 20%) is price-sensitive in a way that reverses the ranking: 0.41 / 0.39 at 0.05, 0.65 / 0.90 at 0.10, never at 0.20 for either.
+
+**Uncertainty (episode bootstrap, dev).** Strong early reversal: `bike_hour` P7s `V_rev` 178 (interval 65 to 235) against premium 2.2 (1.9 to 2.5), `pi*` 0.012; `rialto` P7s `V_rev` 27 (15 to 37), premium 0.9, `pi*` 0.032;
+`openml_ldpa` P7s `V_rev` 35 (11 to 62), premium 3.7 (2.1 to 6.0), `pi*` 0.097. No bootstrap resample produced "never" in these cells. These intervals resample 3 to 15 episodes per stream and describe
+the development episodes only.
+
+**Reading for the paper's claim.** The honest positive statement is conditional: *when a reversal is strong and early, a settled-decision gate with a floor pays for itself
+at reversal probabilities of about 1 to 10% in three of five source families; for moderate or late reversals, it generally does not pay, and stopping at the verdict is cheaper.* The
+statement "the floor keeps rollback monitoring alive" is true only in the weak sense that detection is possible; its probability is often under 20% within the horizon.
