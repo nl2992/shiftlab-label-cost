@@ -33,3 +33,19 @@ Take **1, 3, 5 and 7** as the primary new families (four domains, none from our 
 
 ## What D2 will do once you answer
 Chronological splits fixed before any analysis, frozen models trained on the earlier window only, hashed per-event loss arrays, a frozen manifest (source URL, licence, SHA-256, split dates), and the locked comparison and reversal protocols applied once, unchanged.
+
+---
+## Decision and verification update (2026-12-15)
+
+**User decision (U1, part 1):** use all four primary families: Gas Sensor Array Drift, Airlines delay, Insects, NSL-KDD. Licence sign-off and download authorisation are still open. What I could check from the source pages (reading only, nothing saved):
+
+| Family | Licence found | Where the data sits | Size | Open problems |
+|---|---|---|---|---|
+| Gas Sensor Array Drift (UCI 270) | CC BY 4.0, stated on the UCI page; DOI 10.24432/C5MK6M | `https://archive.ics.uci.edu/static/public/270/data.csv` (HTTP 200) | not reported by the server; 13,910 rows (UCI) | six gas classes, so a binary task must be defined before looking at any loss; batch order is the drift order |
+| Airlines (OpenML 1169) | OpenML labels it "Public"; the original on-time data is a US government release, to be confirmed before publishing derived losses | `https://openml.org/data/v1/download/66526/airlines.arff` | 19,168,157 bytes, 539,383 rows, 8 features, target Delay | only day-of-week and departure time are time features, so the row order must be shown to be chronological before it counts as a drift stream |
+| Insects (Souza et al., Data Min. Knowl. Discov. 2020) | CC BY 4.0, stated on the host page | Google Drive folder linked from `https://sites.google.com/view/uspdsrepository` | not listed; 52k to 905k events per stream | the exact files are not enumerated here; I need to open the Drive folder to list them, and its drift is lab-induced, not natural |
+| NSL-KDD | **no licence statement found** on the UNB page I read | the UNB page showed no direct file links | n/a | the data has a train and a test file, not a timestamped stream, so a chronological incumbent/challenger replay is not natural; the KDD lineage has known quality issues |
+
+**Concerns I want you to see before downloads.** (a) NSL-KDD fits the criteria worst: no licence statement and no time order. I would swap it for a stream with a real time axis (for example CIC-IDS2017, captured by day; its licence is also unverified) unless you prefer to keep it as a "train-to-test shift" case labelled as such. (b) Airlines may need a chronology check first. (c) Both claims above are from the pages, not from reading the data.
+
+**Download request (needs your explicit yes, per file):** (1) UCI `data.csv` for dataset 270, size not reported, expected tens of MB; (2) OpenML `airlines.arff`, 19,168,157 bytes. Insects and NSL-KDD wait on the file lists and on your NSL-KDD decision. Files would go to a new empty directory outside the repository, with SHA-256 recorded in the D2 manifest; raw data stays out of git.
