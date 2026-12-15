@@ -138,6 +138,7 @@ def run_dataset(
     delay,
     with_controls,
     label_mode="zeros",
+    ep_offset=0,
 ):
     """Returns {policy: (K, n_seeds) net cost}, per-episode diagnostics, and any validation gripes."""
     K, T = losses.shape[0], losses.shape[1]
@@ -145,13 +146,14 @@ def run_dataset(
     diag: dict[str, dict[str, np.ndarray]] = {}
     problems: list[str] = []
     for ep in range(K):
+        gep = ep + ep_offset  # global episode index: seeds are keyed on it, so single-episode calls stay distinct
         for si in range(n_seeds):
             # the stream is paired across policies within an (episode, seed)
             preds, labels = build_stream(
-                losses[ep], label_mode, np.random.default_rng([SEED_BASE, ep, si, 7])
+                losses[ep], label_mode, np.random.default_rng([SEED_BASE, gep, si, 7])
             )
             for pol in build_suite(
-                T, budget, cs, cq, alpha, eps, p_min, delay, ep, si, with_controls=with_controls
+                T, budget, cs, cq, alpha, eps, p_min, delay, gep, si, with_controls=with_controls
             ):
                 res = run_episode(
                     pol,
