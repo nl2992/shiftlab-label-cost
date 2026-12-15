@@ -104,6 +104,11 @@ class PlusParams:
     # labels; "fixed" asks with constant propensity ``post_floor``; "full" asks with propensity 1.
     post_mode: str = "native"  # "native" | "stop" | "fixed" | "full"
     post_floor: float = 0.0
+    # Workstream G (docs/promising_directions/sota/G_PREREGISTRATION.md). None keeps the published pacer
+    # (budget spread over the remaining horizon). A number H spreads the remaining budget over at most H
+    # steps, so labels are bought faster early. The propensity stays predictable and q >= p_min, so the
+    # validity argument (frozen q, lam <= q/2) is unchanged; only the cost side moves.
+    pace_horizon: float | None = None
 
 
 class CertPlus:
@@ -210,7 +215,8 @@ class CertPlus:
         # ---- issue: q_t and lam_t use only state released by t - delay - 1
         rate = (ndis + p.prior_rate * p.prior_w) / (t + p.prior_w)
         h_eff = p.T - t
-        pace = self.rem / np.maximum(rate * h_eff, 1e-9)
+        h_pace = h_eff if pl.pace_horizon is None else np.minimum(h_eff, pl.pace_horizon)
+        pace = self.rem / np.maximum(rate * h_pace, 1e-9)
         cq_future = cq * np.minimum(self.rem, rate * h_eff * p.pmin)
         lcb_i = ucb_i = gap = r = np.zeros(self.n)
         settled_now = np.zeros(self.n, dtype=bool)
