@@ -12,3 +12,11 @@
 
 ## Still to do
 Insects file list (Google Drive folder), CIC-IDS2017 licence/file check (user approved replacing NSL-KDD), then D2: splits, frozen models (recipe to be taken from the sibling pipeline), hashed loss streams.
+
+## Source checks for the two remaining families (2026-12-15, pages only, nothing downloaded)
+
+**CIC-IDS2017** (replaces NSL-KDD). Capture period 9 a.m. Mon 3 July to 5 p.m. Fri 7 July 2017, five days; Monday is benign only, attacks (brute force FTP/SSH, DoS, Heartbleed, web attack, infiltration, botnet, DDoS) run Tuesday to Friday, so there is a real, dated order and a day-by-day change in traffic mix. Terms on the UNB page: labelled flows and `MachineLearningCSV.zip` are "publicly available for researchers" and the authors ask for citation (Sharafaldin, Habibi Lashkari, Ghorbani, ICISSP 2018). **No open licence is stated**, so publishing derived per-event losses is not covered by a stated licence; the raw data must stay out of the repository either way. **Blocker:** the download point (`cicresearch.ca/CICDataset/CIC-IDS-2017/`) is a form asking for name, email, organisation, job title and country. I will not fill in personal details for you; you would need to submit that form yourself (or give me a file you have already downloaded).
+
+**Insects** (Souza et al., Data Mining and Knowledge Discovery 34, 2020, doi 10.1007/s10618-020-00698-5). The host site states CC BY 4.0. The Google Drive folder it links to showed a single item, `USP DS Repository.zip`, which bundles the repository's datasets; its size is not shown and the Drive page does not allow me to list the contents without downloading. Needs your authorisation to download that one archive (size unknown, possibly large) or for you to place it locally.
+
+State: Gas Sensor is ready for D2. Insects waits on a download authorisation; CIC-IDS2017 waits on you submitting the form. Without both, only one new family is available, so the plan's minimum of three new families cannot be met yet. Backups with no personal-data form: NYC TLC taxi trip records and Wild-Time.
