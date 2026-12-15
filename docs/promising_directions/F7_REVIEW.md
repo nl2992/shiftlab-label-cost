@@ -22,3 +22,10 @@ Scope of this pass: a line-by-line read of the paper's Problem, Method, Validity
 - Related-work statements about SOLD, PROMOTE and Evidence-Gated Research rest on abstracts.
 - Delay-override sensitivity never run.
 - The code-review pass over the branch diff (scripts and tests) has not been done.
+
+## Code pass over the branch diff (2026-12-15, manual, no subagents; 18 script files, ~1,470 added lines)
+Read in full: `b3_plus_policy.py` changes, `certificate_stops.py` (DiscernLiteralStop), `run_vs_sota.py` (ep_offset). Skimmed for obvious defects: the runners and analysers added for B, C and F.
+- `b3_plus_policy.py`: the new `post_mode` override is applied before the bet cap, so `lam <= q/2` uses the issued propensity (validity preserved for the "fixed", "stop" and "full" arms); `stop` gives q = 0 and a unit wealth factor. `switch_threshold` reads `switches` before the decision increments it, so the threshold is the one for the segment being tested; `per_segment` returns the unchanged `self.thr` (default behaviour bit-identical, confirmed by the F2 rerun). `fork_basel` is labelled diagnostic and its sum can exceed alpha; it is never used for a guarantee.
+- `DiscernLiteralStop`: with every disagreement labelled at propensity 1 the increments lie in [-1, 1], so c = 1 is a valid bound; zeroing increments after the budget is spent is a predictable q = 0 and keeps the supermartingale valid. It is "adapted" only in the budget cap.
+- `ep_offset`: default 0 leaves seeds unchanged; non-zero keys the seed on the global episode index (verified equal to the full-array run).
+- No defect found. Not done: line-by-line review of the reversal harness and the analysis scripts, a linter run, or an independent reviewer.
