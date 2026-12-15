@@ -21,5 +21,13 @@
   "pandas": "3.1.2",
   "scikit-learn": "1.10.0"
  },
- "started_utc": "2026-12-15T03:28:12+00:00"
+ "started_utc": "2026-12-15T03:28:12+00:00",
+ "finished_utc": "2026-12-15T04:05:53+00:00",
+ "outputs_sha256": {
+  "docs/promising_directions/reversal/runs/dev.jsonl": "643edd7d85377f6016b56f910796aeb3acd018d7ef182bb742dc2bd1bd791a72",
+  "docs/promising_directions/reversal/REVERSAL_RESULTS_dev.json": "2800891d2fcbb29d12155754d823eefc721910c5adfc79ec1f0ca5d2a4f23c01",
+  "scripts/promising_directions/reversal_analysis.py": "782677fa581e44277ccaf990e15ef69d0cc440be77cae15aeb487351098dca3e"
+ },
+ "episodes": 43,
+ "analysis_command": "python scripts/promising_directions/reversal_analysis.py docs/promising_directions/reversal/runs/dev.jsonl --out docs/promising_directions/reversal/REVERSAL_RESULTS_dev.json"
 }
