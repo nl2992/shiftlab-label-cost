@@ -179,3 +179,56 @@ def test_ucb_bounds_true_mean_on_null_and_is_trivial_without_evidence():
     assert ucb[0].max() == b3p.UCB_TRIVIAL
     assert ucb[-1].min() <= 0.0  # E[D] = -0.2 < 0 is certified in some seeds
     assert (ucb[ucb < b3p.UCB_TRIVIAL] >= 0).all()
+
+
+# ---- global alpha spending (loop item A2) ----------------------------------------------------
+
+
+@pytest.mark.parametrize("variant", ["P7s", "P3b_like_P7b"])
+def test_per_segment_schedule_is_bit_identical_to_default(variant):
+    v = "P7b" if variant == "P3b_like_P7b" else variant
+    p = b1.Params(T=500)
+    l0, l1, u = regime_stream(1, p, 40, seed=5)
+    a, _ = run(l0, l1, u, 100, p, (v,))
+    pls = [b3p.PlusParams(variant=v, alpha_schedule="per_segment")]
+    b = b3p.run_plus_policies(l0, l1, u, 100, CS, CQ, p, pls)
+    for k in a[v]:
+        assert np.array_equal(a[v][k], b[v][k], equal_nan=True), k
+
+
+def test_segment_alpha_sums_to_at_most_alpha():
+    for sched in ("basel", "harmonic"):
+        j = np.arange(1, 200001)
+        assert b3p.segment_alpha(sched, 0.05, j).sum() <= 0.05 + 1e-12
+    assert b3p.segment_alpha("basel", 0.05, 1) == pytest.approx(0.05 * 6 / np.pi**2)
+    assert b3p.segment_alpha("harmonic", 0.05, 1) == pytest.approx(0.025)
+    assert b3p.segment_alpha("per_segment", 0.05, 7) == 0.05
+
+
+def test_threshold_follows_switch_count_per_seed():
+    p = b1.Params(T=50)
+    pl = b3p.PlusParams(variant="P7s", alpha_schedule="basel")
+    cert = b3p.CertPlus(3, 100, CS, CQ, p, pl)
+    cert.switches = np.array([0, 1, 4])
+    expected = -np.log(0.05 * 6 / np.pi**2 / np.array([1.0, 4.0, 25.0]))
+    assert np.allclose(cert.switch_threshold(), expected)
+
+
+def test_global_schedule_never_switches_earlier_than_per_segment():
+    # Thresholds are weakly higher for every segment, so on identical streams the first
+    # promotion cannot come earlier (the first segment is identical up to the threshold).
+    p = b1.Params(T=2000, tau=0)
+    s = stream("W1", p, n=40)
+    a, _ = run(s["l0"], s["l1"], s["u"], 200, p, ("P7s",))
+    pls = [b3p.PlusParams(variant="P7s", alpha_schedule="basel")]
+    g = b3p.run_plus_policies(s["l0"], s["l1"], s["u"], 200, CS, CQ, p, pls)
+    ta, tg = a["P7s"]["t_prom"], g["P7s"]["t_prom"]
+    both = ~np.isnan(ta) & ~np.isnan(tg)
+    assert both.any()
+    assert (tg[both] >= ta[both]).all()
+
+
+def test_unknown_schedule_rejected():
+    p = b1.Params(T=50)
+    with pytest.raises(ValueError):
+        b3p.CertPlus(2, 10, CS, CQ, p, b3p.PlusParams(variant="P7s", alpha_schedule="nope"))
