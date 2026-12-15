@@ -390,3 +390,17 @@ def test_constructor_validation():
         PrPlEBCS(0.05, lam_max=1.0)
     with pytest.raises(ValueError):
         MopeLowerCS(0.05, 1.0)
+
+
+def test_discern_literal_labels_every_disagreement_with_unit_weight_until_budget():
+    from certificate_stops import DiscernLiteralStop
+
+    from simulator import Event
+
+    rng = np.random.default_rng(0)
+    pol = DiscernLiteralStop(100, 5, 0.05, 0.0, rng=rng)
+    assert pol.c == 1.0 and pol.acq.propensity(3, 5, True) == 1.0
+    assert pol.acq.propensity(3, 5, False) == 0.0 and pol.acq.propensity(3, 0, True) == 0.0
+    ev = Event(event_id=0, t=0, horizon=100, model_predictions=np.array([0, 1]))
+    req = pol.request_labels(ev, 5)
+    assert req.requested and req.probability == 1.0

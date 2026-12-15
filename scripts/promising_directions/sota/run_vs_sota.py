@@ -20,7 +20,7 @@ sys.path.insert(0, str(SOTA / "competitors"))
 sys.path.insert(0, str(SOTA.parent))  # scripts/promising_directions, for b3_plus_policy
 
 from b3_plus_policy import b1
-from certificate_stops import DiscernStyleStop, GatedDeploymentStop
+from certificate_stops import DiscernLiteralStop, DiscernStyleStop, GatedDeploymentStop
 from controls import FixedModel
 from model_picker import ModelPickerDeploymentAdapter
 from model_selector import ModelSelectorCausalAdapter
@@ -96,6 +96,7 @@ def build_suite(
     pols = [
         GatedDeploymentStop(horizon, budget, alpha, rng=r("gated_deployment"), p_min=p_min),
         DiscernStyleStop(horizon, budget, alpha, eps, rng=r("discern_style"), p_min=p_min),
+        DiscernLiteralStop(horizon, budget, alpha, eps, rng=r("discern_literal")),
         SMCSDeploymentPolicy(2, r("smcs"), alpha=alpha),
         ModelPickerDeploymentAdapter(2, 2, r("model_picker")),
         ModelSelectorCausalAdapter(2, 2, r("model_selector")),

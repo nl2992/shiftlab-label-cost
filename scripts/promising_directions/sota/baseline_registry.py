@@ -33,8 +33,10 @@ class Baseline:
 REGISTRY: tuple[Baseline, ...] = (
     Baseline("gated_deployment", "Karampatziakis et al., ICML 2021 (gated deployment)", "adapted", "gated_deployment", True,
              "n/a", "Confidence-sequence promotion gate re-implemented for the paired-loss task; our label cap and acquisition pacing are added. Kept separate from the EconomicStop result."),
-    Baseline("discern", "DISCERN, arXiv:2609.17560", "adapted", "discern_style", True,
-             "none located", "Implemented from the paper (U2: author code not fetched). Label it 'adapted, not native'."),
+    Baseline("discern", "DISCERN, arXiv:2609.17560", "adapted", "discern_style", False,
+             "none located", "Earlier reading with OUR paced acquisition (not the printed protocol). Kept as a diagnostic: it is a handicapped DISCERN and must not be cited as the DISCERN comparison."),
+    Baseline("discern_literal", "DISCERN as printed, arXiv:2609.17560 v2, Algorithm 1 (label every disagreement)", "adapted", "discern_literal", True,
+             "none located", "Strongest reading: pi = 1 on disagreements, unit weights, CS on increments in [-1,1]. Only the hard budget cap is ours. Supersedes discern_style (paced acquisition) as the DISCERN comparator."),
     Baseline("smcs", "Arnold et al., sequential model confidence sets, arXiv:2404.18678", "component-only", "SMCS+retain-incumbent", False,
              "none located", "A confidence set is not a switching policy; a deployment rule is attached in the replay, so the result is for the attached rule."),
     Baseline("model_picker", "Karimi et al., AISTATS 2021", "adapted", "model_picker_adapter", False,
