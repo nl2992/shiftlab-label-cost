@@ -44,7 +44,7 @@ keeping the certificate costs the ungated procedure \RVPremUngated{} cost units 
 average, and the gate removes a median \RVPremRemovedMed\% of that premium; cutting the ungated
 budget to the same label count instead raises cost on \RVMatchBDearer{} datasets. In a
 pre-registered comparison on the same streams, the procedure is cheaper than gated deployment
-(by 36.0 cost units per episode) but dearer than DISCERN as printed (by 7.2) and than three
+(by 35.9 cost units per episode) but dearer than DISCERN as printed (by 7.2) and than three
 uncertified online selectors, so we claim a cheaper way to keep a certificate alive, not the lowest
 net cost.
 \end{abstract}
@@ -479,13 +479,13 @@ columns give the harm when every switch is wrong (swapped roles, cost minus neve
 \toprule
 Rule & Net cost & Ours $-$ rule [95\%] & Labels & Harm\\
 \midrule
-Model Picker (adapter, no certificate) & 268.5 & $+19.7$ [11.9, 37.6] & 42 & $+12.2$\\
+Model Picker (adapter, no certificate) & 268.5 & $+19.6$ [11.9, 37.6] & 42 & $+12.2$\\
 Online LLM Picker (adapter) & 270.4 & $+18.1$ [10.0, 38.5] & 62 & $+15.2$\\
 Model Selector (adapter) & 272.3 & $+16.0$ [8.3, 33.7] & 162 & $+17.3$\\
 DISCERN as printed & 282.0 & $+7.2$ [3.2, 17.0] & 79 & $+4.9$\\
 Certified switching, retained incumbent & 284.1 & $+3.4$ [$-3.0$, 9.1] & 162 & $+11.8$\\
 \textsf{Ours} & 289.4 & & 107 & $+7.0$\\
-Gated deployment & 320.5 & $-36.0$ [$-107.7$, $-15.1$] & 97 & $+6.1$\\
+Gated deployment & 320.5 & $-35.9$ [$-107.7$, $-15.1$] & 97 & $+6.1$\\
 Never switch & 392.1 & $-125.2$ [$-400.5$, $-58.1$] & 0 & 0\\
 \bottomrule
 \end{tabular}
@@ -712,4 +712,27 @@ gate.}
 \label{tab:deltas}
 \input{tables/table8_variant_deltas}
 \end{table}
+
+\section{Names in the paper and in the released code}\label{app:names}
+\begin{center}\footnotesize
+\begin{tabular}{lll}
+\toprule
+Paper name & Code key & Meaning\\
+\midrule
+Never switch & \texttt{P0} (\texttt{CONTROL\_never\_switch}) & keep the incumbent, buy no labels\\
+\textsf{Ungated} & \texttt{P3b} & budgeted certified switching with rollback, paced queries\\
+One-shot & \texttt{P6} & certify once, then stop\\
+\textsf{Ours} & \texttt{P7s} (\texttt{P7s\_settled}) & \textsf{Ungated} with settled-decision acquisition\\
+Cost-aware & \texttt{P4ref} & cost-aware promotion with the full remaining horizon\\
+DISCERN as printed & \texttt{discern\_literal} & labels every disagreement, stops at its verdict\\
+Gated deployment & \texttt{gated\_deployment} & off-policy confidence-sequence promotion\\
+\bottomrule
+\end{tabular}
+\end{center}
+The aggregation used throughout is stated where each number appears: Table~\ref{tab:main} and the
+macros weight datasets equally for percentage savings (the label saving is \MeanSaving\% so weighted and
+34.1\% pooled over episodes; the cost saving is \MeanCostChange\% against 1.05\% pooled), and the
+comparison with published rules weights datasets equally with intervals clustered by source family.
+The value 0.22 for the largest cost increase is in cost units, not percent.
+
 \end{document}
