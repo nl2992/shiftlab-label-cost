@@ -59,7 +59,7 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 - [x] B5 (dev; wall-clock conversion left open: cadences unverified) Metrics: detection probability, detection delay (events and wall-clock-equivalent), excess harm, false rollback, labels, monitoring premium, net cost, budget exhaustion.
 - [x] B6 (dev; delay-override secondary not run) Break-even frontier using the empirical delay distribution and remaining-budget probability; pi* over (severity, delay, label price, floor, horizon).
 - [x] B7 (confirmation + end-to-end secondary done; delay-override secondary NOT run) Secondary: end-to-end policies. Untouched confirmation on selected configurations.
-- [ ] B8 Write `REVERSAL_ANALYSIS.md`; apply the conditional tree (valuable broadly / only under high risk / not worthwhile). Figures: `fig_reversal_detection`, `fig_monitoring_frontier`, `fig_detection_delay`.
+- [x] B8 Write `REVERSAL_ANALYSIS.md`; apply the conditional tree (valuable broadly / only under high risk / not worthwhile). Figures: `fig_reversal_detection`, `fig_monitoring_frontier`, `fig_detection_delay`.
 
 ### C. Published-baseline comparisons (P0)
 - [ ] C1 `scripts/promising_directions/sota/`: `common_evaluator.py`, `baseline_registry.py`, `run_p7s_comparisons.py`, `compare_net_cost.py`, `validate_comparator_fidelity.py`. Classify each method: native / adapted / component-only / inapplicable.
@@ -76,9 +76,9 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 - [ ] D3 Run the locked suite once; report family-level generalisation.
 
 ### E. Adaptive monitoring (only if B shows the fixed floor is insufficient)
-- [ ] E0 Decision from B8: needed or not. If not, mark E SKIPPED with the reason.
-- [ ] E1 At most two variants; specify g before confirmation; verify predictable q keeps lam <= q/2 validity.
-- [ ] E2 Compare to fixed-floor P7s on data not used for design. Keep only if >=5% net-cost or >=10% excess-harm improvement.
+- [x] E0 (decision: SKIP E, reasoning in REVERSAL_ANALYSIS.md) Decision from B8: needed or not. If not, mark E SKIPPED with the reason.
+- [x] E1 (SKIPPED per E0) At most two variants; specify g before confirmation; verify predictable q keeps lam <= q/2 validity.
+- [x] E2 (SKIPPED per E0) Compare to fixed-floor P7s on data not used for design. Keep only if >=5% net-cost or >=10% excess-harm improvement.
 
 ### F. Manuscript and reproducibility (P0)
 - [ ] F1 Single authoritative method spec matching code and paper.
@@ -115,3 +115,4 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 - 2026-12-14 B7 (e2e launch): end-to-end secondary on the confirmation split started in background from clean commit (e2e_confirm_provenance.json), 43 episodes, 5 arms, ~40-60 min. Results not read. Delay-override secondary still open.
 - 2026-12-15 U3: user approved; pushed research/label-cost-8of10 (21 commits) to origin as a new branch, main untouched, no PR opened. Later commits stay local until the user says to push again.
 - 2026-12-15 B7 (e2e done): REVERSAL_E2E_CONFIRM.md + REVERSAL_E2E_confirm.json + reversal_e2e_analysis.py. Vs P3b (dJ, eq-weight streams): headline P7s -4.5 no reversal (5/5 cheaper), -0.5 moderate, +4.9 full@50%, +11.5 full@20% (1/5 cheaper); true P7s-global worse than headline in all reversal scenarios and detects less; stop-at-verdict cheapest w/o reversal (-6.8) but +40.6 at full@20%. Pure risk trade-off: no region where P7s beats both stop and P3b. Delay-override not run. Next: B8 write-up and conditional tree.
+- 2026-12-15 B8+E0: REVERSAL_ANALYSIS.md, REVERSAL_RESULTS.json, REVERSAL_PROVENANCE.json, final figures copied to paper/b3_plus/figures. Tree: 'pays only above a risk threshold' adopted (conditional recommendation, ranges, no universal savings claim). P7s not dominated but method claim changes: cost-saving variant with weaker rollback power. E0: SKIP Workstream E (limit is test power under 200 labels, not floor schedule; paced P3b only 41-65% at the moderate cell; overfit risk on 5 clusters). Judgment call, reversible if user wants a monitoring-centred paper; E1/E2 to be marked SKIPPED.
