@@ -107,5 +107,23 @@
     "seeds": 100,
     "detail": "docs/promising_directions/sota/C6_ANALYSIS.md",
     "note": "decisive_result above is untouched; it concerns EconomicStop"
+  },
+  "c6b_harm_control_2026_12_15": {
+    "result": "no pre-registered primary win",
+    "p7s_minus_discern_literal_harm": {
+      "mean": 2.05,
+      "ci": [
+        -1.27,
+        5.02
+      ]
+    },
+    "p7s_minus_model_picker_harm": {
+      "mean": -5.28,
+      "ci": [
+        -8.14,
+        2.62
+      ]
+    },
+    "note": "DISCERN-literal cheaper than P7s in both benefit and harm case; detail docs/promising_directions/sota/C6B_ANALYSIS.md"
   }
 }
