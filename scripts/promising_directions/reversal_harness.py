@@ -39,6 +39,11 @@ COMMON = b3p.PlusParams(
 )
 
 
+import os
+
+CANDIDATE_ARMS = os.environ.get("G_CANDIDATE_ARMS") == "1"  # env, so spawned workers see --candidate-arms
+
+
 def make_arms() -> dict[str, b3p.PlusParams]:
     arms = {
         "P3b": COMMON,  # bit-identical to pinned b1 P3b (tests/promising_directions/test_reversal_arms.py)
@@ -49,6 +54,9 @@ def make_arms() -> dict[str, b3p.PlusParams]:
             COMMON, settled_floor=0.0, alpha_schedule="fork_basel"
         ),
     }
+    if CANDIDATE_ARMS:  # workstream G: pace_horizon candidates, settled-only P7s otherwise
+        for tag, h in (("E1", 500.0), ("E2", 200.0), ("E3", 1.0)):
+            arms[f"P7s_{tag}"] = dataclasses.replace(COMMON, settled_floor=0.0, pace_horizon=h)
     for f in FLOORS:
         arms[f"fixed_{f}"] = dataclasses.replace(COMMON, post_mode="fixed", post_floor=f)
     return arms
@@ -228,8 +236,11 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=200)
     ap.add_argument("--max-episodes", type=int, default=None)
     ap.add_argument("--workers", type=int, default=7)
+    ap.add_argument("--candidate-arms", action="store_true", help="add the G pace_horizon arms P7s_E1..E3")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.candidate_arms:
+        os.environ["G_CANDIDATE_ARMS"] = "1"
     tasks = []
     for sid, name in enumerate(STREAMS):
         if name not in a.streams:
