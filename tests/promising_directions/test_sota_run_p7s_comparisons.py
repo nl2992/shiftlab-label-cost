@@ -17,3 +17,13 @@ def test_run_task_schema_and_split_label():
     assert row["split"] == "confirm" and row["problems"] == []
     assert {"P7s_settled", "gated_deployment", "discern_literal", "CONTROL_never_switch"} <= set(row["cost"])
     assert set(row["cost"]) == set(row["labels"]) == set(row["switches"]) == set(row["loss"])
+
+
+def test_swap_roles_exchanges_incumbent_and_challenger():
+    rng = np.random.default_rng(1)
+    ep = np.stack([(rng.random(300) < 0.4), (rng.random(300) < 0.05)], axis=1).astype(int)  # challenger much better
+    a = rc.run_task(("toy", 0, ep, 10, 1, True))
+    b = rc.run_task(("toy", 0, ep, 10, 1, True, True))
+    assert b["swapped_roles"] and not a["swapped_roles"]
+    # never switching is cheap once the incumbent is the better model, expensive before
+    assert b["cost"]["CONTROL_never_switch"] < a["cost"]["CONTROL_never_switch"]
