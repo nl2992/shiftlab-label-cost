@@ -79,5 +79,33 @@
     "Sawade 2012",
     "gated_deployment (vs P7s specifically)"
   ],
-  "suggestive_not_established": "rialto: gated 94.695 (simulator) vs P7s 98.418 (B3+ runner). Different runners, different seeding, not paired. Must not be reported as a head-to-head."
+  "suggestive_not_established": "rialto: gated 94.695 (simulator) vs P7s 98.418 (B3+ runner). Different runners, different seeding, not paired. Must not be reported as a head-to-head.",
+  "c6_pre_registered_comparison_2026_12_15": {
+    "gate_status": "NOT MET (P7s vs strongest primary comparator)",
+    "strongest_primary": "discern_literal",
+    "p7s_minus_discern_literal": {
+      "mean": 7.17,
+      "ci": [
+        3.17,
+        16.95
+      ],
+      "datasets_won": 0,
+      "datasets_lost": 7
+    },
+    "p7s_minus_gated_deployment": {
+      "mean": -35.95,
+      "ci": [
+        -107.72,
+        -15.14
+      ],
+      "datasets_won": 8,
+      "families_won": 5,
+      "datasets_lost": 1
+    },
+    "datasets": 20,
+    "episodes": 307,
+    "seeds": 100,
+    "detail": "docs/promising_directions/sota/C6_ANALYSIS.md",
+    "note": "decisive_result above is untouched; it concerns EconomicStop"
+  }
 }
