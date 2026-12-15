@@ -1,0 +1,446 @@
+{
+ "n_seeds": 10,
+ "split": "dev",
+ "per_dataset": {
+  "rialto": {
+   "native": {
+    "cost": 64.111875,
+    "labels": 47.2375,
+    "switches": 1.0
+   },
+   "post_stop": {
+    "cost": 63.23625,
+    "labels": 29.725,
+    "switches": 1.0
+   },
+   "post_fixed02": {
+    "cost": 63.379375,
+    "labels": 32.5875,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 57.1125,
+    "labels": 27.25,
+    "switches": 1.0
+   }
+  },
+  "metro": {
+   "native": {
+    "cost": 147.06,
+    "labels": 66.2,
+    "switches": 1.0
+   },
+   "post_stop": {
+    "cost": 144.560625,
+    "labels": 16.2125,
+    "switches": 1.0
+   },
+   "post_fixed02": {
+    "cost": 145.22750000000002,
+    "labels": 29.55,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 126.2375,
+    "labels": 27.25,
+    "switches": 1.0
+   }
+  },
+  "spam": {
+   "native": {
+    "cost": 242.89499999999998,
+    "labels": 63.9,
+    "switches": 1.0
+   },
+   "post_stop": {
+    "cost": 240.84500000000003,
+    "labels": 22.9,
+    "switches": 1.0
+   },
+   "post_fixed02": {
+    "cost": 241.46999999999997,
+    "labels": 35.4,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 233.6,
+    "labels": 52.0,
+    "switches": 1.0
+   }
+  },
+  "air_quality_co": {
+   "native": {
+    "cost": 165.9,
+    "labels": 54.0,
+    "switches": 1.0
+   },
+   "post_stop": {
+    "cost": 163.93,
+    "labels": 14.6,
+    "switches": 1.0
+   },
+   "post_fixed02": {
+    "cost": 164.16,
+    "labels": 19.2,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 163.09999999999997,
+    "labels": 22.0,
+    "switches": 1.0
+   }
+  },
+  "bike_hour": {
+   "native": {
+    "cost": 276.44666666666666,
+    "labels": 81.60000000000001,
+    "switches": 1.0
+   },
+   "post_stop": {
+    "cost": 274.2633333333334,
+    "labels": 37.93333333333334,
+    "switches": 1.0
+   },
+   "post_fixed02": {
+    "cost": 274.70166666666665,
+    "labels": 46.70000000000001,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 250.24999999999997,
+    "labels": 58.333333333333336,
+    "switches": 1.0
+   }
+  },
+  "elec_MT_010": {
+   "native": {
+    "cost": 338.87750000000005,
+    "labels": 111.75,
+    "switches": 0.9
+   },
+   "post_stop": {
+    "cost": 335.8575,
+    "labels": 51.35,
+    "switches": 0.9
+   },
+   "post_fixed02": {
+    "cost": 336.371,
+    "labels": 61.61999999999999,
+    "switches": 0.9
+   },
+   "discern_literal": {
+    "cost": 322.545,
+    "labels": 80.9,
+    "switches": 0.7
+   }
+  },
+  "air_Tiantan": {
+   "native": {
+    "cost": 313.095,
+    "labels": 135.89999999999998,
+    "switches": 0.75
+   },
+   "post_stop": {
+    "cost": 309.145,
+    "labels": 96.23333333333333,
+    "switches": 0.6666666666666666
+   },
+   "post_fixed02": {
+    "cost": 309.33416666666665,
+    "labels": 100.01666666666667,
+    "switches": 0.6666666666666666
+   },
+   "discern_literal": {
+    "cost": 297.17499999999995,
+    "labels": 90.16666666666667,
+    "switches": 0.6666666666666666
+   }
+  },
+  "air_Dingling": {
+   "native": {
+    "cost": 269.8525,
+    "labels": 121.38333333333333,
+    "switches": 0.3333333333333333
+   },
+   "post_stop": {
+    "cost": 269.5758333333333,
+    "labels": 115.85000000000001,
+    "switches": 0.3333333333333333
+   },
+   "post_fixed02": {
+    "cost": 269.6225,
+    "labels": 116.78333333333335,
+    "switches": 0.3333333333333333
+   },
+   "discern_literal": {
+    "cost": 283.6916666666666,
+    "labels": 83.83333333333333,
+    "switches": 0.5
+   }
+  },
+  "elec_MT_022": {
+   "native": {
+    "cost": 240.90299999999996,
+    "labels": 82.86,
+    "switches": 0.7
+   },
+   "post_stop": {
+    "cost": 239.667,
+    "labels": 58.14000000000001,
+    "switches": 0.7
+   },
+   "post_fixed02": {
+    "cost": 239.77200000000002,
+    "labels": 60.239999999999995,
+    "switches": 0.7
+   },
+   "discern_literal": {
+    "cost": 238.38499999999993,
+    "labels": 59.7,
+    "switches": 0.7
+   }
+  },
+  "air_Dongsi": {
+   "native": {
+    "cost": 323.62916666666666,
+    "labels": 130.24999999999997,
+    "switches": 0.75
+   },
+   "post_stop": {
+    "cost": 322.4825,
+    "labels": 105.98333333333333,
+    "switches": 0.7333333333333334
+   },
+   "post_fixed02": {
+    "cost": 322.5833333333333,
+    "labels": 108.0,
+    "switches": 0.7333333333333334
+   },
+   "discern_literal": {
+    "cost": 318.19166666666666,
+    "labels": 100.5,
+    "switches": 0.6666666666666666
+   }
+  },
+  "elec_MT_002": {
+   "native": {
+    "cost": 185.27349999999996,
+    "labels": 93.07000000000001,
+    "switches": 0.5599999999999999
+   },
+   "post_stop": {
+    "cost": 184.35999999999999,
+    "labels": 74.8,
+    "switches": 0.5599999999999999
+   },
+   "post_fixed02": {
+    "cost": 184.4335,
+    "labels": 76.27,
+    "switches": 0.5599999999999999
+   },
+   "discern_literal": {
+    "cost": 184.055,
+    "labels": 89.1,
+    "switches": 0.5
+   }
+  },
+  "openml_ldpa": {
+   "native": {
+    "cost": 480.88875,
+    "labels": 113.4,
+    "switches": 1.00625
+   },
+   "post_stop": {
+    "cost": 477.6278125,
+    "labels": 68.30625,
+    "switches": 0.96875
+   },
+   "post_fixed02": {
+    "cost": 477.9209375,
+    "labels": 74.16875,
+    "switches": 0.96875
+   },
+   "discern_literal": {
+    "cost": 455.353125,
+    "labels": 62.0625,
+    "switches": 0.875
+   }
+  },
+  "air_Wanliu": {
+   "native": {
+    "cost": 262.2925,
+    "labels": 162.1833333333333,
+    "switches": 0.43333333333333335
+   },
+   "post_stop": {
+    "cost": 261.04249999999996,
+    "labels": 137.1833333333333,
+    "switches": 0.43333333333333335
+   },
+   "post_fixed02": {
+    "cost": 261.16166666666663,
+    "labels": 139.56666666666663,
+    "switches": 0.43333333333333335
+   },
+   "discern_literal": {
+    "cost": 259.125,
+    "labels": 119.16666666666667,
+    "switches": 0.5
+   }
+  },
+  "air_Shunyi": {
+   "native": {
+    "cost": 347.30833333333334,
+    "labels": 100.5,
+    "switches": 1.0
+   },
+   "post_stop": {
+    "cost": 344.8616666666667,
+    "labels": 51.56666666666666,
+    "switches": 1.0
+   },
+   "post_fixed02": {
+    "cost": 345.03833333333336,
+    "labels": 55.1,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 326.65833333333336,
+    "labels": 56.5,
+    "switches": 0.8333333333333334
+   }
+  },
+  "elec_MT_011": {
+   "native": {
+    "cost": 314.79650000000004,
+    "labels": 113.13,
+    "switches": 0.7
+   },
+   "post_stop": {
+    "cost": 313.1365,
+    "labels": 79.92999999999999,
+    "switches": 0.7
+   },
+   "post_fixed02": {
+    "cost": 313.248,
+    "labels": 82.16,
+    "switches": 0.7
+   },
+   "discern_literal": {
+    "cost": 310.64,
+    "labels": 90.8,
+    "switches": 0.7
+   }
+  },
+  "elec_MT_014": {
+   "native": {
+    "cost": 238.5585,
+    "labels": 101.57000000000001,
+    "switches": 0.6
+   },
+   "post_stop": {
+    "cost": 237.34000000000006,
+    "labels": 77.2,
+    "switches": 0.6
+   },
+   "post_fixed02": {
+    "cost": 237.429,
+    "labels": 78.97999999999999,
+    "switches": 0.6
+   },
+   "discern_literal": {
+    "cost": 238.725,
+    "labels": 80.5,
+    "switches": 0.7
+   }
+  },
+  "elec_MT_043": {
+   "native": {
+    "cost": 214.1645,
+    "labels": 95.28999999999999,
+    "switches": 0.63
+   },
+   "post_stop": {
+    "cost": 213.545,
+    "labels": 82.9,
+    "switches": 0.63
+   },
+   "post_fixed02": {
+    "cost": 213.5975,
+    "labels": 83.94999999999999,
+    "switches": 0.63
+   },
+   "discern_literal": {
+    "cost": 209.64000000000001,
+    "labels": 70.8,
+    "switches": 0.7
+   }
+  },
+  "elec_MT_027": {
+   "native": {
+    "cost": 362.39,
+    "labels": 113.6,
+    "switches": 0.73
+   },
+   "post_stop": {
+    "cost": 360.80100000000004,
+    "labels": 81.82000000000001,
+    "switches": 0.73
+   },
+   "post_fixed02": {
+    "cost": 360.896,
+    "labels": 83.72,
+    "switches": 0.73
+   },
+   "discern_literal": {
+    "cost": 360.755,
+    "labels": 85.1,
+    "switches": 0.8
+   }
+  },
+  "elec_MT_009": {
+   "native": {
+    "cost": 412.7085,
+    "labels": 114.77000000000001,
+    "switches": 0.86
+   },
+   "post_stop": {
+    "cost": 410.43850000000003,
+    "labels": 69.37,
+    "switches": 0.86
+   },
+   "post_fixed02": {
+    "cost": 410.6995,
+    "labels": 74.59,
+    "switches": 0.86
+   },
+   "discern_literal": {
+    "cost": 407.46500000000003,
+    "labels": 101.3,
+    "switches": 0.8
+   }
+  },
+  "elec_MT_041": {
+   "native": {
+    "cost": 255.181875,
+    "labels": 133.8875,
+    "switches": 0.5375
+   },
+   "post_stop": {
+    "cost": 252.51937500000003,
+    "labels": 89.63749999999999,
+    "switches": 0.4375
+   },
+   "post_fixed02": {
+    "cost": 252.64125,
+    "labels": 92.07499999999999,
+    "switches": 0.4375
+   },
+   "discern_literal": {
+    "cost": 247.58125,
+    "labels": 64.125,
+    "switches": 0.5
+   }
+  }
+ }
+}
