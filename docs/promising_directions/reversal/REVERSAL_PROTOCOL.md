@@ -102,4 +102,7 @@ B2 verify arm mapping and fork assertions (unit tests); B3 harness; B4 developme
 
 ## Amendments
 
-(none yet)
+**Amendment 1 (2026-12-14, found while building the B3 harness, before any reversal result).**
+(a) The `full` arm, as defined (probability 1 on every eligible disagreement while budget remains), spends the 200-label budget before a late onset and then cannot detect anything; in a harness test it detected a full reversal 0% of the time while paced P3b detected it 100%. The definition is kept unchanged because it is a diagnostic reference; its budget exhaustion is reported (`exhausted`), and it must not be read as an upper bound on detection. A budget-paced arm is represented by P3b.
+(b) The `P7s` arm in this protocol is the settled-only variant (hopeless gate off), because the common pre-promotion history requires `r = 1` before promotion. The paper's headline P7s has the hopeless gate on; the settled-only variant reproduces most of its saving (round 5: 1.42% vs 1.43% mean net-cost change) but the two are not identical, and the end-to-end secondary analysis includes the headline P7s.
+(c) Implementation facts: seed `j` of `episode_u` depends only on `(episode, j)`, so 200 seeds contain the 100-seed set; the swap uniform stream is shared across `phi`, which nests the swapped sets as `phi` grows.
