@@ -39,7 +39,7 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 
 ### 0. Preparation
 - [x] 0.1 Branch `research/label-cost-8of10` from `f334da80`; `.venv` built; baseline tests green.
-- [ ] 0.2 Freeze the 20-dataset result set (record SHA-256 of the result files and loss caches in `docs/promising_directions/FREEZE_8OF10.json`).
+- [x] 0.2 Freeze the 20-dataset result set (record SHA-256 of the result files and loss caches in `docs/promising_directions/FREEZE_8OF10.json`).
 - [ ] 0.3 Reconcile P7s spec vs implementation: `B3_PLUS_METHOD.md` vs `b3_plus_policy.py` vs `paper/b3_plus/main.tex`. Write the discrepancy list; fix docs (not results).
 - [ ] 0.4 Claim-to-evidence register: for each headline number (37% mean, 30% median, 1.43%, 0.95%, 19/20, 275/307, 4.50, 78%, P6 cheaper on 5, "no labels while settled cheaper on 20") record the source file and a re-derivation. Flag any mismatch.
 - [ ] 0.5 Provenance audit: list runs with `git_dirty: true` and placeholder paths.
@@ -93,3 +93,4 @@ The plan below is a secondhand summary written outside the repo. Treat every num
 ## Log
 
 - 2026-12-14 0.1: branch and venv created; baseline 257 passed, 32 skipped.
+- 2026-12-14 0.2: froze 56 files under results/b3_plus (20 loss npz, results.json, summaries) in FREEZE_8OF10.json. Side finding for 0.5: provenance.json runs record git_head 0c09daed with git_dirty=true and '/<local-path>' placeholders (confirmed). No insight beyond that.
