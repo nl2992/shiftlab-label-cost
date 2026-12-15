@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import os
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -33,15 +34,18 @@ MIN_POST_DIS = 10
 HORIZONS = (25, 50, 100, 200, 400, 800)
 FLOORS = (0.01, 0.025, 0.05, 0.10, 0.20)
 
+# Workstream G: pacing horizon applied to EVERY arm (incl. the P3b reference), so all arms still share one
+# pre-promotion history and the harness assertion holds. Env var so spawned workers see it.
+_PH = os.environ.get("G_PACE_H")
+PACE_H = float(_PH) if _PH else None
+
 # Pre-promotion r = 1 (no hopeless gate) for every arm: identical pre-promotion history by construction.
 COMMON = b3p.PlusParams(
-    variant="P7s", acq_shape="settled", r_max=1.0, settled_floor=1.0, use_hopeless=False
+    variant="P7s", acq_shape="settled", r_max=1.0, settled_floor=1.0, use_hopeless=False, pace_horizon=PACE_H
 )
 
 
-import os
 
-CANDIDATE_ARMS = os.environ.get("G_CANDIDATE_ARMS") == "1"  # env, so spawned workers see --candidate-arms
 
 
 def make_arms() -> dict[str, b3p.PlusParams]:
@@ -54,9 +58,6 @@ def make_arms() -> dict[str, b3p.PlusParams]:
             COMMON, settled_floor=0.0, alpha_schedule="fork_basel"
         ),
     }
-    if CANDIDATE_ARMS:  # workstream G: pace_horizon candidates, settled-only P7s otherwise
-        for tag, h in (("E1", 500.0), ("E2", 200.0), ("E3", 1.0)):
-            arms[f"P7s_{tag}"] = dataclasses.replace(COMMON, settled_floor=0.0, pace_horizon=h)
     for f in FLOORS:
         arms[f"fixed_{f}"] = dataclasses.replace(COMMON, post_mode="fixed", post_floor=f)
     return arms
@@ -236,11 +237,11 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=200)
     ap.add_argument("--max-episodes", type=int, default=None)
     ap.add_argument("--workers", type=int, default=7)
-    ap.add_argument("--candidate-arms", action="store_true", help="add the G pace_horizon arms P7s_E1..E3")
+    ap.add_argument("--pace-horizon", type=float, default=None, help="workstream G candidate H, applied to all arms")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
-    if a.candidate_arms:
-        os.environ["G_CANDIDATE_ARMS"] = "1"
+    if a.pace_horizon is not None and a.pace_horizon != PACE_H:
+        raise SystemExit("set G_PACE_H=<H> in the environment (spawned workers read it at import)")
     tasks = []
     for sid, name in enumerate(STREAMS):
         if name not in a.streams:
