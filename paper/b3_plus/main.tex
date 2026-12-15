@@ -148,15 +148,20 @@ label delay and a switching cost together, and neither gated deployment nor DISC
 certificate alive after promotion for rollback; our method reduces that post-promotion spend.
 
 \paragraph{Concurrent work on sequential model-update decisions.} Three recent preprints treat
-related decisions, and we have read their abstracts only. \citet{zhou2026sold} choose which
-single prompt to label, with a judge-corrected estimate, and stop when an anytime-valid test of a
-language-model update is conclusive. \citet{benhamou2026promote} give each candidate a share of
-testing wealth whose lifetime allocations sum to at most one, which bounds the probability of ever
-promoting a null rule; this is the standard union-bound argument that would give our procedure episode-level control
+related decisions; we read their full texts but did not run their code. \citet{zhou2026sold} decide
+whether a language-model update is improved, worsened or negligible by an anytime-valid test, choose
+which prompt from a fixed pool to label using a judge's probabilities, and report needing fewer labels
+than DISCERN in their setting; there is no deployed model, switching cost, delay, per-episode
+budget or rollback. \citet{benhamou2026promote} give each candidate trading rule a share of testing wealth
+at birth, with lifetime allocations summing to at most one, so that the probability of ever promoting a
+null rule is bounded by a weighted Ville argument, and include transaction costs and delayed
+execution; there is no label budget and candidates, not repeated promotions and rollbacks of one
+pair, are the unit. This is the union-bound argument that would give our procedure episode-level control
 with segment thresholds $\log(1/\alpha_j)$, $\sum_j\alpha_j\le\alpha$; we do not use it by default
-(Section~\ref{sec:limits}) and do not claim it as new. \citet{guo2026evidence}
-gate the adoption of a challenger over a moving incumbent. None of them is evaluated with a switching
-cost, label delay and a hard label budget together.
+(Section~\ref{sec:limits}) and do not claim it as new. \citet{guo2026evidence} gate the adoption of a
+challenger over a moving incumbent across several environments, control stream-level multiplicity, and
+study how evidence is acquired and budgeted across environments; there is no label price, delay or
+switching cost, and no rollback.
 
 \paragraph{Label budgets and delay in data streams.} Stream learning studies label budgets and
 label delay directly: active learning on drifting streams queries labels under a budget to keep a
@@ -669,8 +674,7 @@ queries and can detect a reversal later than \textsf{Ungated}.
 The datasets come from 7 source families, and 20 of 20 evidence streams are byte-identical to
 copies used in a companion study, so they are not fresh evidence for our
 programme. Nothing here is held out as confirmation data. DISCERN is implemented from its
-published algorithm, not from author code, and the preprints in the related work are read at abstract
-level only. The break-even harm shares are not pre-registered, and the reversal-economics
+published algorithm, not from author code, and the three preprints in the related work were read but not run. The break-even harm shares are not pre-registered, and the reversal-economics
 analysis (not reported here) gives ranges, not point estimates, for the reversal probabilities at
 which monitoring pays.
 
