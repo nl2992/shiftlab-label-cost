@@ -1,0 +1,188 @@
+{
+ "native": {
+  "P3b": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.3385119047619048,
+    "J_reversal": 317.6837123015873,
+    "J_control": 263.0170009920635,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.648809523809524,
+    "J_reversal": 312.3751755952381,
+    "J_control": 263.0170009920635,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.7371904761904762,
+    "J_reversal": 318.9676311507937,
+    "J_control": 262.9569009920635,
+    "n_streams": 5
+   }
+  },
+  "P7s": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.20559523809523808,
+    "J_reversal": 316.54505332341273,
+    "J_control": 257.80093229166675,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.4031349206349207,
+    "J_reversal": 319.3607296626984,
+    "J_control": 257.80093229166675,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.577234126984127,
+    "J_reversal": 332.3849501984127,
+    "J_control": 257.7372791666667,
+    "n_streams": 5
+   }
+  },
+  "stop": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.0,
+    "J_reversal": 318.10376686507936,
+    "J_control": 255.8865396825397,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.0,
+    "J_reversal": 333.67364285714285,
+    "J_control": 255.8865396825397,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.0,
+    "J_reversal": 380.5817281746032,
+    "J_control": 255.76349801587304,
+    "n_streams": 5
+   }
+  }
+ },
+ "H500": {
+  "P3b": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.22347222222222224,
+    "J_reversal": 318.6353313230994,
+    "J_control": 258.79687372076023,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.5339583333333333,
+    "J_reversal": 321.07183351608194,
+    "J_control": 258.79687372076023,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.7654861111111112,
+    "J_reversal": 316.48923190789475,
+    "J_control": 258.7665126096491,
+    "n_streams": 5
+   }
+  },
+  "P7s": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.2027777777777778,
+    "J_reversal": 313.64111567982457,
+    "J_control": 253.2968371710527,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.4520833333333333,
+    "J_reversal": 315.7201792763158,
+    "J_control": 253.2968371710527,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.6298684210526316,
+    "J_reversal": 329.94771290204676,
+    "J_control": 253.2962260599416,
+    "n_streams": 5
+   }
+  },
+  "stop": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.0,
+    "J_reversal": 317.35375858918127,
+    "J_control": 250.5909259868421,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.0,
+    "J_reversal": 334.18699689327485,
+    "J_control": 250.5909259868421,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.0,
+    "J_reversal": 383.85346472953216,
+    "J_control": 250.50303709795315,
+    "n_streams": 5
+   }
+  }
+ },
+ "H200": {
+  "P3b": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.1601388888888889,
+    "J_reversal": 319.32176934523807,
+    "J_control": 259.6231631944444,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.30333333333333334,
+    "J_reversal": 329.4309409722222,
+    "J_control": 259.6231631944444,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.6729861111111111,
+    "J_reversal": 320.5713080357142,
+    "J_control": 259.6041354166666,
+    "n_streams": 5
+   }
+  },
+  "P7s": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.2029166666666667,
+    "J_reversal": 312.2767735615079,
+    "J_control": 253.05124131944444,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.4261111111111111,
+    "J_reversal": 315.4988668154762,
+    "J_control": 253.05124131944444,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.6002083333333333,
+    "J_reversal": 329.884783234127,
+    "J_control": 253.05125520833334,
+    "n_streams": 5
+   }
+  },
+  "stop": {
+   "moderate (onset .5, phi .8)": {
+    "detection": 0.0,
+    "J_reversal": 317.05153100198413,
+    "J_control": 250.2422998511905,
+    "n_streams": 5
+   },
+   "full reversal, onset .5": {
+    "detection": 0.0,
+    "J_reversal": 333.91209151785716,
+    "J_control": 250.2422998511905,
+    "n_streams": 5
+   },
+   "full reversal, onset .2": {
+    "detection": 0.0,
+    "J_reversal": 383.57905580357146,
+    "J_control": 250.1547998511905,
+    "n_streams": 5
+   }
+  }
+ }
+}
