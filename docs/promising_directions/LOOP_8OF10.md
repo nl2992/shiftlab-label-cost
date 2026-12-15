@@ -1,0 +1,95 @@
+# LOOP_8OF10: development loop for the Label Cost paper
+
+Branch: `research/label-cost-8of10` (cut from `f334da80`). Environment: `.venv` (Python 3.12, `uv pip install -e ".[dev]"`).
+Test command: `.venv/bin/python -m pytest -q` (baseline 2026-12-14: 257 passed, 32 skipped).
+
+The plan below is a secondhand summary written outside the repo. Treat every number in it as a claim to re-derive from repo artifacts before it enters the paper.
+
+## Rules for every wakeup
+
+1. Read this file, then `git log -5` and `git status`. Pick the first unchecked, non-BLOCKED item whose dependencies are done. Do exactly one bounded task.
+2. End the task with the full test suite. If red, fix or revert before anything else. Commit locally on this branch with a message naming the item ID. Never push.
+3. Update the checklist and append one line to the Log at the bottom (date, item ID, outcome, one-line insight or "no insight").
+4. Never mark a gate COMPLETED without the evidence the item specifies. Partial or failed comparisons are `IN_PROGRESS` or `BLOCKED`. Do not overwrite `decisive_result` in `sota/SOTA_COMPLETION_GATE.json`; the old EconomicStop-vs-Gated loss stays as its own experiment.
+5. Report negative results as negative. If monitoring is not worth paying for, say so and narrow the claim.
+6. No tuning on confirmation data. Freeze protocols (commit them) before running them.
+7. Do not edit `scripts/promising_directions/b1_certified_switching.py` (pinned by SHA in `b3_plus_policy.py`). Implement new behaviour in `CertPlus`.
+8. No subagents or extra sessions for the workstreams.
+9. Long jobs: run in background, record the command and output path in the Log, check on a later wakeup.
+
+## Stop conditions (end the loop, tell the user)
+
+- 3 consecutive wakeups with no insight, or 2 consecutive infra failures.
+- Only BLOCKED / user-owned items remain.
+- A theorem cannot be proved as stated and the implementation cannot be corrected to match: stop and report.
+- All items done.
+
+## Blocked on the user (route around, do not stall)
+
+- U1: choose D1 datasets, confirm licences, authorise downloads.
+- U2: fetch external author code (DISCERN arXiv:2609.17560, Xu et al.). Implement from the paper if code is unavailable and label it "adapted, not native".
+- U3: push to GitHub / open PR.
+- U4: TMLR declarations, LLM disclosure, submission.
+
+## Dependency order
+
+0 -> A and B (B needs A only for the P7s-global arm; do B with per-segment P7s first) -> C -> D (needs U1) -> E (only if B says the fixed floor is insufficient) -> F.
+
+## Checklist
+
+### 0. Preparation
+- [x] 0.1 Branch `research/label-cost-8of10` from `f334da80`; `.venv` built; baseline tests green.
+- [ ] 0.2 Freeze the 20-dataset result set (record SHA-256 of the result files and loss caches in `docs/promising_directions/FREEZE_8OF10.json`).
+- [ ] 0.3 Reconcile P7s spec vs implementation: `B3_PLUS_METHOD.md` vs `b3_plus_policy.py` vs `paper/b3_plus/main.tex`. Write the discrepancy list; fix docs (not results).
+- [ ] 0.4 Claim-to-evidence register: for each headline number (37% mean, 30% median, 1.43%, 0.95%, 19/20, 275/307, 4.50, 78%, P6 cheaper on 5, "no labels while settled cheaper on 20") record the source file and a re-derivation. Flag any mismatch.
+- [ ] 0.5 Provenance audit: list runs with `git_dirty: true` and placeholder paths.
+
+### A. Global validity (P0)
+- [ ] A0 Read `CertPlus`: determine whether switch validity depends on `self.thr = log(1/alpha)` only or also on `lb_thr = log(K/alpha)`, and whether `econ` is false for P7s. Write findings in `GLOBAL_ALPHA_SPENDING.md`.
+- [ ] A1 Write the proof in `docs/promising_directions/GLOBAL_ALPHA_SPENDING.md` (alpha_j = 6 alpha / (pi^2 j^2); conditional Ville per segment; predictable segment starts; tower property; union bound; promotions vs rollbacks handled separately; unbounded segment count).
+- [ ] A2 Implement segment-indexed thresholds in `CertPlus` (`P7s-global`, plus one alternative schedule), behind a flag; default behaviour unchanged. Tests in `tests/promising_directions/test_b3_plus_policy.py`.
+- [ ] A3 Monte Carlo: alpha in {0.01, 0.05, 0.10}; 1/2/5/10 switches; stationary null; repeated regime change; strong/weak alternative; fixed and delayed feedback; budget exhaustion; at least 20,000 paths at boundary-null. Record empirical family-wise error.
+- [ ] A4 Power/cost of global control vs per-segment P7s and P3b. Apply the conditional tree from the plan (default / conservative variant / narrow theorem / keep per-segment with stated limitation).
+
+### B. Reversal economics (P0)
+- [ ] B1 Write and commit `reversal/REVERSAL_PROTOCOL.md`: objective split (labels / switches / deployment loss), V_monitor, semi-synthetic reversal construction (swap losses on a fraction of post-reversal disagreement events, preserve disagreement indicator, ordering and delay), grid (onset 20/50/75%, severity weak/moderate/strong, delay 24/50/100, floor 0/0.01/0.025/0.05/0.10/0.20, 200 seeds, 5 streams: electricity, air quality, demand/mobility, rialto, openml_ldpa), six policies, metrics, success criteria. Label as semi-synthetic.
+- [ ] B2 Verify the floor mapping: floor sweep is `p.pmin` in the settled state; `settled_stop=True` is the zero-floor arm; check lam <= q/2 whenever q < 0.05.
+- [ ] B3 Implement the harness: common pre-promotion history, fork at promotion, identical intervention across policies.
+- [ ] B4 Run the primary fork experiment; write `REVERSAL_RESULTS.json` and `REVERSAL_PROVENANCE.json`.
+- [ ] B5 Metrics: detection probability, detection delay (events and wall-clock-equivalent), excess harm, false rollback, labels, monitoring premium, net cost, budget exhaustion.
+- [ ] B6 Break-even frontier using the empirical delay distribution and remaining-budget probability; pi* over (severity, delay, label price, floor, horizon).
+- [ ] B7 Secondary: end-to-end policies. Untouched confirmation on selected configurations.
+- [ ] B8 Write `REVERSAL_ANALYSIS.md`; apply the conditional tree (valuable broadly / only under high risk / not worthwhile). Figures: `fig_reversal_detection`, `fig_monitoring_frontier`, `fig_detection_delay`.
+
+### C. Published-baseline comparisons (P0)
+- [ ] C1 `scripts/promising_directions/sota/`: `common_evaluator.py`, `baseline_registry.py`, `run_p7s_comparisons.py`, `compare_net_cost.py`, `validate_comparator_fidelity.py`. Classify each method: native / adapted / component-only / inapplicable.
+- [ ] C2 DISCERN (U2 for code; else adapted from the paper).
+- [ ] C3 Gated Deployment vs P7s (separate file and table from the EconomicStop result).
+- [ ] C4 Sawade (tests exist; check what is missing).
+- [ ] C5 Finish Model Selector, classify Xu (BLOCKED on author code: label unverified adapter), keep Online LLM Picker caveat, CAMS policy-set caveat, applicability assessment for all.
+- [ ] C6 Run on 20 datasets: T=2000, B=200, c_q=0.05, c_s=5, 100 paired seeds. Strongest comparators first. Paired net-cost difference with source-family clustered CIs; pre-specify primary comparisons; multiplicity adjustment for secondary.
+- [ ] C7 Update the gate honestly. The gate stays open until 5 distinct datasets, >=3 source families, aggregate CI below zero against the strongest applicable comparator, plus fresh-data confirmation (needs D).
+
+### D. Independent confirmation (P1, needs U1)
+- [ ] D1 Prepare the candidate-family shortlist and licence check list for the user (do not download).
+- [ ] D2 After U1: build chronological splits, frozen models, hashed loss streams, frozen manifest.
+- [ ] D3 Run the locked suite once; report family-level generalisation.
+
+### E. Adaptive monitoring (only if B shows the fixed floor is insufficient)
+- [ ] E0 Decision from B8: needed or not. If not, mark E SKIPPED with the reason.
+- [ ] E1 At most two variants; specify g before confirmation; verify predictable q keeps lam <= q/2 validity.
+- [ ] E2 Compare to fixed-floor P7s on data not used for design. Keep only if >=5% net-cost or >=10% excess-harm improvement.
+
+### F. Manuscript and reproducibility (P0)
+- [ ] F1 Single authoritative method spec matching code and paper.
+- [ ] F2 Clean-commit rerun of the authoritative experiment; run manifest (commit, loss hashes, config hashes, seed blocks, package versions); verify tables against raw episode records.
+- [ ] F3 `sota/FINAL_PRIOR_ART_AUDIT.md` (web search; DISCERN, Karampatziakis 2021, Sawade 2012, and the eight listed topics).
+- [ ] F4 Data-overlap register across sibling repos.
+- [ ] F5 Naming/aggregation consistency (P6 vs OneShot; mean vs median; dataset vs episode denominators).
+- [ ] F6 Rewrite paper around certificate maintenance economics; regenerate figures and tables; build PDF; bibliography; anonymous format.
+- [ ] F7 Adversarial review pass (code-review skill on the branch diff, plus a read of the paper for unsupported claims).
+- [ ] F8 BLOCKED U4: declarations and submission.
+
+## Log
+
+- 2026-12-14 0.1: branch and venv created; baseline 257 passed, 32 skipped.
