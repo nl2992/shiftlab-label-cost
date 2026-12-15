@@ -3,12 +3,30 @@
   "authorised_by": "user, in chat, per file (Gas Sensor data.csv, Airlines airlines.arff); NSL-KDD swapped for CIC-IDS2017 by the same reply",
   "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw (outside the repository; raw data is never committed)",
   "files": [
-    {"family": "gas_sensor_drift", "source": "https://archive.ics.uci.edu/static/public/270/data.csv", "dataset_doi": "10.24432/C5MK6M",
-     "licence": "CC BY 4.0 (stated on the UCI page)", "bytes": 23699130, "rows": 13910,
-     "sha256": "0dcc22a2a984483c4c6aed0e227331b9a9aab414532d9fd8ad1c3bad837a7c3d", "path": "gas_sensor_uci270/data.csv"},
-    {"family": "airlines", "source": "https://openml.org/data/v1/download/66526/airlines.arff", "openml_id": 1169,
-     "licence": "OpenML 'Public'; upstream terms unconfirmed", "bytes": 19168157, "rows": 539383,
-     "sha256": "c7683a90b40c2cabb1ddc950413da8efa231c058327b8c95511c40af13516c14", "path": "airlines_openml1169/airlines.arff"}
+    {
+      "family": "gas_sensor_drift",
+      "source": "https://archive.ics.uci.edu/static/public/270/data.csv",
+      "dataset_doi": "10.24432/C5MK6M",
+      "licence": "CC BY 4.0 (stated on the UCI page)",
+      "bytes": 23699130,
+      "rows": 13910,
+      "sha256": "0dcc22a2a984483c4c6aed0e227331b9a9aab414532d9fd8ad1c3bad837a7c3d",
+      "path": "gas_sensor_uci270/data.csv"
+    },
+    {
+      "family": "airlines",
+      "source": "https://openml.org/data/v1/download/66526/airlines.arff",
+      "openml_id": 1169,
+      "licence": "OpenML 'Public'; upstream terms unconfirmed",
+      "bytes": 19168157,
+      "rows": 539383,
+      "sha256": "c7683a90b40c2cabb1ddc950413da8efa231c058327b8c95511c40af13516c14",
+      "path": "airlines_openml1169/airlines.arff",
+      "status": "DROPPED by user 2026-12-15: fails the time-order criterion; raw file retained outside the repo, not used"
+    }
   ],
-  "pending": ["insects (Google Drive folder: files not yet enumerated)", "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"]
+  "pending": [
+    "insects (Google Drive folder: files not yet enumerated)",
+    "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
+  ]
 }
