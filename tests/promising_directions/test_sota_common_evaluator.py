@@ -19,7 +19,7 @@ def test_registry_is_consistent_and_covers_the_suite():
     assert suite == set(br.BY_SUITE_NAME), suite ^ set(br.BY_SUITE_NAME)
     assert br.BY_SUITE_NAME["P7s_settled"].key == "p7s"
     assert "P7s_settled" not in br.primary_comparators()
-    assert set(br.primary_comparators()) == {"gated_deployment", "discern_style"}
+    assert set(br.primary_comparators()) == {"gated_deployment", "discern_literal"}
     assert br.BY_KEY["xu_acquisition"].author_code == "unverified"
 
 

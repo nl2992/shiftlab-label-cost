@@ -545,6 +545,37 @@ class DiscernStyleStop(_CertificateStop):
             self.cs0.load(s["cs0"])
 
 
+class _LabelEveryDisagreement:
+    """Acquisition of the published DISCERN protocol (Algorithm 1): request every disagreement (pi = 1) until the
+    budget is spent. Same interface as ``PacedDisagreementAcquisition``. The cap is OUR constraint, not DISCERN's."""
+
+    def __init__(self, horizon: int, budget: int, p_min: float = 1.0, **_):
+        self.T, self.B, self.p_min, self.n_disagree = int(horizon), int(budget), float(p_min), 0
+
+    def propensity(self, t: int, remaining: int, disagree: bool) -> float:
+        return 1.0 if (disagree and remaining > 0) else 0.0
+
+    def note_event(self, disagree: bool) -> None:
+        self.n_disagree += int(disagree)
+
+
+class DiscernLiteralStop(DiscernStyleStop):
+    """DISCERN as printed (arXiv:2609.17560 v2, Algorithm 1): label every disagreement, weights are exactly 1.
+
+    Differs from ``DiscernStyleStop`` only in acquisition. The CS needs a bound ``c`` on the increment; with all
+    weights 1 the increment lies in [-1, 1], so ``c = 1`` (the tightest valid mapping). The budget cap (our task's
+    hard constraint) is the adapter decision: once spent, no further labels and no verdict. This is the strongest
+    reading of the published algorithm for a task where a cap exists.
+    """
+
+    def __init__(self, horizon: int, budget: int, alpha: float, eps: float, *,
+                 rng: np.random.Generator, tier0: bool = False, lam_max: float = 0.5,
+                 name: str = "discern_literal"):  # fmt: skip
+        super().__init__(horizon, budget, alpha, eps, rng=rng, p_min=1.0, tier0=tier0, lam_max=lam_max, name=name)
+        self.acq = _LabelEveryDisagreement(horizon, budget)
+        self.c = 1.0
+
+
 # =============================================================================== gated deployment
 class GatedDeploymentStop(_CertificateStop):
     """Gated deployment (Karampatziakis et al. Section 5.3) on the paired difference.
