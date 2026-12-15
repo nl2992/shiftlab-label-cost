@@ -176,3 +176,12 @@ P4, and is not claimed as novel unless Phase 1 selection shows it carries indepe
 Selection order is the Phase 1.3 order: net-cost improvement, then simplicity, then mechanism
 clarity. A combination is retained only if its interaction adds measurable value over the better
 single component.
+
+## 6. P7s, the variant the paper submits (added 2026-12-14)
+
+Sections 1-5 specify P7 and its ablations. The paper and all 20-dataset results use **P7s**, which keeps P3b's
+promotion and rollback test (`log W >= log(1/alpha)`, no `V_hat` gate) and changes only acquisition:
+multiplier `r = settled_floor (0)` when deployed on the challenger and the recent discounted advantage still favours it
+(SETTLED), `r = r_floor (0.25)` when on the incumbent and `UCB * (T - t) < c_s` with the recent advantage unfavourable
+(HOPELESS), else `r = r_max (1)`; `q = clip(r * pace, p_min, 1)`. `r_max = 1`, so the gate only attenuates, and `q >= p_min`
+keeps rollback monitoring alive. Details and the discrepancy list: `SPEC_RECONCILIATION_8OF10.md`.
