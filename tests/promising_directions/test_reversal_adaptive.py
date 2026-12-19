@@ -152,3 +152,27 @@ def test_eproc_min_evidence_k_star():
         lw += math.log(1 + 0.5)
         assert lw < math.log(20)
     assert lw + math.log(1.5) >= math.log(20)
+
+
+def test_label_lower_bound_and_np_ceiling():
+    import sys, math
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/promising_directions/sota"))
+    from p2_37_bounds import wald_lower_bound, np_power
+    assert abs(wald_lower_bound(0.3) - 23.2) < 0.1 and abs(wald_lower_bound(0.4) - 94.7) < 0.2
+    # NP power is monotone in n and below 1; matches exact size alpha (power at p1=p0 equals alpha)
+    pw = [np_power(n, 0.3) for n in (5, 12, 25, 50)]
+    assert pw == sorted(pw) and pw[-1] < 1.0
+    assert abs(np_power(40, 0.5) - 0.05) < 1e-6
+    # an SPRT-like Monte Carlo cannot beat the Wald bound: simulate Wald SPRT with alpha=0.05, beta=0.2 under p1=0.3 and compare E[N]
+    rng = np.random.default_rng(1)
+    A, B = math.log(0.8 / 0.05), math.log(0.2 / 0.95)  # accept-alt / accept-null thresholds
+    l1, l0 = math.log(0.3 / 0.5), math.log(0.7 / 0.5)
+    ns = []
+    for _ in range(3000):
+        s, n = 0.0, 0
+        while B < s < A:
+            s += l1 if rng.random() < 0.3 else l0
+            n += 1
+        ns.append(n)
+    assert np.mean(ns) >= wald_lower_bound(0.3) * 0.97
