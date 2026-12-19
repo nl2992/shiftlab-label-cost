@@ -81,6 +81,7 @@ class FrontReserveStop(DiscernLiteralStop):
         return "regression" if g_hi < 0.0 else ""
 
     def _ingest(self, w: float, d: int, event_ref: int) -> None:
+        self._last_d = d
         if self.phase == "post" and self.unweighted_post:
             # H-weight (N6 addendum): constant q_mon, so queried disagreements are a uniform sample of disagreements;
             # use the unweighted differences d in {-1,+1} with c = 1 and skip unqueried records and agreements (d == 0).
@@ -91,8 +92,8 @@ class FrontReserveStop(DiscernLiteralStop):
 
     def _after_ingest(self, ref: int) -> None:
         super()._after_ingest(ref)
-        if self.phase == "post" and not self.stopped and self.restart_every:
-            self._post_n += 1
+        if self.phase == "post" and not self.stopped and self.restart_every and getattr(self, "_last_d", 0) != 0:
+            self._post_n += 1  # count only queried disagreements (d != 0); the first N6 version counted every record (bug)
             if self._post_n % int(self.restart_every) == 0:  # N6 diagnostic only: restarts are not alpha-allocated
                 self.cs1 = PrPlEBCS(self.alpha, 0.5)
 
