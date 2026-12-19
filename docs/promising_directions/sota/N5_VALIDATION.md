@@ -20,7 +20,7 @@ Detection probability (reversal rolled back): adv=0.4: P3b 0.73, native 0.68, fi
 - G3 stable label saving vs Ungated (P3b 199.8 labels): P7s native 41%, fr80 52%, fr40 48%, stop 70%, DISCERN-literal 58%: all >= 25% (met).
 - No-benefit world (challenger never better): fr80 spends 119 labels vs 198 for the P7s variants and P3b (no promotion occurs, so P7s spends the whole budget): fr80 is 40% cheaper in labels there and about 8 net-cost units cheaper than P7s native (-8.00 [-8.18,-7.82]).
 - Budget violations: 0 (asserted in every run).
-- Robustness sweeps (100 worlds): ordering of stop vs native does not flip across delay, price, switch cost, budget or rho in the non-reversal-dominated cells; stop is cheaper than native in 15 of 16 sweep cells (monitoring labels are cost), with detection near 0 except budget=400 (native 0.22, ungated 0.45), rho=0.5 (0.14/0.21).
+- Robustness sweeps (100 worlds): stop is cheaper than native in all 16 of 16 sweep cells by point estimate (checked from N5_VAL_OTHER_RESULTS.json; no CIs computed for these 100-world cells), with detection near 0 except budget=400 (native 0.22, ungated 0.45), rho=0.5 (0.14/0.21).
 
 ## Verdict for the Phase 2 tree
 Monitoring outperforms stopping in a defined but narrow regime (strong, persistent, early-enough reversals; adv=0.4 here), with an indicative break-even reversal probability 0.27 for P7s native; not at the registered center. Per the tree: quantify pi*, proceed to Phase 3, and diagnose why cheap monitoring does not detect (insufficient evidence accumulation / rate / stale evidence) before building V1-V3: next is N6.
