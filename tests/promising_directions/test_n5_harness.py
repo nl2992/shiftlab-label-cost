@@ -9,9 +9,9 @@ from n5_synth import World  # noqa: E402
 def test_every_arm_respects_budget_and_is_deterministic():
     w = World(T=600, onset=300)
     for arm in ARMS:
-        a = run_world(arm, w, 3, budget=100, delay=5)
-        b = run_world(arm, w, 3, budget=100, delay=5)
-        assert a == b and a["labels"] <= 100, arm
+        a = run_world(arm, w, 3, budget=200, delay=5)
+        b = run_world(arm, w, 3, budget=200, delay=5)
+        assert a == b and a["labels"] <= 200, arm
 
 
 def test_stable_world_has_no_reversal_metrics():
