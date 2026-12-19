@@ -36,3 +36,6 @@ Any new acquisition policy: acts on information available at the event; preserve
 
 ## 8. Decision rule (Phase 6, binding)
 Adaptive policy beats strongest validation-selected fixed-rate baseline on G1/G2 and G5 on final data -> proceed to IJCAI with theory. Otherwise narrow the claim (7/10) or, if no operating regime where monitoring pays is reproducible on fresh data, stop and report.
+
+## Amendment 1 (2026-12-19, written after N4 and before any validation-seed selection)
+Scope of "strongest validation-selected reversible baseline": the CERTIFIED class only (DISCERN-literal, front_reserve configurations, gated deployment and gated_periodic, P7s variants). Model Picker, Online LLM Picker and Model Selector adapters carry no error control; they win net cost on the retained streams (N4: Pareto set) and lose most under wrong switching (C6b), so they are reported as uncertified references in every table, never as the selected comparator and never dropped. The gates in section 4 are unchanged.
