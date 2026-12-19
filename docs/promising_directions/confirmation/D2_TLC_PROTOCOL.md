@@ -1,0 +1,7 @@
+# D2 protocol: NYC TLC yellow taxi (COVID-era shift) frozen-model loss stream (written BEFORE any loss is computed)
+
+Data: six monthly parquet files (D_DOWNLOAD_MANIFEST.json), outside the repo. Rows used: payment_type == 1 (card; tips recorded), pickup and dropoff timestamps inside the file's month, trip_distance > 0, fare_amount > 0. Rows sorted by tpep_pickup_datetime.
+Task: label y = 1 if tip_amount >= 0.2 * fare_amount ("generous tip"), else 0. Features: pickup hour, pickup weekday, trip_distance, fare_amount, passenger_count, RatecodeID, VendorID, PULocationID, DOLocationID, trip duration in minutes (all numeric as given; no encoding tuned).
+Frozen models: HistGradientBoostingClassifier(max_iter=100, random_state=0). Incumbent f0: trained on 50,000 rows sampled uniformly (numpy seed 0) from 2019-01. Challenger f1: trained on 25,000 rows from 2019-01 plus 25,000 rows from 2019-07 (seed 0). No refitting. Loss: 0/1 misclassification.
+Evaluation months (never used in training): 2020-01, 2020-07, 2021-01, 2021-07. Episodes: within each month take the time-sorted valid rows, stride s = floor(n/2000) (so an episode of T = 2000 events spans the month); two episodes per month at row offsets 0 and floor(s/2) (disjoint rows), giving 8 episodes. Delay = 24. 
+Nothing about the models, training sizes, threshold 0.2, stride, or offsets is tuned after seeing losses; if the challenger is not better, or is better throughout, that is the result. Arms, settings and seeds as D2_GAS_PROTOCOL.md (5000-5099; B=200, c_q=0.05, c_s=5).

@@ -23,13 +23,7 @@
    "sha256": "c7683a90b40c2cabb1ddc950413da8efa231c058327b8c95511c40af13516c14",
    "path": "airlines_openml1169/airlines.arff",
    "status": "DROPPED by user 2026-12-15: fails the time-order criterion; raw file retained outside the repo, not used"
-  }
- ],
- "pending": [
-  "insects (Google Drive folder: files not yet enumerated)",
-  "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
- ],
- "pending_proposals": [
+  },
   {
    "family": "nyc_tlc_yellow",
    "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/<file>",
@@ -37,32 +31,43 @@
    "files": [
     {
      "name": "yellow_tripdata_2019-01.parquet",
-     "bytes": 110439634
+     "bytes": 110439634,
+     "sha256": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d"
     },
     {
      "name": "yellow_tripdata_2019-07.parquet",
-     "bytes": 93877343
+     "bytes": 93877343,
+     "sha256": "f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4"
     },
     {
      "name": "yellow_tripdata_2020-01.parquet",
-     "bytes": 93562858
+     "bytes": 93562858,
+     "sha256": "0c32c1d5ef0d37ac3ff1a3f1880f247cc40165edf18626e5a86866296a4a5b93"
     },
     {
      "name": "yellow_tripdata_2020-07.parquet",
-     "bytes": 13387778
+     "bytes": 13387778,
+     "sha256": "14a450d61c1828a3e9f3f29e3e2594b4c0eb687cd2fb0e9eeb2e10dbed9e4eb2"
     },
     {
      "name": "yellow_tripdata_2021-01.parquet",
-     "bytes": 21686067
+     "bytes": 21686067,
+     "sha256": "66af41de61fcd2d86f8b3365576cc44486dba5559812d2a3ed334d76437422dd"
     },
     {
      "name": "yellow_tripdata_2021-07.parquet",
-     "bytes": 43697690
+     "bytes": 43697690,
+     "sha256": "14354e321ef5ded1c3419104ff9e63c512121c355b978b7f88a542722153b630"
     }
    ],
    "total_bytes": 376651358,
-   "status": "sizes read by HEAD only; NOT downloaded; awaiting per-file user authorisation",
-   "why": "chronological, dated, COVID-era demand/tip shift; frozen models trained on early months"
+   "status": "downloaded 2026-12-19 after the user authorised all six files in chat (sizes matched the HEAD check)",
+   "why": "chronological, dated, COVID-era demand/tip shift; frozen models trained on early months",
+   "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw/nyc_tlc_yellow (outside the repo)"
   }
+ ],
+ "pending": [
+  "insects (Google Drive folder: files not yet enumerated)",
+  "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
  ]
 }
