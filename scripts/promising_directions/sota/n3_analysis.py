@@ -22,15 +22,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("n3"); ap.add_argument("c6"); ap.add_argument("n2"); ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    n3, src = load(a.n3), {"c6": load(a.c6), "n2": load(a.n2)}
-    keys = sorted(set(n3) & set(src["c6"]) & set(src["n2"]))
+    refs = dict(REFS)
+    if a.n2 == "none":  # swap control: N2 swap may be incomplete, so drop the stop reference
+        refs.pop("P7s_stop")
+        src = {"c6": load(a.c6)}
+        n3 = load(a.n3)
+        keys = sorted(set(n3) & set(src["c6"]))
+    else:
+        n3, src = load(a.n3), {"c6": load(a.c6), "n2": load(a.n2)}
+        keys = sorted(set(n3) & set(src["c6"]) & set(src["n2"]))
     res = {"n_episodes": len(keys), "means": {}, "results": {}}
     for split in ("all", "dev", "confirm"):
         ks = [k for k in keys if split == "all" or n3[k]["split"] == split]
         res["means"][split] = {arm: {m: float(np.mean([n3[k][m][arm] for k in ks])) for m in ("cost", "labels", "switches", "loss", "promoted", "rolled_back")} for arm in ARMS}
         res["results"][split] = {}
         for arm in ARMS:
-            for ref, (s, rk) in REFS.items():
+            for ref, (s, rk) in refs.items():
                 d: dict[str, list[float]] = {}
                 for k in ks:
                     d.setdefault(k[0], []).append(n3[k]["cost"][arm] - src[s][k]["cost"][rk])
@@ -41,7 +48,7 @@ def main():
     for arm in ARMS:
         mm = res["means"]["all"][arm]
         print(arm, {k: round(v, 2) for k, v in mm.items()})
-        for ref in REFS:
+        for ref in refs:
             r = res["results"]["all"][f"{arm}-{ref}"]
             print("   vs", ref, round(r["mean"], 2), [round(r["lo"], 2), round(r["hi"], 2)], r["arm_cheaper_datasets"], "/", r["n_datasets"])
 
