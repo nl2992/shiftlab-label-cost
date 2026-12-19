@@ -9,7 +9,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import common_evaluator as ce  # noqa: E402
 
-rows = [json.loads(l) for l in open(sys.argv[1])]
+import gzip
+rows = [json.loads(l) for l in (gzip.open(sys.argv[1], 'rt') if sys.argv[1].endswith('.gz') else open(sys.argv[1]))]
 REFS = ["fr80_q05", "P7s_native", "P7s_stop", "P3b_ungated", "discern_literal"]
 ARMS = ["VE3"] + REFS
 agg = defaultdict(lambda: defaultdict(list))  # (kind, arm, stream, episode) -> metric -> list over seeds
