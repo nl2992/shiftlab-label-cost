@@ -13,6 +13,7 @@ Hard budget respected in both. Propensities are frozen at issue time and predict
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -168,7 +169,7 @@ class ReversalAdaptiveStop(FrontReserveStop):
     """
 
     def __init__(self, horizon, budget, alpha, *, rng, variant="V1", reserve=80, window=50, q_lo=0.02,
-                 weighted=False, const_q=None, name=None):  # fmt: skip
+                 weighted=False, const_q=None, detector="cs", gamma=0.97, n0=10.0, lam_max=0.5, name=None):  # fmt: skip
         if variant not in ("V1", "V2"):
             raise ValueError(variant)
         super().__init__(horizon, budget, alpha, 0.0, rng=rng, reserve=reserve if reserve > 0 else 0, q_mon=q_lo,
@@ -178,6 +179,13 @@ class ReversalAdaptiveStop(FrontReserveStop):
         self.variant, self.q_lo, self.const_q, self.weighted = variant, q_lo, const_q, bool(weighted)
         self.horizon = int(horizon)
         self._win_n, self._win_sum = 0, 0.0
+        # detector "eproc": adaptive-bet e-process for the null "queried disagreement differences have conditional mean >= 0".
+        # W *= 1 - lam*d with lam = clip(-m_hat, 0, lam_max) predictable (discounted mean of PAST d, shrunk with n0), so lam = 0 while the
+        # challenger looks fine and stale pre-reversal wins never have to be overturned. Ville: P(sup W >= 1/alpha) <= alpha per segment.
+        if detector not in ("cs", "eproc"):
+            raise ValueError(detector)
+        self.detector, self._gamma, self._n0, self._lam_max = detector, float(gamma), float(n0), float(lam_max)
+        self._dn, self._ds, self._logw, self._thr = 0.0, 0.0, 0.0, math.log(1.0 / alpha)
 
     def multiplier(self) -> float:
         if self.variant == "V2" and self._win_n >= 10 and self._win_sum / self._win_n < 0.10:
@@ -185,15 +193,29 @@ class ReversalAdaptiveStop(FrontReserveStop):
         return 1.0
 
     def _ingest(self, w, d, event_ref):
+        if self.phase == "post" and self.detector == "eproc":
+            if d != 0:
+                m_hat = self._ds / (self._n0 + self._dn)          # uses PAST labels only
+                lam = min(max(-m_hat, 0.0), self._lam_max)
+                self._logw += math.log(1.0 - lam * d)
+                self._dn = self._gamma * self._dn + 1.0
+                self._ds = self._gamma * self._ds + d
+                self._win_n, self._win_sum = self._dn, self._ds     # V2 multiplier reads the discounted statistics
+            return
         if self.phase == "post" and d != 0:
             self._win_n += 1
             self._win_sum += d
         super()._ingest(w, d, event_ref)
 
+    def _check(self) -> str:
+        if self.phase == "post" and self.detector == "eproc":
+            return "regression" if self._logw >= self._thr else ""
+        return super()._check()
+
     def _after_ingest(self, ref):
         before = self.cs1
         super()._after_ingest(ref)
-        if self.cs1 is not before:  # window restarted
+        if self.detector == "cs" and self.cs1 is not before:  # window restarted
             self._win_n, self._win_sum = 0, 0.0
 
     def _fire(self, verdict, ref):

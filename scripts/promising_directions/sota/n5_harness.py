@@ -67,6 +67,8 @@ ARMS = {
     "V1_norestart": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", window=None),
     "V1_constq": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", const_q=0.3),
     "V1_noreserve": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", reserve=0),
+    "VE1": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", detector="eproc", window=None, name="VE1"),
+    "VE2": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V2", detector="eproc", window=None, name="VE2"),
     "gp_q05": lambda T, B, cq, cs, d, r: GatedPeriodicStop(T, B, ALPHA, rng=r, q_mon=0.05),
     "discern_literal": lambda T, B, cq, cs, d, r: DiscernLiteralStop(T, B, ALPHA, 0.0, rng=r),
 }
