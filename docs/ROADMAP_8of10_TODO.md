@@ -57,3 +57,5 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [x] N8 VE3 (evidence-ramped acquisition + e-process rollback): dev slabs A,B; validation (sota/N8_VALIDATION.md): mean3 cost 284.64 vs fr80_q05 285.76 (-1.11 [-1.71,-0.52]), stable labels 98, 0 violations, 0 false rollbacks; frozen (N8_FREEZE.md)
 - [x] N8f final-block run of frozen VE3 (sota/N8_FINAL.md): replicates validation: mean3 -1.48 [-2.14,-0.82] vs fr80_q05, -6.1 at adv=0.4, 0 false rollbacks/violations; loses to DISCERN-literal by +19 in stable world
 - [x] N11-N13 theory written: docs/promising_directions/THEORY_IJCAI.md (Thm 1 validity incl. e-process rollback + proof + tests; Thm 2 observability k*=8 and binomial ceiling; Thm 3 stylised economic value and pi*). Full-text/peer-check of proofs still open (N17).
+- [x] N15 null check (sota/N15_NULL_RESULTS.md): VE3 5000 worlds each: false promotion 0/5000 under exact null, false rollbacks 0/5000 (stable), 0 budget violations
+- [x] N14 matched label/detection reading (sota/N14_MATCHED.md): Pareto point shown; 20%-at-matched-detection NOT demonstrated
