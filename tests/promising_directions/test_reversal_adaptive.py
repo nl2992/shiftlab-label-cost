@@ -140,3 +140,15 @@ def test_ve3_budget_causality_and_stable_label_spend_below_paced():
         pol = ReversalAdaptiveStop(2000, 200, 0.05, rng=policy_rng(5, 3, "x"), detector="eproc", window=None, ramp=ramp)
         labs.append(run_episode(pol, model_predictions=preds, labels=labels, delay=24, budget=200, label_price=0.1, switch_cost=5.0, trace=False).requested_labels)
     assert labs[1] < labs[0] - 30
+
+
+def test_eproc_min_evidence_k_star():
+    # Theorem 2A: with lam_max = 1/2 and alpha = 0.05 no rollback is possible with fewer than 8 queried negative disagreements.
+    import math
+    k_star = math.ceil(math.log(20) / math.log(1.5))
+    assert k_star == 8
+    lw = 0.0
+    for i in range(k_star - 1):
+        lw += math.log(1 + 0.5)
+        assert lw < math.log(20)
+    assert lw + math.log(1.5) >= math.log(20)
