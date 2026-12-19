@@ -111,3 +111,32 @@ def test_eproc_policy_budget_causality():
         outs.append(res.records)
     for ra, rb in zip(outs[0][:1200], outs[1][:1200]):
         assert (ra["requested"], ra["query_probability"], ra["deployed_model"]) == (rb["requested"], rb["query_probability"], rb["deployed_model"])
+
+
+def test_ve3_ramp_state_uses_only_past_and_floor_while_fine():
+    pol = ReversalAdaptiveStop(2000, 200, 0.05, rng=np.random.default_rng(0), detector="eproc", window=None, ramp=True)
+    pol._mu0 = 0.4
+    assert pol.deterioration() == 0.0                      # prior advantage fine -> floor
+    for _ in range(30):
+        pol._rn = pol._gr * pol._rn + 1.0; pol._rs = pol._gr * pol._rs - 1.0
+    assert pol.deterioration() > 0.9                       # sustained negative differences -> ramp to pace
+
+
+def test_ve3_budget_causality_and_stable_label_spend_below_paced():
+    base = generate(World(adv=0.4), 8); alt = base.copy(); alt[1200:] = generate(World(adv=0.4, a_good=-0.4, rho=0.6), 97)[1200:]
+    outs = []
+    for losses in (base, alt):
+        preds, labels = rv.build_stream(losses, "zeros", np.random.default_rng(0))
+        pol = ReversalAdaptiveStop(2000, 200, 0.05, rng=policy_rng(5, 2, "VE3"), detector="eproc", window=None, ramp=True)
+        res = run_episode(pol, model_predictions=preds, labels=labels, delay=24, budget=200, label_price=0.1, switch_cost=5.0, trace=True)
+        assert res.requested_labels <= 200
+        outs.append(res.records)
+    for ra, rb in zip(outs[0][:1200], outs[1][:1200]):
+        assert (ra["requested"], ra["query_probability"], ra["deployed_model"]) == (rb["requested"], rb["query_probability"], rb["deployed_model"])
+    stable = generate(World(kind="stable"), 9)
+    preds, labels = rv.build_stream(stable, "zeros", np.random.default_rng(0))
+    labs = []
+    for ramp in (False, True):
+        pol = ReversalAdaptiveStop(2000, 200, 0.05, rng=policy_rng(5, 3, "x"), detector="eproc", window=None, ramp=ramp)
+        labs.append(run_episode(pol, model_predictions=preds, labels=labels, delay=24, budget=200, label_price=0.1, switch_cost=5.0, trace=False).requested_labels)
+    assert labs[1] < labs[0] - 30

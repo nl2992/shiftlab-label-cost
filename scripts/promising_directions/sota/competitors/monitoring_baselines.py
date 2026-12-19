@@ -155,6 +155,9 @@ class _PacedReserve:
         else:
             rho = (self.n_disagree + 0.25 * 20.0) / (t + 20.0)
             q = float(np.clip(remaining / max(rho * (self.T - t), 1e-9), self.q_lo, 1.0))
+        if self.owner.ramp:
+            f = self.owner.q_floor
+            q = f + self.owner.deterioration() * (max(q, f) - f)
         return min(1.0, q * self.owner.multiplier())
 
     def note_event(self, disagree):
@@ -169,7 +172,8 @@ class ReversalAdaptiveStop(FrontReserveStop):
     """
 
     def __init__(self, horizon, budget, alpha, *, rng, variant="V1", reserve=80, window=50, q_lo=0.02,
-                 weighted=False, const_q=None, detector="cs", gamma=0.97, n0=10.0, lam_max=0.5, name=None):  # fmt: skip
+                 weighted=False, const_q=None, detector="cs", gamma=0.97, n0=10.0, lam_max=0.5,
+                 ramp=False, q_floor=0.05, theta_hi=0.20, theta_lo=0.0, gamma_r=0.95, n0_r=10.0, name=None):  # fmt: skip
         if variant not in ("V1", "V2"):
             raise ValueError(variant)
         super().__init__(horizon, budget, alpha, 0.0, rng=rng, reserve=reserve if reserve > 0 else 0, q_mon=q_lo,
@@ -186,6 +190,15 @@ class ReversalAdaptiveStop(FrontReserveStop):
             raise ValueError(detector)
         self.detector, self._gamma, self._n0, self._lam_max = detector, float(gamma), float(n0), float(lam_max)
         self._dn, self._ds, self._logw, self._thr = 0.0, 0.0, 0.0, math.log(1.0 / alpha)
+        # VE3 ramp (N8): floor-level acquisition while the discounted post-promotion advantage looks fine, ramping to the budget pace
+        self.ramp, self.q_floor, self._th_hi, self._th_lo = bool(ramp), float(q_floor), float(theta_hi), float(theta_lo)
+        self._gr, self._n0r, self._rn, self._rs = float(gamma_r), float(n0_r), 0.0, 0.0
+        self._pre_n, self._pre_s, self._mu0 = 0, 0.0, 0.0
+
+    def deterioration(self) -> float:
+        """VE3 ramp s_t in [0, 1] from past released labels only."""
+        m = (self._rs + self._n0r * self._mu0) / (self._n0r + self._rn)
+        return float(min(max((self._th_hi - m) / (self._th_hi - self._th_lo), 0.0), 1.0))
 
     def multiplier(self) -> float:
         if self.variant == "V2" and self._win_n >= 10 and self._win_sum / self._win_n < 0.10:
@@ -193,6 +206,12 @@ class ReversalAdaptiveStop(FrontReserveStop):
         return 1.0
 
     def _ingest(self, w, d, event_ref):
+        if self.phase == "pre" and d != 0:
+            self._pre_n += 1
+            self._pre_s += d
+        if self.phase == "post" and self.ramp and d != 0:
+            self._rn = self._gr * self._rn + 1.0
+            self._rs = self._gr * self._rs + d
         if self.phase == "post" and self.detector == "eproc":
             if d != 0:
                 m_hat = self._ds / (self._n0 + self._dn)          # uses PAST labels only
@@ -223,6 +242,7 @@ class ReversalAdaptiveStop(FrontReserveStop):
         n_dis = self.acq.n_disagree
         super()._fire(verdict, ref)
         if was_pre and self.phase == "post":
+            self._mu0 = self._pre_s / self._pre_n if self._pre_n else 0.0
             self.acq = _PacedReserve(self, self.horizon, self.q_lo, self.const_q, n_dis)
             if self.weighted:
                 self.c = 1.0 / self.q_lo
