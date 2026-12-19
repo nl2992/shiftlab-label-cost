@@ -1,0 +1,22 @@
+{
+ "gas_sensor": {
+  "delay": 24,
+  "sha256": "9657eb90d0de335c2be69e1afb100f81949f383a3f2339a123c5694e24a53d4d",
+  "protocol": "confirmation/D2_GAS_PROTOCOL.md",
+  "mean_err_f0": 0.570375,
+  "mean_err_f1": 0.35375,
+  "per_episode_err_f0": [
+   0.5835,
+   0.5675,
+   0.6785,
+   0.452
+  ],
+  "per_episode_err_f1": [
+   0.261,
+   0.3405,
+   0.394,
+   0.4195
+  ],
+  "disagreement_rate": 0.228625
+ }
+}

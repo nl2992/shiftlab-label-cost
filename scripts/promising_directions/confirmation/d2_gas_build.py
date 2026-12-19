@@ -13,9 +13,12 @@ RAW = Path("/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw/gas_senso
 OUT = ROOT / "docs/promising_directions/results/d2"
 T, DELAY, STARTS = 2000, 24, (4000, 6000, 8000, 10000)
 
-df = pd.read_csv(RAW)
-y = df["class"].astype(str).str.split(";").str[0].astype(float).astype(int).to_numpy()
-X = df.drop(columns=["class"]).to_numpy(float)
+# file rows look like "gas;conc,1:v1,2:v2,..." (libsvm-style "index:value" cells); parse explicitly
+df = pd.read_csv(RAW, dtype=str, header=None, skiprows=1)
+df = df.dropna(axis=1, how="all")  # rows end with a trailing comma
+y = df[0].str.split(";").str[0].astype(int).to_numpy()
+X = np.stack([df[c].str.split(":").str[1].astype(float).to_numpy() for c in df.columns if c != 0], axis=1)
+assert X.shape == (13910, 128) and set(np.unique(y)) == {1, 2, 3, 4, 5, 6}
 def fit(n):
     return make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=2000, random_state=0)).fit(X[:n], y[:n])
 f0, f1 = fit(1000), fit(4000)
