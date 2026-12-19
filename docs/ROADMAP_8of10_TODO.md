@@ -56,3 +56,4 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 
 - [x] N8 VE3 (evidence-ramped acquisition + e-process rollback): dev slabs A,B; validation (sota/N8_VALIDATION.md): mean3 cost 284.64 vs fr80_q05 285.76 (-1.11 [-1.71,-0.52]), stable labels 98, 0 violations, 0 false rollbacks; frozen (N8_FREEZE.md)
 - [ ] N8f final-block run of VE3 and references (worlds 105000:105500)
+- [x] N11-N13 theory written: docs/promising_directions/THEORY_IJCAI.md (Thm 1 validity incl. e-process rollback + proof + tests; Thm 2 observability k*=8 and binomial ceiling; Thm 3 stylised economic value and pi*). Full-text/peer-check of proofs still open (N17).
