@@ -10,7 +10,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 - [x] Freeze f334da8 as reference; branch research/label-cost-8of10 (FREEZE_8OF10.json, 0.1-0.2)
 - [x] Reproduce 20-stream results exactly (F2: 20/20 streams, 307 episodes identical)
 - [x] Freeze P7s comparator (METHOD_SPEC.md, F1)
-- [~] Preregistered protocol: exists per workstream (protocols/, C6/C6B/G prereg). New: one consolidated IJCAI protocol with dev/validation/final seed blocks for all new work  <-- N0
+- [x] Consolidated protocol: protocols/IJCAI_PROTOCOL.md (seed blocks dev 0-99, validation 1000-1499, final 5000+; gates fixed; notes the 20-stream confirm half is already SPENT, so fresh families are the only unspent test)  [N0 done 2026-12-18]
 - [x] Data overlap vs sibling repos (DATA_OVERLAP_REGISTER; 7 source families, not 20)
 - [ ] Differences vs RBDP and Harm Budget documented in one table (FINAL_PRIOR_ART_AUDIT covers PROMOTE/SOLD/EGR; RBDP and Harm Budget not yet)  <-- N1
 - [x] Negative results retained (EconomicStop, C6, C6b, G4)
