@@ -31,10 +31,10 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 - [x] Decision: monitoring pays only for strong early reversals; pi* unstable (diagnose: budget/evidence/delay in N5-N6)
 
 ## Phase 3 Method
-- [~] Pacing variant E2 (pace_horizon 200) done, negative on gate. V1 explicit post-promotion reserve + state-dependent q  <-- N7
-- [ ] V2 adaptive floor from remaining horizon + reversal evidence  <-- N8
-- [ ] V3 economic acquisition J(q), only if V1/V2 informative  <-- N9
-- [ ] Ablations; causal-information and hard-budget tests for each  <-- N10
+- [x] V1 explicit reserve + paced q + unweighted windowed rollback, and V2 state-dependent multiplier: implemented, tested, validated; NEGATIVE (sota/N7_VALIDATION.md): detection 0.27/0.28 at adv=0.4 vs 0.68 for P7s native at equal labels; stable label saving 5.6% < 25%; registered rule selects none  [N7 done, negative]
+- [x] V2 (see N7): done, negative  [N8 folded into N7]
+- [ ] V3 economic acquisition J(q): DEFERRED, not built: N7 shows the deficit is detector power at equal labels, which acquisition changes cannot repair; revisit only if a stronger detector is adopted  <-- N9 (decision pending)
+- [~] Ablation run SKIPPED (failed method); causal-information and hard-budget tests done for V1/V2 (tests/promising_directions/test_reversal_adaptive.py)  <-- N10
 
 ## Phase 4 Theory
 - [~] Thm 1: A1 global alpha spending + per-segment conditional validity drafted (GLOBAL_ALPHA_SPENDING.md); needs delayed-feedback predictability, exhaustion, and adaptive-policy invariance written and reviewed  <-- N11

@@ -1,0 +1,219 @@
+{
+ "V1": {
+  "cost": {
+   "center": 280.0074,
+   "onset=500": 304.9374,
+   "adv=0.4": 291.036,
+   "regime=stable": 226.36,
+   "regime=no_benefit": 236.4844
+  },
+  "labels": {
+   "center": 187.974,
+   "onset=500": 186.114,
+   "adv=0.4": 183.14,
+   "regime=stable": 188.68,
+   "regime=no_benefit": 119.084
+  },
+  "det": {
+   "center": 0.036,
+   "onset=500": 0.062,
+   "adv=0.4": 0.27,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ },
+ "V2": {
+  "cost": {
+   "center": 280.092,
+   "onset=500": 304.18440000000004,
+   "adv=0.4": 287.7056,
+   "regime=stable": 226.3622,
+   "regime=no_benefit": 236.4844
+  },
+  "labels": {
+   "center": 188.34,
+   "onset=500": 185.984,
+   "adv=0.4": 183.696,
+   "regime=stable": 188.702,
+   "regime=no_benefit": 119.084
+  },
+  "det": {
+   "center": 0.024,
+   "onset=500": 0.064,
+   "adv=0.4": 0.278,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ },
+ "fr80_q05": {
+  "cost": {
+   "center": 271.2112,
+   "onset=500": 297.1698,
+   "adv=0.4": 288.88919999999996,
+   "regime=stable": 217.1812,
+   "regime=no_benefit": 236.4844
+  },
+  "labels": {
+   "center": 96.892,
+   "onset=500": 96.798,
+   "adv=0.4": 96.892,
+   "regime=stable": 96.892,
+   "regime=no_benefit": 119.084
+  },
+  "det": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ },
+ "P3b_ungated": {
+  "cost": {
+   "center": 295.389,
+   "onset=500": 286.093,
+   "adv=0.4": 286.637,
+   "regime=stable": 233.957,
+   "regime=no_benefit": 244.655
+  },
+  "labels": {
+   "center": 199.81,
+   "onset=500": 199.81,
+   "adv=0.4": 199.81,
+   "regime=stable": 199.81,
+   "regime=no_benefit": 199.81
+  },
+  "det": {
+   "center": 0.2,
+   "onset=500": 0.216,
+   "adv=0.4": 0.73,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ },
+ "P7s_native": {
+  "cost": {
+   "center": 292.813,
+   "onset=500": 288.908,
+   "adv=0.4": 292.187,
+   "regime=stable": 223.8942,
+   "regime=no_benefit": 244.4832
+  },
+  "labels": {
+   "center": 179.27,
+   "onset=500": 188.22,
+   "adv=0.4": 192.15,
+   "regime=stable": 118.682,
+   "regime=no_benefit": 198.152
+  },
+  "det": {
+   "center": 0.142,
+   "onset=500": 0.16,
+   "adv=0.4": 0.682,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ },
+ "P7s_stop": {
+  "cost": {
+   "center": 284.3124,
+   "onset=500": 284.03619999999995,
+   "adv=0.4": 302.802,
+   "regime=stable": 219.93820000000002,
+   "regime=no_benefit": 244.538
+  },
+  "labels": {
+   "center": 66.964,
+   "onset=500": 103.882,
+   "adv=0.4": 66.56,
+   "regime=stable": 59.922,
+   "regime=no_benefit": 197.52
+  },
+  "det": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ },
+ "discern_literal": {
+  "cost": {
+   "center": 272.329,
+   "onset=500": 299.22240000000005,
+   "adv=0.4": 296.843,
+   "regime=stable": 197.795,
+   "regime=no_benefit": 244.1544
+  },
+  "labels": {
+   "center": 84.03,
+   "onset=500": 88.364,
+   "adv=0.4": 84.03,
+   "regime=stable": 84.03,
+   "regime=no_benefit": 195.784
+  },
+  "det": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": null,
+   "regime=no_benefit": null
+  },
+  "unn_stable": 0.0,
+  "unn_all": {
+   "center": 0.0,
+   "onset=500": 0.0,
+   "adv=0.4": 0.0,
+   "regime=stable": 0.0,
+   "regime=no_benefit": 0.0
+  }
+ }
+}
