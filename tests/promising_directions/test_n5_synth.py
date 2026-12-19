@@ -25,7 +25,6 @@ def test_disagreement_rate_and_conditional_advantage():
 
 def test_regimes_masks():
     assert not reversal_mask(World(kind="stable")).any()
-    assert not reversal_mask(World(kind="no_benefit")).all() or True
     assert reversal_mask(World(kind="step", onset=500)).sum() == 1500
     assert reversal_mask(World(kind="step", onset=500, duration=100)).sum() == 100
     rec = reversal_mask(World(kind="recurring", onset=500))
