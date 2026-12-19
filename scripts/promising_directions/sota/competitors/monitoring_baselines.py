@@ -1,0 +1,116 @@
+"""N3 reversible baselines: certified promotion followed by fixed-rate monitoring with rollback.
+
+ADAPTED, not native: both classes are OUR constructions around published promotion rules. Published guarantees do not
+transfer. Rollback rule: after promotion a FRESH confidence sequence is started on post-promotion increments only; the
+policy rolls back (deploys the incumbent, stops) when its upper bound on G = E[l0 - l1] falls below 0. The post-promotion
+CS is run at level alpha with no allocation against the promotion error (disclosed; this is a monitoring heuristic and the
+rollback error rate is not controlled here).
+
+* GatedPeriodicStop     gated deployment (Karampatziakis et al.) to promote, then constant-propensity ``q_mon`` queries.
+* FrontReserveStop      DISCERN-literal promotion (label every disagreement) but only while remaining budget > ``reserve``;
+                        after promotion, the reserve is spent at constant propensity ``q_mon`` for rollback monitoring.
+Hard budget respected in both. Propensities are frozen at issue time and predictable (they depend only on past events).
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from certificate_stops import DiscernLiteralStop, GatedDeploymentStop, MopeCS, PrPlEBCS  # noqa: E402
+
+
+class _FixedRate:
+    """Constant propensity on disagreements while budget remains (same interface as the pacers)."""
+
+    def __init__(self, q: float, n_disagree: int = 0):
+        self.q, self.n_disagree, self.p_min = float(q), int(n_disagree), float(q)
+
+    def propensity(self, t: int, remaining: int, disagree: bool) -> float:
+        return self.q if (disagree and remaining > 0) else 0.0
+
+    def note_event(self, disagree: bool) -> None:
+        self.n_disagree += int(disagree)
+
+
+class GatedPeriodicStop(GatedDeploymentStop):
+    def __init__(self, horizon, budget, alpha, *, rng, p_min=0.05, q_mon=0.05, name="gated_periodic"):
+        super().__init__(horizon, budget, alpha, rng=rng, p_min=p_min, name=name)
+        if not 0.0 < q_mon <= 1.0:
+            raise ValueError("q_mon in (0,1]")
+        self.q_mon, self.phase, self.promote_event = float(q_mon), "pre", -1
+        self.rolled_back = False
+
+    def _check(self) -> str:
+        g_lo, g_hi = self.gain_bounds
+        if self.phase == "pre":
+            return super()._check()
+        return "discard" if g_hi < 0.0 else ""  # post-promotion: only rollback
+
+    def _fire(self, verdict: str, ref: int) -> None:
+        if self.phase == "pre" and verdict == "deploy":
+            self.phase, self.deployed, self.verdict, self.promote_event = "post", 1, "deploy", int(ref)
+            self._queue.clear()  # pre-promotion evidence is not reused for the rollback test
+            self._pending.clear()
+            self.cs = MopeCS(self.alpha, 1.0 / self.q_mon)
+            self.acq = _FixedRate(self.q_mon, self.acq.n_disagree)
+            self.exhausted = False
+            return
+        if self.phase == "post":
+            self.rolled_back = True
+        super()._fire(verdict, ref)
+
+
+class FrontReserveStop(DiscernLiteralStop):
+    def __init__(self, horizon, budget, alpha, eps, *, rng, reserve=40, q_mon=0.05, name="front_reserve"):
+        super().__init__(horizon, budget, alpha, eps, rng=rng, name=name)
+        if not 0 <= reserve < budget:
+            raise ValueError("0 <= reserve < budget")
+        self.reserve, self.q_mon, self.phase, self.promote_event = int(reserve), float(q_mon), "pre", -1
+        self.rolled_back = False
+        self._pre_acq = self.acq
+        self.acq = _Front(self._pre_acq, self.reserve)
+
+    def _check(self) -> str:
+        if self.phase == "pre":
+            return super()._check()
+        g_lo, g_hi = self.gain_bounds
+        return "regression" if g_hi < 0.0 else ""
+
+    def _fire(self, verdict: str, ref: int) -> None:
+        if self.phase == "pre" and verdict in self.deploy_verdicts:
+            self.phase, self.deployed, self.verdict, self.promote_event = "post", 1, verdict, int(ref)
+            self._queue.clear()
+            self._pending.clear()
+            self.cs1 = PrPlEBCS(self.alpha, 0.5)
+            self.c = 1.0 / self.q_mon
+            self.acq = _FixedRate(self.q_mon, self.acq.n_disagree)
+            self.exhausted = False
+            return
+        if self.phase == "post":
+            self.rolled_back = True
+        super()._fire(verdict, ref)
+
+
+class _Front:
+    """Label every disagreement until only ``reserve`` labels remain; then nothing (reserve kept for monitoring)."""
+
+    def __init__(self, base, reserve):
+        self.base, self.reserve = base, int(reserve)
+        self.p_min = base.p_min
+
+    @property
+    def n_disagree(self):
+        return self.base.n_disagree
+
+    @n_disagree.setter
+    def n_disagree(self, v):
+        self.base.n_disagree = v
+
+    def propensity(self, t, remaining, disagree):
+        return self.base.propensity(t, max(remaining - self.reserve, 0), disagree)
+
+    def note_event(self, disagree):
+        self.base.note_event(disagree)
