@@ -57,6 +57,8 @@ ARMS = {
     **{f"fr{R}_q20": (lambda R: lambda T, B, cq, cs, d, r: FrontReserveStop(T, B, ALPHA, 0.0, rng=r, reserve=R, q_mon=0.20))(R) for R in (40, 120, 160)},
     **{f"fr80_q{int(q*100):02d}_r{K}": (lambda q, K: lambda T, B, cq, cs, d, r: FrontReserveStop(T, B, ALPHA, 0.0, rng=r, reserve=80, q_mon=q, restart_every=K))(q, K)
        for q in (0.20, 0.50) for K in (20, 50)},
+    **{f"fr80_q{int(q*100):02d}_c": (lambda q: lambda T, B, cq, cs, d, r: FrontReserveStop(T, B, ALPHA, 0.0, rng=r, reserve=80, q_mon=q, unweighted_post=True))(q) for q in (0.05, 0.10, 0.20)},
+    "fr80_q20_c_r20": lambda T, B, cq, cs, d, r: FrontReserveStop(T, B, ALPHA, 0.0, rng=r, reserve=80, q_mon=0.20, unweighted_post=True, restart_every=20),
     "gp_q05": lambda T, B, cq, cs, d, r: GatedPeriodicStop(T, B, ALPHA, rng=r, q_mon=0.05),
     "discern_literal": lambda T, B, cq, cs, d, r: DiscernLiteralStop(T, B, ALPHA, 0.0, rng=r),
 }

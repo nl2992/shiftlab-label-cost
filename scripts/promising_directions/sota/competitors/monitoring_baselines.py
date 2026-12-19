@@ -64,9 +64,9 @@ class GatedPeriodicStop(GatedDeploymentStop):
 
 
 class FrontReserveStop(DiscernLiteralStop):
-    def __init__(self, horizon, budget, alpha, eps, *, rng, reserve=40, q_mon=0.05, restart_every=None, name="front_reserve"):
+    def __init__(self, horizon, budget, alpha, eps, *, rng, reserve=40, q_mon=0.05, restart_every=None, unweighted_post=False, name="front_reserve"):
         super().__init__(horizon, budget, alpha, eps, rng=rng, name=name)
-        self.restart_every, self._post_n = restart_every, 0
+        self.restart_every, self._post_n, self.unweighted_post = restart_every, 0, bool(unweighted_post)
         if not 0 <= reserve < budget:
             raise ValueError("0 <= reserve < budget")
         self.reserve, self.q_mon, self.phase, self.promote_event = int(reserve), float(q_mon), "pre", -1
@@ -79,6 +79,15 @@ class FrontReserveStop(DiscernLiteralStop):
             return super()._check()
         g_lo, g_hi = self.gain_bounds
         return "regression" if g_hi < 0.0 else ""
+
+    def _ingest(self, w: float, d: int, event_ref: int) -> None:
+        if self.phase == "post" and self.unweighted_post:
+            # H-weight (N6 addendum): constant q_mon, so queried disagreements are a uniform sample of disagreements;
+            # use the unweighted differences d in {-1,+1} with c = 1 and skip unqueried records and agreements (d == 0).
+            if d != 0:
+                self.cs1.update((d + 1.0) / 2.0)
+            return
+        super()._ingest(w, d, event_ref)
 
     def _after_ingest(self, ref: int) -> None:
         super()._after_ingest(ref)
@@ -93,7 +102,7 @@ class FrontReserveStop(DiscernLiteralStop):
             self._queue.clear()
             self._pending.clear()
             self.cs1 = PrPlEBCS(self.alpha, 0.5)
-            self.c = 1.0 / self.q_mon
+            self.c = 1.0 if self.unweighted_post else 1.0 / self.q_mon
             self.acq = _FixedRate(self.q_mon, self.acq.n_disagree)
             self.exhausted = False
             return
