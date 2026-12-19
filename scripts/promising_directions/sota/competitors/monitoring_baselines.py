@@ -64,8 +64,9 @@ class GatedPeriodicStop(GatedDeploymentStop):
 
 
 class FrontReserveStop(DiscernLiteralStop):
-    def __init__(self, horizon, budget, alpha, eps, *, rng, reserve=40, q_mon=0.05, name="front_reserve"):
+    def __init__(self, horizon, budget, alpha, eps, *, rng, reserve=40, q_mon=0.05, restart_every=None, name="front_reserve"):
         super().__init__(horizon, budget, alpha, eps, rng=rng, name=name)
+        self.restart_every, self._post_n = restart_every, 0
         if not 0 <= reserve < budget:
             raise ValueError("0 <= reserve < budget")
         self.reserve, self.q_mon, self.phase, self.promote_event = int(reserve), float(q_mon), "pre", -1
@@ -78,6 +79,13 @@ class FrontReserveStop(DiscernLiteralStop):
             return super()._check()
         g_lo, g_hi = self.gain_bounds
         return "regression" if g_hi < 0.0 else ""
+
+    def _after_ingest(self, ref: int) -> None:
+        super()._after_ingest(ref)
+        if self.phase == "post" and not self.stopped and self.restart_every:
+            self._post_n += 1
+            if self._post_n % int(self.restart_every) == 0:  # N6 diagnostic only: restarts are not alpha-allocated
+                self.cs1 = PrPlEBCS(self.alpha, 0.5)
 
     def _fire(self, verdict: str, ref: int) -> None:
         if self.phase == "pre" and verdict in self.deploy_verdicts:
