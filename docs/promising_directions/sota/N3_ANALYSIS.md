@@ -1,8 +1,8 @@
 # N3 analysis (main run, 307 episodes x 100 paired seeds; swapped-role harm control PENDING)
 
-Pre-registered in N3_PREREGISTRATION.md; numbers in N3_RESULTS.json (n3_analysis.py). Differences are arm minus reference, negative = arm cheaper, dataset-equal-weight, family-clustered 95% CI. All 6 configurations reported; none dropped. These runs use the frozen C6 seeds (episode-paired), so they are NOT the validation block: no arm is selected here (selection for the primary gates must repeat on seeds 1000-1499). The confirm half is spent; dev/confirm are in the JSON.
+Pre-registered in N3_PREREGISTRATION.md; numbers in N3_RESULTS.json (n3_analysis.py). Differences are arm minus reference, negative = arm cheaper, dataset-equal-weight for differences, family-clustered 95% CI. All 6 configurations reported; none dropped. These runs use the frozen C6 seeds (episode-paired), so they are NOT the validation block: no arm is selected here (selection for the primary gates must repeat on seeds 1000-1499). The confirm half is spent; dev/confirm are in the JSON.
 
-## Dataset-equal-weight means (all episodes)
+## Means over all 307 episodes (episode-weighted; the paired differences below are dataset-equal-weight, so the two weightings differ, see N4)
 | arm | net cost | labels | switches | promoted | rolled back |
 |---|---|---|---|---|---|
 | gp_q05 | 321.08 | 103.3 | 0.59 | 0.59 | 0.00 |
@@ -33,5 +33,12 @@ Pre-registered in N3_PREREGISTRATION.md; numbers in N3_RESULTS.json (n3_analysis
 - The front-reserve arms keep a monitoring reserve and still cost no more than 0.5-1.1 above DISCERN-literal, so a reserve is cheap on stable streams. Whether the reserve buys detection is the N5/N6 question.
 - Phase 1 conditional: P7s as published does NOT remain competitive against strong reversible baselines; the roadmap's "No" branch applies (gap from delayed certification / acquisition pacing). The new method (Phase 3) must be compared against front_reserve, not only P7s.
 
-## Pending
-N3 swapped-role harm control (runs/n3_swap.jsonl, running).
+## Swapped-role harm control (incumbent/challenger exchanged, switching is wrong; N3_RESULTS_SWAP.json; reference = frozen C6b)
+Complete, 307 episodes. Cost vs reference, dataset-equal-weight, family-clustered CI:
+| arm | switches | vs native P7s | vs DISCERN-literal | vs gated |
+|---|---|---|---|---|
+| gp_q05 | 0.04 | -0.88 [-3.9,+2.4] | +1.18 [-0.7,+2.8] | +0.02 |
+| fr40_q05 | 0.05 | -2.26 [-5.2,+0.9] | -0.21 [-0.42,0.0] (12/20) | -1.36 |
+| fr80_q05 | 0.05 | -2.57 [-5.3,+0.6] | -0.51 [-0.9,-0.01] (16/20) | -1.67 |
+| fr80_q10 | 0.06 | -2.72 [-5.3,0.0] | -0.67 [-1.65,-0.01] (15/20) | -1.82 |
+Rollback rate 0.00 throughout. Reading: the front-reserve arms are no more harmful than DISCERN-literal or P7s when switching is the wrong move; their label spend is lower (69-75 vs the 97 of gp). Intervals against native P7s mostly include 0 here, so the harm-side evidence is "no worse", not "better". Caveat: the swap replay has no reversal events inside the episode; it measures wrong-switch loss, not detection.
