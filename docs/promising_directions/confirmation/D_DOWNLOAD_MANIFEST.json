@@ -69,5 +69,21 @@
  "pending": [
   "insects (Google Drive folder: files not yet enumerated)",
   "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
+ ],
+ "pending_proposals": [
+  {
+   "family": "wild_time_huffpost_arxiv",
+   "source": "Wild-Time (Yao et al., NeurIPS 2022 D&B, arXiv 2211.14238); data hosted on Google Drive, fetched by the wild-time-data package (PyPI) or the repo scripts (github.com/huaxiuyao/Wild-Time)",
+   "licence": "HuffPost and arXiv components CC0 per the repo; code MIT; helper package Apache 2.0 (verify at download)",
+   "bytes": "UNKNOWN (not stated in search results)",
+   "status": "NOT downloaded; needs exact file list and size before asking for authorisation"
+  },
+  {
+   "family": "insects",
+   "source": "Souza et al., DMKD 34 (2020), doi 10.1007/s10618-020-00698-5; repository https://sites.google.com/view/uspdsrepository (Google Drive 'USP DS Repository.zip')",
+   "licence": "CC BY 4.0 per the host site",
+   "bytes": "UNKNOWN",
+   "status": "NOT downloaded; archive size and contents not determinable without downloading"
+  }
  ]
 }
