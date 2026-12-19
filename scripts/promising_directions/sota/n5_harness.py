@@ -17,7 +17,7 @@ import reversal_harness as rh  # noqa: E402
 import run_vs_sota as rv  # noqa: E402
 from b3_plus_policy import PlusParams  # noqa: E402
 from certificate_stops import DiscernLiteralStop  # noqa: E402
-from monitoring_baselines import FrontReserveStop, GatedPeriodicStop  # noqa: E402
+from monitoring_baselines import FrontReserveStop, GatedPeriodicStop, ReversalAdaptiveStop  # noqa: E402
 from n5_synth import World, generate, reversal_mask, win_prob  # noqa: E402
 from simulator import policy_rng, run_episode  # noqa: E402
 
@@ -61,6 +61,12 @@ ARMS = {
     "fr80_q20_c_r20": lambda T, B, cq, cs, d, r: FrontReserveStop(T, B, ALPHA, 0.0, rng=r, reserve=80, q_mon=0.20, unweighted_post=True, restart_every=20),
     **{f"fr80_q{int(q*100):02d}_c_r{K}": (lambda q, K: lambda T, B, cq, cs, d, r: FrontReserveStop(T, B, ALPHA, 0.0, rng=r, reserve=80, q_mon=q, unweighted_post=True, restart_every=K))(q, K)
        for q, K in ((0.20, 50), (0.30, 50), (0.30, 100))},
+    "V1": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1"),
+    "V2": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V2"),
+    "V1_weighted": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", weighted=True),
+    "V1_norestart": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", window=None),
+    "V1_constq": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", const_q=0.3),
+    "V1_noreserve": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", reserve=0),
     "gp_q05": lambda T, B, cq, cs, d, r: GatedPeriodicStop(T, B, ALPHA, rng=r, q_mon=0.05),
     "discern_literal": lambda T, B, cq, cs, d, r: DiscernLiteralStop(T, B, ALPHA, 0.0, rng=r),
 }
