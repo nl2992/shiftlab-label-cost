@@ -64,7 +64,7 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 
 ## Phase II (queued AFTER every item above is [x] or explicitly skipped/blocked; details in docs/promising_directions/PHASE2_PLAN_36_47.md)
 - [ ] P2-36 Consolidate all results into one registry; diagnose dominant failure mechanism per regime
-- [ ] P2-37 Information-theoretic lower bound for any valid detector
+- [x] P2-37 Information-theoretic lower bound (THEORY_IJCAI.md Theorem 4: E1[N] KL >= kl(1-beta,alpha); 23.2 labels at p1=0.3; NP fixed-n ceiling table; 8-label k* is a bet-cap artefact; VE3 at adv=0.4 uses ~38 post-onset labels, detects 0.43 vs onset-oracle ceiling 0.81); test passes
 - [ ] P2-38 Oracle frontier (onset, strength, allocation oracles)
 - [ ] P2-39 Counterfactual component diagnosis of the remaining VE3 gap
 - [ ] P2-42 Monitoring regime map (phase diagram; one-factor sweeps then targeted interactions)
