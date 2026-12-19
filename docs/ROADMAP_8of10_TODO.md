@@ -60,3 +60,17 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [x] N15 null check (sota/N15_NULL_RESULTS.md): VE3 5000 worlds each: false promotion 0/5000 under exact null, false rollbacks 0/5000 (stable), 0 budget violations
 - [x] N14 matched label/detection reading (sota/N14_MATCHED.md): Pareto point shown; 20%-at-matched-detection NOT demonstrated
 - [x] N6b spliced reversal on the 20 real streams (sota/N6B_RESULTS.md): VE3 -12.9 [-53.6,-2.5] vs fr80_q05, detects 16%; loses to P7s native (+17.1) and P3b (+23.7), which detect 38%/51%
+
+## Phase II (queued AFTER every item above is [x] or explicitly skipped/blocked; details in docs/promising_directions/PHASE2_PLAN_36_47.md)
+- [ ] P2-36 Consolidate all results into one registry; diagnose dominant failure mechanism per regime
+- [ ] P2-37 Information-theoretic lower bound for any valid detector
+- [ ] P2-38 Oracle frontier (onset, strength, allocation oracles)
+- [ ] P2-39 Counterfactual component diagnosis of the remaining VE3 gap
+- [ ] P2-42 Monitoring regime map (phase diagram; one-factor sweeps then targeted interactions)
+- [ ] P2-40 Economically adaptive acquisition (conditional on P2-39: acquisition timing dominant)
+- [ ] P2-41 Stronger detection (conditional on P2-39: detector dominant)
+- [ ] P2-43 Robustness to unknown reversal distributions
+- [ ] P2-44 Horizon and budget scaling
+- [ ] P2-45 Leave-one-family-out evaluation
+- [ ] P2-46 Claim-evidence register
+- [ ] P2-47 Freeze method and submission audit (fresh final block)
