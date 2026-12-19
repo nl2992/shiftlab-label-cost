@@ -17,7 +17,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 1 Baselines (20 streams, 100 paired seeds, B=200, c_q=.05, c_s=5)
 - [x] Ungated, P7s, Gated deployment, Xu adapter, Model Picker adapter, DISCERN-literal (C6)
-- [~] Stop-at-verdict, fixed-floor on 20 streams: main run done (sota/N2_ANALYSIS.md; stop-at-verdict -1.46 vs native P7s, still +5.71 vs DISCERN-literal at equal labels, so gap = certification timing); swapped-role harm control pending  <-- N2
+- [x] Stop-at-verdict, fixed-floor on 20 streams: main and swapped-role control done (sota/N2_ANALYSIS.md; stop -1.46 vs native when promotion is right; +0.81 [-0.23,+5.26] when wrong, so monitoring pays a little only under wrong promotion)  [N2 done]
 - [x] Gated deployment + periodic monitoring: sota/N3_ANALYSIS.md, main and swapped-role control complete (no better than plain gated)  [N3 done]
 - [x] Front-loaded + reserve: beats native P7s by ~6.7 on 17-18/20 datasets, within 0.4-1.1 of DISCERN-literal, no worse under wrong switching (negative for P7s as published)  [N3 done]
 - [x] Cost decomposition and Pareto: sota/N4_ANALYSIS.md, N4_PARETO.json, N4_pareto.png; Pareto set = Model Picker adapter + never-switch; certified class comparison needed  [N4 done]
