@@ -70,6 +70,8 @@ ARMS = {
     "VE1": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", detector="eproc", window=None, name="VE1"),
     "VE2": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V2", detector="eproc", window=None, name="VE2"),
     "VE3": lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", detector="eproc", window=None, ramp=True, name="VE3"),
+    **{f"VE3{k}": (lambda kw, nm: lambda T, B, cq, cs, d, r: ReversalAdaptiveStop(T, B, ALPHA, rng=r, variant="V1", detector="eproc", window=None, ramp=True, name=nm, **kw))(kw, f"VE3{k}")
+       for k, kw in {"a": dict(n0_r=4.0), "b": dict(n0_r=4.0, theta_hi=0.30), "c": dict(n0_r=4.0, q_floor=0.08), "d": dict(n0_r=2.0, theta_hi=0.30, q_floor=0.08)}.items()},
     "gp_q05": lambda T, B, cq, cs, d, r: GatedPeriodicStop(T, B, ALPHA, rng=r, q_mon=0.05),
     "discern_literal": lambda T, B, cq, cs, d, r: DiscernLiteralStop(T, B, ALPHA, 0.0, rng=r),
 }
