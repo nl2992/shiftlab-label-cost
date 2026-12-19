@@ -27,3 +27,6 @@ Stable regimes keep >=25% label saving vs Ungated; in sufficiently harmful detec
 
 ## Decision rule (Phase 2 tree)
 If monitoring beats stopping somewhere reproducibly: quantify pi*, proceed to Phase 3. Else diagnose in order: budget exhausted before onset (-> reserve, V1); labels collected too slowly (-> adaptive acquisition, V2); labels arrive but rollback fails (-> stale evidence / certificate design). If no credible regime benefits: abandon the superiority claim (Phase 6).
+
+## Amendment 1 (2026-12-19, after the dev-block pilot, before any validation/final run)
+Primary cells (500 worlds each): center, onset=500, adv=0.40, regime=stable, regime=no_benefit. All other cells: 100 worlds. gated_periodic dropped from validation/final blocks (promotes in 7% of pilot worlds). n_final = 500 from the power rule (sota/N5_PILOT.md). Gates, metrics and decision rule unchanged.
