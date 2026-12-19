@@ -1,0 +1,55 @@
+# IJCAI-2027 roadmap to 8/10: loop todo list (reconciled 2026-12-18)
+Deadlines: abstract Jan 4, paper Jan 11, 2027 (AoE). Targets are proposals, not results.
+Operating rules live in docs/promising_directions/LOOP_8OF10.md (one bounded task per wakeup, tests green, commit locally, never push, preregister before running, no tuning on confirm data, negative results reported as negative).
+Status key: [x] done in repo (evidence cited) | [~] partial | [ ] open | [B] blocked on user.
+
+## Key reconciliation finding (honest)
+The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and a pace_horizon method variant. Outcome so far is NEGATIVE against the strongest comparator: P7s loses to DISCERN-literal (C6: +7.2 [+3.2,+17.0], 0/20 wins); the G variant E2 narrows but does not close it (confirm: +2.70 [-3.77,+8.47], 1 win/7 losses). Monitoring pays only for strong early reversals (REVERSAL_ANALYSIS.md; break-even pi* unstable across splits). Per roadmap Phase 6, "adaptive acquisition beats strong fixed-rate monitoring" is currently unsupported; the remaining work is to test it properly with V1-V3, or narrow the claim.
+
+## Phase 0 Freeze
+- [x] Freeze f334da8 as reference; branch research/label-cost-8of10 (FREEZE_8OF10.json, 0.1-0.2)
+- [x] Reproduce 20-stream results exactly (F2: 20/20 streams, 307 episodes identical)
+- [x] Freeze P7s comparator (METHOD_SPEC.md, F1)
+- [~] Preregistered protocol: exists per workstream (protocols/, C6/C6B/G prereg). New: one consolidated IJCAI protocol with dev/validation/final seed blocks for all new work  <-- N0
+- [x] Data overlap vs sibling repos (DATA_OVERLAP_REGISTER; 7 source families, not 20)
+- [ ] Differences vs RBDP and Harm Budget documented in one table (FINAL_PRIOR_ART_AUDIT covers PROMOTE/SOLD/EGR; RBDP and Harm Budget not yet)  <-- N1
+- [x] Negative results retained (EconomicStop, C6, C6b, G4)
+
+## Phase 1 Baselines (20 streams, 100 paired seeds, B=200, c_q=.05, c_s=5)
+- [x] Ungated, P7s, Gated deployment, Xu adapter, Model Picker adapter, DISCERN-literal (C6)
+- [~] Stop-at-verdict, fixed-floor: implemented in reversal harness (5 streams), not in the 20-stream C6 suite  <-- N2
+- [ ] Gated deployment + periodic monitoring  <-- N3
+- [ ] Front-loaded acquisition + reserved budget  <-- N3
+- [~] Cost decomposition and actual-labels reporting (C6 reports labels); Pareto frontier cost-vs-labels not produced  <-- N4
+- [x] Decision tree outcome: P7s NOT competitive vs DISCERN-literal; gap = switch timing/pacing (G1)
+
+## Phase 2 Value of monitoring
+- [~] 2A controlled benchmark: semi-synthetic fork harness done (B1-B8, 5 streams, 200 seeds). Roadmap's exogenous synthetic grid (horizon 2000, onset 500/1000/1500, duration 100/300/persistent, rho, advantage, B, delay, price, switch cost; 500 seeds) NOT done  <-- N5
+- [~] 2B regimes: persistent early/late covered; transient, gradual, recurring, stable, no-promotion not covered  <-- N6
+- [x] End-to-end evaluation (B7); [ ] controlled post-promotion with identical promotion time and budget state  <-- N6
+- [~] Metrics: detection, delay, excess harm, false rollback, labels, net cost, exhaustion exist; "unnecessary rollbacks" and "remaining budget at onset" check
+- [x] Decision: monitoring pays only for strong early reversals; pi* unstable (diagnose: budget/evidence/delay in N5-N6)
+
+## Phase 3 Method
+- [~] Pacing variant E2 (pace_horizon 200) done, negative on gate. V1 explicit post-promotion reserve + state-dependent q  <-- N7
+- [ ] V2 adaptive floor from remaining horizon + reversal evidence  <-- N8
+- [ ] V3 economic acquisition J(q), only if V1/V2 informative  <-- N9
+- [ ] Ablations; causal-information and hard-budget tests for each  <-- N10
+
+## Phase 4 Theory
+- [~] Thm 1: A1 global alpha spending + per-segment conditional validity drafted (GLOBAL_ALPHA_SPENDING.md); needs delayed-feedback predictability, exhaustion, and adaptive-policy invariance written and reviewed  <-- N11
+- [ ] Thm 2: 1-(1-rho q)^h extended to multiple observations, sequential evidence, delay, finite budget  <-- N12
+- [ ] Thm 3: economic value of monitoring regime characterization (use pi* data as empirical check)  <-- N13
+
+## Phase 5 Validation
+- [ ] Matched-label and matched-detection comparisons vs validation-selected reversible baseline; gates >=20% labels at <=5pp detection, 0 budget violations, paired 95% CI  <-- N14
+- [B] Fresh real data, 3-5 new families (D2/D3 blocked on U1: per-file download authorisation; sibling repo already holds frozen CIC-IDS2017, UNSW-NB15, Gas Sensor losses, ask user to approve reuse)  <-- U1
+- [~] Validity: A3 ran >=20,000 boundary-null paths; re-run for any new policy; leakage, delayed-label-across-segment and post-exhaustion tests  <-- N15
+
+## Phase 6 / Submission
+- [ ] Final decision-tree outcome recorded (after N14)  <-- N16
+- [ ] Manuscript update, limitations, reproducibility, anonymisation recheck  <-- N17
+- [B] F8 declarations/submission (user)
+
+## Next wakeup order
+N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7..N10 (Phase 3) -> N11..N13 (theory, can interleave) -> N14, N15, N16, N17.
