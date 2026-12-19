@@ -43,7 +43,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 5 Validation
 - [ ] Matched-label and matched-detection comparisons vs validation-selected reversible baseline; gates >=20% labels at <=5pp detection, 0 budget violations, paired 95% CI  <-- N14
-- [B] Fresh real data, 3-5 new families (D2/D3 blocked on U1: per-file download authorisation; sibling repo already holds frozen CIC-IDS2017, UNSW-NB15, Gas Sensor losses, ask user to approve reuse)  <-- U1
+- [ ] Fresh real data, NEW families only (user decision 2026-12-18: no reuse of sibling streams). Authorised families: Gas Sensor (already downloaded, CC BY 4.0), NYC TLC taxi, Insects (Google Drive zip, size unknown), Wild-Time (arXiv/HuffPost). Before each download list filename, source, size, licence in confirmation/D_DOWNLOAD_MANIFEST.json; raw data stays outside the repo; Insects and Wild-Time component terms to verify first; if a family fails the time-order/licence criteria, drop it and report  <-- D2/D3
 - [~] Validity: A3 ran >=20,000 boundary-null paths; re-run for any new policy; leakage, delayed-label-across-segment and post-exhaustion tests  <-- N15
 
 ## Phase 6 / Submission
