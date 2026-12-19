@@ -1,32 +1,68 @@
 {
-  "downloaded_utc": "2026-12-15",
-  "authorised_by": "user, in chat, per file (Gas Sensor data.csv, Airlines airlines.arff); NSL-KDD swapped for CIC-IDS2017 by the same reply",
-  "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw (outside the repository; raw data is never committed)",
-  "files": [
+ "downloaded_utc": "2026-12-15",
+ "authorised_by": "user, in chat, per file (Gas Sensor data.csv, Airlines airlines.arff); NSL-KDD swapped for CIC-IDS2017 by the same reply",
+ "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw (outside the repository; raw data is never committed)",
+ "files": [
+  {
+   "family": "gas_sensor_drift",
+   "source": "https://archive.ics.uci.edu/static/public/270/data.csv",
+   "dataset_doi": "10.24432/C5MK6M",
+   "licence": "CC BY 4.0 (stated on the UCI page)",
+   "bytes": 23699130,
+   "rows": 13910,
+   "sha256": "0dcc22a2a984483c4c6aed0e227331b9a9aab414532d9fd8ad1c3bad837a7c3d",
+   "path": "gas_sensor_uci270/data.csv"
+  },
+  {
+   "family": "airlines",
+   "source": "https://openml.org/data/v1/download/66526/airlines.arff",
+   "openml_id": 1169,
+   "licence": "OpenML 'Public'; upstream terms unconfirmed",
+   "bytes": 19168157,
+   "rows": 539383,
+   "sha256": "c7683a90b40c2cabb1ddc950413da8efa231c058327b8c95511c40af13516c14",
+   "path": "airlines_openml1169/airlines.arff",
+   "status": "DROPPED by user 2026-12-15: fails the time-order criterion; raw file retained outside the repo, not used"
+  }
+ ],
+ "pending": [
+  "insects (Google Drive folder: files not yet enumerated)",
+  "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
+ ],
+ "pending_proposals": [
+  {
+   "family": "nyc_tlc_yellow",
+   "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/<file>",
+   "licence": "NYC TLC Trip Record Data, published openly by the NYC Taxi and Limousine Commission (open data terms; confirm at download)",
+   "files": [
     {
-      "family": "gas_sensor_drift",
-      "source": "https://archive.ics.uci.edu/static/public/270/data.csv",
-      "dataset_doi": "10.24432/C5MK6M",
-      "licence": "CC BY 4.0 (stated on the UCI page)",
-      "bytes": 23699130,
-      "rows": 13910,
-      "sha256": "0dcc22a2a984483c4c6aed0e227331b9a9aab414532d9fd8ad1c3bad837a7c3d",
-      "path": "gas_sensor_uci270/data.csv"
+     "name": "yellow_tripdata_2019-01.parquet",
+     "bytes": 110439634
     },
     {
-      "family": "airlines",
-      "source": "https://openml.org/data/v1/download/66526/airlines.arff",
-      "openml_id": 1169,
-      "licence": "OpenML 'Public'; upstream terms unconfirmed",
-      "bytes": 19168157,
-      "rows": 539383,
-      "sha256": "c7683a90b40c2cabb1ddc950413da8efa231c058327b8c95511c40af13516c14",
-      "path": "airlines_openml1169/airlines.arff",
-      "status": "DROPPED by user 2026-12-15: fails the time-order criterion; raw file retained outside the repo, not used"
+     "name": "yellow_tripdata_2019-07.parquet",
+     "bytes": 93877343
+    },
+    {
+     "name": "yellow_tripdata_2020-01.parquet",
+     "bytes": 93562858
+    },
+    {
+     "name": "yellow_tripdata_2020-07.parquet",
+     "bytes": 13387778
+    },
+    {
+     "name": "yellow_tripdata_2021-01.parquet",
+     "bytes": 21686067
+    },
+    {
+     "name": "yellow_tripdata_2021-07.parquet",
+     "bytes": 43697690
     }
-  ],
-  "pending": [
-    "insects (Google Drive folder: files not yet enumerated)",
-    "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
-  ]
+   ],
+   "total_bytes": 376651358,
+   "status": "sizes read by HEAD only; NOT downloaded; awaiting per-file user authorisation",
+   "why": "chronological, dated, COVID-era demand/tip shift; frozen models trained on early months"
+  }
+ ]
 }
