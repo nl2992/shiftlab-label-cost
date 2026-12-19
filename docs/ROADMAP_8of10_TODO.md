@@ -59,3 +59,4 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [x] N11-N13 theory written: docs/promising_directions/THEORY_IJCAI.md (Thm 1 validity incl. e-process rollback + proof + tests; Thm 2 observability k*=8 and binomial ceiling; Thm 3 stylised economic value and pi*). Full-text/peer-check of proofs still open (N17).
 - [x] N15 null check (sota/N15_NULL_RESULTS.md): VE3 5000 worlds each: false promotion 0/5000 under exact null, false rollbacks 0/5000 (stable), 0 budget violations
 - [x] N14 matched label/detection reading (sota/N14_MATCHED.md): Pareto point shown; 20%-at-matched-detection NOT demonstrated
+- [x] N6b spliced reversal on the 20 real streams (sota/N6B_RESULTS.md): VE3 -12.9 [-53.6,-2.5] vs fr80_q05, detects 16%; loses to P7s native (+17.1) and P3b (+23.7), which detect 38%/51%
