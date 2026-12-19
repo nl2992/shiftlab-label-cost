@@ -12,7 +12,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 - [x] Freeze P7s comparator (METHOD_SPEC.md, F1)
 - [x] Consolidated protocol: protocols/IJCAI_PROTOCOL.md (seed blocks dev 0-99, validation 1000-1499, final 5000+; gates fixed; notes the 20-stream confirm half is already SPENT, so fresh families are the only unspent test)  [N0 done 2026-12-18]
 - [x] Data overlap vs sibling repos (DATA_OVERLAP_REGISTER; 7 source families, not 20)
-- [ ] Differences vs RBDP and Harm Budget documented in one table (FINAL_PRIOR_ART_AUDIT covers PROMOTE/SOLD/EGR; RBDP and Harm Budget not yet)  <-- N1
+- [x] Differences vs RBDP and Harm Budget: DIFFERENTIATION_HARM_RBDP.md (README-level; full-text recheck deferred to N17)  [N1 done 2026-12-18]
 - [x] Negative results retained (EconomicStop, C6, C6b, G4)
 
 ## Phase 1 Baselines (20 streams, 100 paired seeds, B=200, c_q=.05, c_s=5)
