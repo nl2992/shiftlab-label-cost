@@ -68,3 +68,46 @@ def test_ablation_variants_run_and_respect_budget():
     for kw in ({"weighted": True}, {"window": None}, {"const_q": 0.3}, {"reserve": 0}):
         _, res = episode(l, "V1", **kw)
         assert res.requested_labels <= 200
+
+
+def test_eproc_detector_false_rollback_rate_under_null_and_detects_reversal():
+    # Null: queried disagreement differences with conditional mean >= 0 (here exactly 0 and +0.4). The adaptive-bet e-process
+    # must roll back in at most alpha of paths (Ville), checked by simulation with a Monte Carlo margin.
+    import math
+    rng = np.random.default_rng(0)
+    for p_plus in (0.5, 0.7):
+        fa = 0
+        for _ in range(4000):
+            ds = n0 = 0.0; lw = 0.0
+            for _ in range(200):
+                d = 1 if rng.random() < p_plus else -1
+                lam = min(max(-ds / (10.0 + n0), 0.0), 0.5)
+                lw += math.log(1 - lam * d)
+                n0 = 0.97 * n0 + 1.0; ds = 0.97 * ds + d
+                if lw >= math.log(20):
+                    fa += 1
+                    break
+        assert fa / 4000 <= 0.05 + 0.012, (p_plus, fa / 4000)
+    # reversal after a long favourable stretch is detected despite the stale wins
+    ds = n0 = 0.0; lw = 0.0; det = None
+    seq = [1] * 60 + [-1] * 40
+    for i, d in enumerate(seq):
+        lam = min(max(-ds / (10.0 + n0), 0.0), 0.5)
+        lw += math.log(1 - lam * d); n0 = 0.97 * n0 + 1.0; ds = 0.97 * ds + d
+        if lw >= math.log(20) and det is None:
+            det = i
+    assert det is not None and det < 100
+
+
+def test_eproc_policy_budget_causality():
+    l = generate(World(adv=0.4), 7)
+    base = l; alt = l.copy(); alt[1200:] = generate(World(adv=0.4, a_good=-0.4, rho=0.6), 98)[1200:]
+    outs = []
+    for losses in (base, alt):
+        preds, labels = rv.build_stream(losses, "zeros", np.random.default_rng(0))
+        pol = ReversalAdaptiveStop(2000, 200, 0.05, rng=policy_rng(5, 1, "VE"), variant="V2", detector="eproc", window=None)
+        res = run_episode(pol, model_predictions=preds, labels=labels, delay=24, budget=200, label_price=0.1, switch_cost=5.0, trace=True)
+        assert res.requested_labels <= 200
+        outs.append(res.records)
+    for ra, rb in zip(outs[0][:1200], outs[1][:1200]):
+        assert (ra["requested"], ra["query_probability"], ra["deployed_model"]) == (rb["requested"], rb["query_probability"], rb["deployed_model"])
