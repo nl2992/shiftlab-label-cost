@@ -53,3 +53,6 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Next wakeup order
 N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7..N10 (Phase 3) -> N11..N13 (theory, can interleave) -> N14, N15, N16, N17.
+
+- [x] N8 VE3 (evidence-ramped acquisition + e-process rollback): dev slabs A,B; validation (sota/N8_VALIDATION.md): mean3 cost 284.64 vs fr80_q05 285.76 (-1.11 [-1.71,-0.52]), stable labels 98, 0 violations, 0 false rollbacks; frozen (N8_FREEZE.md)
+- [ ] N8f final-block run of VE3 and references (worlds 105000:105500)
