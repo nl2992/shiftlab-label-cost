@@ -25,7 +25,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 2 Value of monitoring
 - [~] 2A (N5 in progress): generator+harness+runner+analysis built; dev pilot done (sota/N5_PILOT.md: reversal nearly undetectable at center for every arm); validation block DONE (sota/N5_VALIDATION.md: monitoring beats stop only in the strong-reversal cell, pi*~0.27 for native P7s; selected certified comparator fr80_q05 but it detects 0); final block after method freeze. Earlier: semi-synthetic fork harness done (B1-B8, 5 streams, 200 seeds). Roadmap's exogenous synthetic grid (horizon 2000, onset 500/1000/1500, duration 100/300/persistent, rho, advantage, B, delay, price, switch cost; 500 seeds) NOT done  <-- N5
-- [~] 2B regimes: persistent early/late covered; transient, gradual, recurring, stable, no-promotion not covered  <-- N6
+- [~] 2B regimes: all seven regimes now in the N5 validation block (center/onset, duration=100/300, gradual, recurring, stable, no_benefit; see N5_VALIDATION.md); N6 diagnostic done (sota/N6_DIAGNOSTIC.md: staleness + 1/q weighting + reserve pacing; one corrected arm detects 0.20 at adv=0.4, vs 0.73 for ungated); controlled post-promotion evaluation still open  <-- N6b
 - [x] End-to-end evaluation (B7); [ ] controlled post-promotion with identical promotion time and budget state  <-- N6
 - [~] Metrics: detection, delay, excess harm, false rollback, labels, net cost, exhaustion exist; "unnecessary rollbacks" and "remaining budget at onset" check
 - [x] Decision: monitoring pays only for strong early reversals; pi* unstable (diagnose: budget/evidence/delay in N5-N6)
