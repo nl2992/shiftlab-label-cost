@@ -89,5 +89,14 @@
   "authorisation": "user: 'I approve everything' (2026-12-20); size was unknowable before download (Drive scan page); 2 GB cap used",
   "extracted": "INSECTS/*.csv only (10 files)",
   "raw_dir": "data_confirmation_raw/insects_usp (outside the repo)"
+ },
+ "ijcai_kit": {
+  "file": "FormattingGuidelines-IJCAI-27.zip",
+  "source": "https://www.ijcai.org/sites/default/files/Guidelines/FormattingGuidelines-IJCAI-27.zip",
+  "bytes": 63819,
+  "sha256": "89235f277e977c5b3430a3008e65612269f74f421ed9022904f012caf3083389",
+  "downloaded": "2026-12-20",
+  "authorisation": "user: 'Yes, download it' (2026-12-20)",
+  "used": "ijcai27.sty and named.bst copied unmodified into paper/"
  }
 }

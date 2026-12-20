@@ -1,0 +1,113 @@
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[switch]{lineno}
+\linenumbers
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\pdfinfo{/TemplateVersion (IJCAI.2027.1)}
+\title{Paying for Labels After a Settled Decision:\\Valid Rollback Monitoring, Its Limits, and When It Pays}
+\author{Anonymous submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+Systems that promote a challenger model after a statistical certificate often stop paying for labels at the verdict. We ask whether a budgeted monitoring reserve that can roll the promotion back is worth its cost. An e-process rollback test is valid at level $\alpha$ per segment for any predictable label-acquisition rule, and under constant feedback delay through per-residue-class wealth processes (Theorems~\ref{th:valid} and~\ref{th:delay}), and any valid detector needs at least $\mathrm{kl}(1-\beta,\alpha)/\mathrm{KL}$ labels, so the commonly cited ``eight labels'' is an artefact of the bet cap (Theorem~\ref{th:lb}). A finite-budget, delay-aware ceiling on detection explains when monitoring cannot work (Theorem~\ref{th:ceiling}). We propose evidence-ramped (VE3, VE4) and change-onset-aware (VE5b) acquisition policies. On a fresh synthetic block of 500 reversal worlds per cell, VE5b lowers mean net cost over three reversal cells by 7.4 [6.2, 8.6] against VE4, and detects 78\% of promoted strong reversals at 160 labels, where P7s native needs 191 labels for 73\%. On 19 real streams with a spliced reversal it is the cheapest of six policies (300.8 against 316.1 for VE4), and the result repeats across seeds. A regime map shows that monitoring pays for strong, persistent reversals that arrive early or mid-horizon, with an adequate budget, short delay and cheap labels. On eight natural-drift datasets, where such reversals are rare, VE5b costs 15 more than VE3 and DISCERN-literal is cheapest.
+\end{abstract}
+
+\section{Introduction}
+A deployed model is replaced by a challenger once a sequential test certifies that the challenger is better. The settled decision then ends label acquisition. The challenger may nonetheless turn worse later, through drift or an unlucky certificate, and labels that arrive after the verdict are the only way to notice. Keeping a monitoring reserve costs labels $c_q$ each and a rollback costs a switch $c_s$; the question is when the expected saving from catching a reversal exceeds the monitoring spend.
+
+We answer in three parts. \emph{Validity}: the rollback test stays level-$\alpha$ whatever acquisition rule decides which labels to buy (Section~3). \emph{Limits}: no valid detector can work without a budget, a horizon beyond the feedback delay, and a minimum number of labels, and we give the bounds (Section~4). \emph{Policies and evidence}: three acquisition policies, a regime map of where each is cheapest, and fresh-data checks (Sections~5--6). The policies are compared with DISCERN-literal, the stop-at-verdict rule that never monitors, on synthetic reversal worlds and on real streams with a spliced reversal.
+
+\section{Setting and Cost Model}
+Two frozen models, an incumbent and a challenger, serve a stream of $T$ events. At event $t$ a disagreement occurs with probability $\rho$; if queried (probability $q_t$, an independent coin), the label reveals $d_t\in\{-1,+1\}$, with $+1$ meaning the challenger is right. Labels arrive after a delay $D$. A policy has a budget $B$ of queries. Net cost is the prediction loss plus $c_q$ per label plus $c_s$ per switch. A promotion is correct with prior $1-\pi$ and reverses with probability $\pi$, after which the challenger is worse on a fraction $p_->1/2$ of disagreements.
+
+\section{Valid Rollback}
+After promotion each segment runs a wealth process $W_t=\prod_{s\le t\ \text{queried}}(1-\lambda_s d_s)$ with bets $\lambda_s\in[0,1/2]$; rollback fires when $W_t\ge 1/\alpha$ \cite{ville1939,ramdas2023}.
+\begin{theorem}[Acquisition-invariant validity]\label{th:valid}
+If $q_t$ and $\lambda_t$ are predictable and the query coin is independent of $d_t$ given the past, then $W_t$ is a nonnegative supermartingale under the null and $P(\sup_t W_t\ge 1/\alpha)\le\alpha$.
+\end{theorem}
+The condition covers budget exhaustion, evidence-ramped rates and restarts. The null condition is the conditional-mean statement that the challenger is not worse given the past.
+\begin{theorem}[Delayed feedback]\label{th:delay}
+Let every label arrive exactly $D$ events after issue, let $I_t$ be the information available when event $t$ is issued (released labels, past query decisions and arrivals), and assume the query coin is independent of $d_t$ given $I_t$. (a) If $E[d_t\mid\text{full past}]\ge0$ under the null, Theorem~\ref{th:valid} holds for any bets measurable with respect to $I_t$. (b) If only $E[d_t\mid I_t]\ge0$, split events into the $D$ classes $t\equiv r\pmod D$ with one wealth process $W^r$ per class; rolling back when $\max_r W^r_t\ge D/\alpha$ has level $\alpha$.
+\end{theorem}
+Part~(b) is needed because outcomes pending at issue time can be dependent: if the $D$ outcomes in a block share one fair sign, a single product with bet $1/2$ crosses $1/\alpha$ in 64\% of 20{,}000 simulated null runs ($D=8$, $T=480$), while the class-wise rule crosses in 0.4\% (Appendix~A). The deployed policies use the single product, so their validity under delay is verified by the null experiments below rather than by Theorem~\ref{th:delay}.
+
+\section{What Monitoring Can and Cannot Buy}
+\begin{theorem}[Detection ceiling]\label{th:ceiling}
+For a step reversal at $\tau$ that starts a fresh segment (wealth reset, no labels pending), with $h$ events remaining, delay $D$, remaining budget $R$ and query rate at most $\bar q$,
+\begin{multline*}P(\text{rollback within }h)\le\min\{P(\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)\ge k^*),\\ P(\mathrm{Bin}(R,p_-)\ge k^*)\},\end{multline*}
+with $k^*=\lceil\log(1/\alpha)/\log(1.5)\rceil=8$ at $\alpha=0.05$.
+\end{theorem}
+Detection probability is zero when $R<k^*$ or $h-D<k^*$. The constant $k^*=8$ comes from the bet cap $\lambda_{\max}=1/2$.
+\begin{theorem}[Label lower bound]\label{th:lb}
+For any valid detector, $E_1[N]\,\mathrm{KL}(\mathrm{Bern}(p_1)\|\mathrm{Bern}(\tfrac12))\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
+\end{theorem}
+At $\alpha=0.05$ and power 0.8 this gives at least 94.7, 23.2, 9.9 and 5.2 labels at $p_1=0.4,0.3,0.2,0.1$. The bound is on expected labels under i.i.d.\ outcomes at the stopping time. The economic break-even reversal probability against stop-at-verdict is estimated empirically (Section~6).
+
+\section{Policies}
+\textbf{VE3} reserves 80 labels at the front, promotes through a weight-1 confidence sequence, then queries at a rate that ramps with a discounted post-promotion mean and rolls back by an adaptive-bet e-process. \textbf{VE4} is VE3 with a detection-oriented operating point ($\theta_{hi}=0.30$, $n_{0,r}=4$). \textbf{VE5b} adds a Shiryaev--Roberts change statistic \cite{shiryaev1963,roberts1966} on released post-promotion labels, $R\leftarrow(1+R)\,\mathrm{LR}(d)$, and ramps the query rate from the floor 0.05 to 1 as $\log R$ rises from $\log 3$ to $\log 30$; its query rate drops to the floor in the last 150 events. VE5b's constants were frozen before its final blocks. Its first version (VE5) missed its development targets, VE5b is the single alternative registered afterwards, and the development gate on stable-world labels was relaxed by 0.9 labels before validation; the final synthetic block, scenario block and real seeds were never used before the final run.
+
+\begin{algorithm}[t]\caption{VE5b post-promotion acquisition}\label{alg:ve5b}\small
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} horizon $T$, budget $B$, level $\alpha$, floor $0.05$, $p_1^{\mathrm{ref}}=0.30$, ramp $(R_0,R_1)=(3,30)$, $h_{\min}=150$
+\STATE Front reserve: query 80 labels at the start; promote when the weight-1 confidence sequence certifies the challenger
+\STATE On promotion: $R\leftarrow0$; $p_{\mathrm{good}}\leftarrow\mathrm{clip}((1+\hat\mu_0)/2,\,0.55,\,0.90)$; start a fresh e-process $W\leftarrow1$
+\FOR{each event $t$ with a disagreement}
+\STATE $s\leftarrow\mathrm{clip}\big(\log(R/R_0)/\log(R_1/R_0),\,0,\,1\big)$ (0 if $R\le R_0$)
+\STATE $q_t\leftarrow$ floor $+\,s\,(1-$ floor$)$; if $T-t<h_{\min}$ set $q_t\leftarrow$ floor; if the budget is spent set $q_t\leftarrow0$
+\STATE query the label with probability $q_t$
+\STATE \textbf{when a label $d$ is released:} $R\leftarrow(1+R)\cdot\mathrm{LR}(d)$ with $\mathrm{LR}(+1)=p_1^{\mathrm{ref}}/p_{\mathrm{good}}$, $\mathrm{LR}(-1)=(1-p_1^{\mathrm{ref}})/(1-p_{\mathrm{good}})$; update $W$ with an adaptive bet
+\IF{$W\ge1/\alpha$} \STATE roll back to the incumbent \ENDIF
+\ENDFOR
+\end{algorithmic}\end{algorithm}
+
+\section{Experiments}
+\textbf{Synthetic final block.} Worlds have $T=2000$, $B=200$, delay 24, $c_q=0.10$, $c_s=5$ and a challenger advantage of 0.40 before the reversal; blocks and seeds were fixed before running. Over the three reversal cells VE5b has the lowest mean net cost (Table~\ref{tab:final}). The gain comes from the strong-reversal cell: in the central cell VE5b trails the front reserve, DISCERN-literal, VE3 and VE4 by 1.5 to 5.5, and at onset 500 it trails stop, ungated and native by 4 to 11 (277.1 against 284.7 for VE3, 284.5 for VE4 and 286.0 for the front reserve): $-7.60$ [$-8.77$, $-6.44$] against VE3, $-7.43$ [$-8.63$, $-6.24$] against VE4 and $-8.92$ [$-10.09$, $-7.75$] against the front reserve (Figure~\ref{fig:cost}). In the onset scenarios of the same final run (uniform, early and late onset, 300 worlds each) VE5b is cheapest at uniform onset (245.2 against 258.0 for ungated) and within 0.5 of the cheapest at early onset (233.3 against 232.8), and it loses at late onset (250.8 against 249.1 for the front reserve). In the strong-reversal cell VE5b detects 78\% of promoted reversals at 160.5 labels at cost 260.0, against 72\% at 142.6 labels and 276.7 for VE4 (Figure~\ref{fig:det}). In a separate null experiment of 20,000 stable worlds VE5b made no false rollback (exact 95\% upper bound 0.00018) and no budget violation; VE4 and VE3 also made none.
+\begin{figure*}[t]\centering\includegraphics[width=0.85\textwidth]{figures/fig1_final_cost.pdf}\caption{Mean net cost per world on the fresh synthetic block (lower is better).}\label{fig:cost}\end{figure*}
+\begin{figure}[t]\centering\includegraphics[width=0.8\columnwidth]{figures/fig2_detection_labels.pdf}\caption{Detection of promoted strong reversals against labels used.}\label{fig:det}\end{figure}
+
+\input{tables.tex}
+\textbf{Real streams.} Nineteen real datasets supply the loss streams, and a reversal is spliced into the odd-indexed episodes by a column swap (seeds 7000--7099). VE5b costs 300.8, against 316.1 for VE4, 324.8 for VE3, 314.4 for P7s native, 311.0 for ungated and 328.7 for the front reserve. Family-clustered paired differences are negative against every reference ($-15.26$ [$-64.32$, $-4.06$] against VE4, $-23.96$ against VE3, $-13.54$ against native, $-10.21$ against ungated), with VE5b cheaper on 13 to 16 of 19 datasets.
+
+\textbf{Regime map.} Figure~\ref{fig:map} shows the preferred policy as reversal probability, strength and horizon vary. Development and validation agree on 128 of 144 cells (89\%). Against DISCERN-literal, monitoring pays for strong, persistent reversals at $T=2000$, budgets of 100 to 400, delay up to 100 and label prices up to 0.25. The break-even reversal probability is 0.50 for VE4, 0.57 for VE3, 0.75 for ungated and 0.85 for P7s native.
+\begin{figure*}[t]\centering\includegraphics[width=0.85\textwidth]{figures/fig4_regime_map.pdf}\caption{Preferred policy by reversal probability against reversal strength (left) and horizon (right); faded cells mark ties (validation block).}\label{fig:map}\end{figure*}
+
+\textbf{Scaling.} With budget $0.1T$, VE5b scales well: at $T=10{,}000$ it costs 887 against 980 for VE3 and 925 for VE4 (Figure~\ref{fig:scale}).
+\begin{figure*}[t]\centering\includegraphics[width=0.85\textwidth]{figures/fig3_scaling.pdf}\caption{Net cost per 1000 events against horizon, step-reversal worlds, for a fixed budget (left) and a budget proportional to $T$ (right).}\label{fig:scale}\end{figure*}
+
+\textbf{Natural drift.} On eight further real datasets with natural drift (77 eligible episodes, frozen models, one dataset per source), VE5b is the most expensive policy: $+15.13$ [$+1.35$, $+30.69$] against VE3, $+14.34$ against VE4 and $+24.22$ [$+6.16$, $+45.38$] against DISCERN-literal, with intervals bootstrapped over datasets and VE5b cheaper than VE3 on none of the eight. DISCERN-literal has the lowest mean cost and stop-at-verdict is cheapest on four datasets. VE5b uses 113 labels against 85 to 91 for the non-monitoring policies and makes 0.084 early rollbacks per episode (VE3: 0.000), and only 18 of 77 episodes show a rollback after the first 1000 events from any policy. On ten Insects streams \cite{souza2020} from one sensor family (151 episodes), all eight policies finish within 0.4\% of each other. The Gas Sensor stream \cite{vergara2012} contains no reversal, and one further dataset failed the 2\% disagreement precondition.
+
+\section{Limitations}
+Late, repeated and recovering reversals favour DISCERN-literal (VE5b costs 1.6, 6.1 and 24.6 more than VE3 on fresh worlds). With a fixed budget at horizons of 10,000 events VE5b exhausts its labels before the reversal and detects none, while VE4 stays robust. In stable worlds DISCERN-literal is cheaper. The real-stream reversals are synthetic splices whose episodes two successive checks share (with fresh seeds each time); real control streams show 0.012 false rollbacks per episode, above the synthetic null rate. On natural drift VE5b is costlier than every other policy (eight datasets) or indistinguishable from them (Insects); the frozen models there are weak (error 0.2 to 0.97), and the reversals that make monitoring pay are rare in natural streams (18 of 77 episodes). Validity under delay is verified by simulation, not proved, and the regime bound has one unexplained inconsistency (an observed native-versus-stop gap of 0.01 below a bound of about 0.13), so it is omitted from the main results. The original P7s does not beat DISCERN-literal on 20 real streams. No policy is shown optimal, and a 20\% label saving at matched detection was not reached.
+
+\section{Conclusion}
+Rollback monitoring is valid under any predictable acquisition rule, it needs a budget, a horizon beyond the delay and at least tens of labels at moderate effect sizes, and it pays for strong, persistent, early or mid-horizon reversals. VE5b has the lowest mean cost in that regime on fresh synthetic worlds and on spliced real streams, with the cell-level exceptions listed above. On natural drift, where the regime is rare, not monitoring is cheaper.
+
+\appendix
+\section{Proof sketches and checks}
+\textbf{Theorem~\ref{th:valid}.} On an unqueried event the factor is 1. On a queried disagreement, independence of the coin and $\lambda_t\in[0,1/2]$ give $E[1-\lambda_t d_t\mid\mathcal F_{t-1},\text{queried}]=1-\lambda_tE[d_t\mid\mathcal F_{t-1}]\le1$ under the null, so $W_t$ is a nonnegative supermartingale and Ville's inequality bounds $P(\sup_tW_t\ge1/\alpha)\le\alpha$.
+
+\textbf{Theorem~\ref{th:delay}.} (a) Bets measurable with respect to $I_t$ are measurable with respect to the full past, so Theorem~\ref{th:valid} applies. (b) In class $r$ the outcome of event $t$ is released when event $t+D$ is issued, so each class factor is $I_{t+D}$-measurable and its conditional mean given $I_t$ is at most 1; each $W^r$ is a nonnegative supermartingale and $P(\sup_tW^r_t\ge D/\alpha)\le\alpha/D$. A union bound over the $D$ classes gives level $\alpha$, at a cost of $\log D$ in the evidence threshold. The simulation behind the counterexample is \texttt{tests/promising\_directions/test\_delay\_validity.py}.
+
+\textbf{Theorem~\ref{th:ceiling}.} A rollback from fresh wealth needs $k^*$ released negative queried disagreements, because each factor with $d=-1$ is at most $1+\lambda_{\max}=1.5$ and each with $d=+1$ is at most 1. Queries issued after $\tau+h-D$ are not released within the window, which gives the first binomial; at most $R$ queries remain, which gives the second.
+
+\textbf{Theorem~\ref{th:lb}.} Each queried label is an i.i.d.\ draw from the null or the alternative whatever the acquisition rule, so the log-likelihood ratio at the stopping time $N$ satisfies Wald's identity $E_1[\Lambda_N]=E_1[N]\,\mathrm{KL}$, and the data-processing inequality for the test event gives $E_1[\Lambda_N]\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
+
+\bibliographystyle{named}
+\bibliography{refs}
+\end{document}
