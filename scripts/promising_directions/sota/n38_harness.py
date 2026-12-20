@@ -23,6 +23,8 @@ def make(arm, w, rng):
         return TracedVE3(T, B, ALPHA, rng=rng, variant="V1", detector="eproc", window=None, ramp=True, reserve=int(arm[-3:]), name=arm)
     if arm == "VE5":
         return VE5(T, B, ALPHA, rng=rng)
+    if arm == "VE5b":
+        return VE5(T, B, ALPHA, rng=rng, start=3.0, full=30.0, name="VE5b")
     if arm == "O_onset":
         return OracleMonitor(T, B, ALPHA, rng=rng, kind="onset", t0=onset)
     if arm == "O_strength":
