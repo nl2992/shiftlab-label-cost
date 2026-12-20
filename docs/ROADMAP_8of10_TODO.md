@@ -45,7 +45,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 5 Validation
 - [ ] Matched-label and matched-detection comparisons vs validation-selected reversible baseline; gates >=20% labels at <=5pp detection, 0 budget violations, paired 95% CI  <-- N14
-- [B] Fresh real data, NEW families only (Gas Sensor done, NYC TLC dropped by criterion; Insects and Wild-Time BLOCKED: file sizes unknown and per-file download authorisation needed from the user; ask again if desired) (user decision 2026-12-18: no reuse of sibling streams). Authorised families: Gas Sensor (already downloaded, CC BY 4.0), NYC TLC taxi, Insects (Google Drive zip, size unknown), Wild-Time (arXiv/HuffPost). Before each download list filename, source, size, licence in confirmation/D_DOWNLOAD_MANIFEST.json; raw data stays outside the repo; Insects and Wild-Time component terms to verify first; if a family fails the time-order/licence criteria, drop it and report  <-- D2/D3
+- [x] Fresh real data, NEW families only: Gas Sensor done (no reversal), NYC TLC dropped by criterion, Insects done (confirmation/D2_INSECTS_RESULTS.md: policies indistinguishable on natural drift, 12 of 151 episodes with a reversal), Wild-Time not pursued (text data, unknown size, new model pipeline)
 - [~] Validity: A3 ran >=20,000 boundary-null paths; re-run for any new policy; leakage, delayed-label-across-segment and post-exhaustion tests  <-- N15
 
 ## Phase 6 / Submission
