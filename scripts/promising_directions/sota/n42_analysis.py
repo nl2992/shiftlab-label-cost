@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+SUF = sys.argv[2] if len(sys.argv) > 2 else ""
 rows = [json.loads(l) for l in open(sys.argv[1])]
 POL = ["VE3", "VE4", "fr_q05", "P7s_native", "P3b_ungated", "P7s_stop", "discern_literal"]
 PIS = [0.0, 0.10, 0.25, 0.50, 0.75, 1.0]
@@ -62,7 +63,8 @@ out.append("\n## Monitoring-pays region (VE3 or VE4 preferred): %d of %d sweep c
 for f in SW:
     cells = sorted({(v, int(100 * p)) for (ff, v, p) in pays if ff == f})
     out.append("- %s: %s" % (f, ", ".join("%s@pi=%d%%" % c for c in cells) if cells else "none"))
-(HERE.parents[2] / "docs/promising_directions/sota/P2_42_RESULTS_tables.md").write_text("\n".join(out))  # temporary; the results file wraps it
+(HERE.parents[2] / f"docs/promising_directions/sota/P2_42_RESULTS_tables{SUF}.md").write_text("\n".join(out))  # temporary; the results file wraps it
+json.dump({"%s|%s|%s" % k: v for k, v in tab.items()}, open(HERE.parents[2] / f"docs/promising_directions/sota/runs/p2_42_tab{SUF}.json", "w"))
 print("\n".join(out))
 try:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -77,6 +79,6 @@ try:
         for i, v in enumerate(vals):
             for j, p in enumerate(PIS): ax.text(j, i, sym[tab[(f, v, p)]], ha="center", va="center", color="white", fontsize=9)
     fig.suptitle("Preferred policy (3 VE3, 4 VE4, f front reserve, n P7s native, u ungated, s stop, d DISCERN-literal); dev worlds"); fig.tight_layout()
-    fig.savefig(HERE.parents[2] / "docs/promising_directions/sota/P2_42_map.png", dpi=130)
+    fig.savefig(HERE.parents[2] / f"docs/promising_directions/sota/P2_42_map{SUF}.png", dpi=130)
 except Exception as e:
     print("figure failed", e)
