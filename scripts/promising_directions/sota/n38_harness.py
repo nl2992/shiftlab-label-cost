@@ -31,6 +31,12 @@ def make(arm, w, rng):
     if arm == "VE5b_CW":
         from ve5_cw import VE5CW
         return VE5CW(T, B, ALPHA, rng=rng, start=3.0, full=30.0, name="VE5b_CW", delay=24)
+    if arm == "VE6":
+        from ve6 import VE6
+        return VE6(T, B, ALPHA, rng=rng, name="VE6", c_q=0.10, c_s=5.0, delay=24)
+    if arm in ("Periodic", "DISCERNmon", "Windowed", "DECuSum"):
+        import qcd_baselines as Q
+        return {"Periodic": Q.periodic, "DISCERNmon": Q.discern_monitor, "Windowed": Q.windowed, "DECuSum": Q.DECuSum}[arm](T, B, ALPHA, rng=rng)
     if arm == "O_onset":
         return OracleMonitor(T, B, ALPHA, rng=rng, kind="onset", t0=onset)
     if arm == "O_strength":
@@ -45,7 +51,7 @@ def run_world(arm, w, seed, delay=24, price=0.10, switch=5.0, budget=200):
         arm, delay = "VE3t", 1
     l = generate(w, seed)
     preds, labels = rv.build_stream(l, "zeros", np.random.default_rng(0))
-    pol = make(arm, w, policy_rng(7919, seed, "VE3" if arm in ("VE3t", "VE3_R120", "VE3_R160") else ("VE3b" if arm == "VE4" else ("VE5b" if arm == "VE5b_CW" else arm))))  # same rng stream as VE3: paired
+    pol = make(arm, w, policy_rng(7919, seed, "VE3" if arm in ("VE3t", "VE3_R120", "VE3_R160") else ("VE3b" if arm == "VE4" else ("VE5b" if arm in ("VE5b_CW", "VE6") else ("VE3" if arm in ("Periodic", "DISCERNmon", "Windowed", "DECuSum") else arm)))))  # same rng stream as VE3: paired
     res = run_episode(pol, model_predictions=preds, labels=labels, delay=delay, budget=budget, label_price=price, switch_cost=switch, trace=True)
     assert res.requested_labels <= budget
     m = metrics(res, w, price, switch, budget)

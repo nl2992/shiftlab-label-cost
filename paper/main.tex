@@ -19,6 +19,7 @@
 \linenumbers
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \pdfinfo{/TemplateVersion (IJCAI.2027.1)}
 \title{Paying for Labels After a Settled Decision:\\Valid Rollback Monitoring, Its Limits, and When It Pays}
 \author{Anonymous submission}
@@ -53,15 +54,22 @@ The deployed certificate ingests released labels in event order, and each bet is
 
 \section{What Monitoring Can and Cannot Buy}
 \begin{theorem}[Detection ceiling]\label{th:ceiling}
-For a step reversal at $\tau$ that starts a fresh segment (wealth reset, no labels pending), after which each disagreement has $d=-1$ with probability $p_->1/2$ independently of the past, with $h$ events remaining, delay $D$, remaining budget $R$ and query rate at most $\bar q$,
-\begin{multline*}P(\text{rollback within }h)\le\min\{P(\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)\ge k^*),\\ P(\mathrm{Bin}(R,p_-)\ge k^*)\},\end{multline*}
-with $k^*=\lceil\log(1/\alpha)/\log(1.5)\rceil=8$ at $\alpha=0.05$.
+Condition on the history at a reversal time $\tau$, with current wealth $W_\tau$, $m$ queried labels pending, and remaining budget $R$. After $\tau$ each disagreement has $d=-1$ with probability $p_->1/2$ independently of the past, and the query rate is at most $\bar q$. With $h$ events remaining, delay $D$ and
+\[k_\tau=\max\Big\{0,\Big\lceil\tfrac{\log(1/\alpha)-\log W_\tau}{\log(1+\lambda_{\max})}\Big\rceil\Big\},\]
+\begin{multline*}P(\text{rollback within }h\mid\mathcal F_\tau)\le\min\{P(m+\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)\ge k_\tau),\\ P(m+\mathrm{Bin}(R,p_-)\ge k_\tau)\}.\end{multline*}
 \end{theorem}
-Detection probability is zero when $R<k^*$ or $h-D<k^*$. The constant $k^*=8$ comes from the bet cap $\lambda_{\max}=1/2$.
+Level is per segment: an episode with at most $K$ certified promotions has false-rollback probability at most $K\alpha$ by the union bound (0.03, 0.09, 0.14 observed at $K=1,3,5$ on the null boundary, against 0.05, 0.15, 0.25). A reserve with floor rate $f$ over $H$ events and a front reserve $F$ is feasible only if $fH+F\le B$, which excludes $H=10{,}000$ at $B=200$, $f=0.05$, $F=80$. A fresh segment ($W_\tau=1$, $m=0$) gives $k^*=\lceil\log(1/\alpha)/\log(1.5)\rceil=8$ at $\alpha=0.05$ and $\lambda_{\max}=1/2$. Detection probability is zero when $R+m<k_\tau$ or $h-D+m<k_\tau$. Wealth above one before the reversal lowers $k_\tau$, wealth below one raises it, and pending labels count at their worst case; the bound is a ceiling, not a power calculation (Appendix~A).
 \begin{theorem}[Label lower bound]\label{th:lb}
 Let queried outcomes be i.i.d.\ $\mathrm{Bern}(1/2)$ for the win indicator at the null boundary and $\mathrm{Bern}(p_1)$, $p_1<1/2$, under the alternative. Any detector with type-I error at most $\alpha$ and power $1-\beta$ that stops at a time $N$ with $E_1[N]<\infty$ satisfies $E_1[N]\,\mathrm{KL}(\mathrm{Bern}(p_1)\|\mathrm{Bern}(\tfrac12))\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
 \end{theorem}
-At $\alpha=0.05$ and power 0.8 this gives at least 94.7, 23.2, 9.9 and 5.2 labels at $p_1=0.4,0.3,0.2,0.1$. The bound is on expected labels under i.i.d.\ outcomes at the stopping time. The economic break-even reversal probability against stop-at-verdict is estimated empirically (Section~6).
+At $\alpha=0.05$ and power 0.8 this gives at least 94.7, 23.2, 9.9 and 5.2 labels at $p_1=0.4,0.3,0.2,0.1$. The bound is on expected labels under i.i.d.\ outcomes at the stopping time.
+
+\begin{proposition}[Economic necessary condition]\label{th:econ}
+Let a reversal occur with probability $\pi$ after the verdict, with $H$ events remaining, per-event excess loss $g=\rho\,\Delta$ ($\rho$ the disagreement rate, $\Delta=1-2p_1$ the challenger's disadvantage on disagreements), delay $D$, price $c_q$ and switch cost $c_s$. A monitor with type-I error $\alpha$ and power $P$ has expected net benefit over stop-at-verdict of at most
+\[\pi P\,\big(g\,(H-D)-c_s\big)\;-\;c_q\,\frac{\mathrm{kl}(P,\alpha)}{\mathrm{KL}(\mathrm{Bern}(p_1)\|\mathrm{Bern}(\tfrac12))}.\]
+Monitoring can pay only if this is positive.
+\end{proposition}
+The first term caps the loss avoided by a rollback at its best case, no detection delay beyond $D$ and no repeat reversal; the second is the spend that Theorem~\ref{th:lb} forces on any detector with power $P$ (labels spent in worlds without a reversal only add to it). At $c_q=0.05$, $\rho=0.25$, $D=24$, $c_s=5$ and $P=0.8$, a reversal must cost the challenger at least $\Delta=0.18$, $0.11$, $0.07$ at $H=300$, $1000$, $3000$ if reversals are certain, and $\Delta\ge0.43$, $0.28$, $0.19$ if only 5\% of episodes have one. The condition is necessary, not sufficient; the empirical break-even prevalence against stop-at-verdict is in Section~6.
 
 \section{Policies}
 \textbf{VE3} reserves 80 labels at the front, promotes through a weight-1 confidence sequence, then queries at a rate that ramps with a discounted post-promotion mean and rolls back by an adaptive-bet e-process. \textbf{VE4} is VE3 with a detection-oriented operating point ($\theta_{hi}=0.30$, $n_{0,r}=4$). \textbf{VE5b} adds a Shiryaev--Roberts change statistic \cite{shiryaev1963,roberts1966} on released post-promotion labels, $R\leftarrow(1+R)\,\mathrm{LR}(d)$, and ramps the query rate from the floor 0.05 to 1 as $\log R$ rises from $\log 3$ to $\log 30$; its query rate drops to the floor in the last 150 events. VE5b's constants were frozen before its final blocks. Its first version (VE5) missed its development targets, VE5b is the single alternative registered afterwards, and the development gate on stable-world labels was relaxed by 0.9 labels before validation; the final synthetic block, scenario block and real seeds were never used before the final run.
@@ -108,9 +116,10 @@ Rollback monitoring is valid under any predictable acquisition rule, it needs a 
 
 \textbf{Theorem~\ref{th:delay}.} (a) Bets measurable with respect to $I_t$ are measurable with respect to the full past, so Theorem~\ref{th:valid} applies. (b) In class $r$ the outcome of event $t$ is released when event $t+D$ is issued, so each class factor is $I_{t+D}$-measurable and its conditional mean given $I_t$ is at most 1; each $W^r$ is a nonnegative supermartingale and $P(\sup_tW^r_t\ge D/\alpha)\le\alpha/D$. A union bound over the $D$ classes gives level $\alpha$, at a cost of $\log D$ in the evidence threshold. The simulation behind the counterexample is \texttt{tests/promising\_directions/test\_delay\_validity.py}.
 
-\textbf{Theorem~\ref{th:ceiling}.} A rollback from fresh wealth needs $k^*$ released negative queried disagreements, because each factor with $d=-1$ is at most $1+\lambda_{\max}=1.5$ and each with $d=+1$ is at most 1. Queries issued after $\tau+h-D$ are not released within the window, which gives the first binomial; at most $R$ queries remain, which gives the second.
+\textbf{Theorem~\ref{th:ceiling}.} Each released factor with $d=-1$ is at most $1+\lambda_{\max}$ and each with $d=+1$ is at most 1, so $W_{\tau+h}\le W_\tau(1+\lambda_{\max})^{N_-}$ with $N_-$ the number of negative labels released in the window, and a rollback needs $N_-\ge k_\tau$. At most $m$ of those are pending labels from before $\tau$; the post-$\tau$ ones were issued by event $\tau+h-D$, and the number of queried negatives among them is dominated by $\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)$, which gives the first term; at most $R$ queries remain, which gives the second. A Monte-Carlo check with $W_\tau\in\{0.5,1,3,10\}$, up to three pending labels and the most favourable constant bet confirms the bound in five configurations (\texttt{tests/promising\_directions/test\_ceiling\_nonfresh.py}).
 
 \textbf{Theorem~\ref{th:lb}.} Each queried label is an i.i.d.\ draw from the null or the alternative whatever the acquisition rule, so the log-likelihood ratio at the stopping time $N$ satisfies Wald's identity $E_1[\Lambda_N]=E_1[N]\,\mathrm{KL}$, and the data-processing inequality for the test event gives $E_1[\Lambda_N]\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
+\textbf{Proposition~\ref{th:econ}.} Detection after $D$ needs $P$ at least the fraction of the excess loss $g$ per event it avoids, so the gross benefit is at most $\pi P(g(H-D)-c_s)$; every detector with power $P$ spends at least $c_q\,\mathrm{kl}(P,\alpha)/\mathrm{KL}$ in expectation on reversal worlds by Theorem~\ref{th:lb}. A check on the deployed e-process (constant truncation at 800 labels, $p_-\in\{0.6,0.7,0.8\}$) gives $E[N]\,\mathrm{KL}\ge\mathrm{kl}(P,\alpha)$ in all three cases (\texttt{tests/promising\_directions/test\_label\_lower\_bound\_mc.py}).
 
 \bibliographystyle{named}
 \bibliography{refs}
