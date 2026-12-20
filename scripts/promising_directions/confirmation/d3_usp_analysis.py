@@ -21,7 +21,7 @@ print("## Mean cost per file\n\n| file | episodes | " + " | ".join(nm(a) for a i
 for s in files:
     print("| %s | %d | " % (s.replace("usp_", ""), sum(1 for ss, _ in eps if ss == s)) + " | ".join("%.0f" % F(s, a, "cost") for a in ARMS) + " |")
 print("| **mean over files** | | " + " | ".join("%.1f" % np.mean([F(s, a, "cost") for s in files]) for a in ARMS) + " |")
-print("\n## Labels, promotion, rollbacks (mean over files)\n\n| arm | labels | promoted | early rollbacks/ep (false) | late rollbacks/ep (natural reversal) |\n|---|---|---|---|---|")
+print("\n## Labels, promotion, rollbacks (mean over files)\n\n| arm | labels | promoted | rollbacks before event 1000 per episode | late rollbacks/ep (natural reversal) |\n|---|---|---|---|---|")
 for a in ARMS: print("| %s | %.1f | %.2f | %.3f | %.3f |" % (nm(a), *[np.mean([F(s, a, m) for s in files]) for m in ("labels", "promoted", "rb_early", "rb_late")]))
 print("\n## Paired VE5b minus reference (negative = VE5b cheaper); bootstrap over files\n\n| reference | mean diff [95% CI] | files VE5b cheaper |\n|---|---|---|")
 for b in ARMS[1:]:

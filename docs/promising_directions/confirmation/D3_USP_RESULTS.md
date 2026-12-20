@@ -1,7 +1,7 @@
 # D3 USP results: natural drift on eight independent datasets (protocol D3_USP_PROTOCOL.md; seeds 10000-10049)
 
 ## Summary
-On eight real datasets with natural drift (77 eligible episodes, frozen models, file as the unit of inference), VE5b is the most expensive policy: +15.13 [+1.35, +30.69] against VE3, +14.34 [+0.86, +32.57] against VE4, +15.03 against the front reserve, +12.93 against P7s native, +16.03 against stop and +24.22 [+6.16, +45.38] against DISCERN-literal; the interval against ungated includes zero (+10.55 [-1.14, +23.96]). VE5b is cheaper than VE3 on none of the eight files. DISCERN-literal has the lowest mean cost over files (1160.5) and is cheapest on three files; stop-at-verdict is cheapest on four. VE5b's extra cost has two sources: it uses 113 labels against 85 to 91 for the non-monitoring policies, and it makes 0.084 early rollbacks per episode (VE3: 0.000, VE4: 0.002, native 0.021, ungated 0.039). Natural reversals are rare: 18 of 77 episodes show a late rollback by some policy. KDDCUP99 failed the 2% disagreement precondition (0.5%) and no policy was run on it.
+On eight real datasets with natural drift (77 eligible episodes, frozen models, file as the unit of inference), VE5b is the most expensive policy: +15.13 [+1.35, +30.69] against VE3, +14.34 [+0.86, +32.57] against VE4, +15.03 against the front reserve, +12.93 against P7s native, +16.03 against stop and +24.22 [+6.16, +45.38] against DISCERN-literal; the interval against ungated includes zero (+10.55 [-1.14, +23.96]). VE5b is cheaper than VE3 on none of the eight files. DISCERN-literal has the lowest mean cost over files (1160.5) and is cheapest on three files; stop-at-verdict is cheapest on four. VE5b's extra cost has two sources: it uses 113 labels against 85 to 91 for the non-monitoring policies, and it makes 0.084 rollbacks before event 1000 per episode (VE3: 0.000, VE4: 0.002, native 0.021, ungated 0.039). Natural reversals are rare: 18 of 77 episodes show a late rollback by some policy. KDDCUP99 failed the 2% disagreement precondition (0.5%) and no policy was run on it.
 
 ## Limits
 The frozen models are weak (error rates 0.24 to 0.97) and the challenger is promoted in about 56% of eligible episodes, so costs are dominated by loss. Eight files from eight sources give a small cluster count, so the intervals are wide. The windows are spread across each stream by a fixed rule chosen before any loss was computed.
@@ -23,7 +23,7 @@ The frozen models are weak (error rates 0.24 to 0.97) and the challenger is prom
 
 ## Labels, promotion, rollbacks (mean over files)
 
-| arm | labels | promoted | early rollbacks/ep (false) | late rollbacks/ep (natural reversal) |
+| arm | labels | promoted | rollbacks before event 1000 per episode | late rollbacks/ep (natural reversal) |
 |---|---|---|---|---|
 | VE5b | 113.1 | 0.56 | 0.084 | 0.017 |
 | VE3 | 91.0 | 0.56 | 0.000 | 0.013 |

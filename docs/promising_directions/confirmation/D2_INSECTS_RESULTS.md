@@ -9,7 +9,7 @@ The ten files derive from one sensor experiment, so the family count is one and 
 
 ## Pooled (episode-weighted)
 
-| arm | cost | labels | promoted | early rollbacks/ep (false) | late rollbacks/ep (natural reversal detected) |
+| arm | cost | labels | promoted | rollbacks before event 1000 per episode | late rollbacks/ep (natural reversal detected) |
 |---|---|---|---|---|---|
 | VE5b | 1184.1 | 109.8 | 0.69 | 0.003 | 0.013 |
 | VE3 | 1185.2 | 87.8 | 0.69 | 0.000 | 0.006 |
