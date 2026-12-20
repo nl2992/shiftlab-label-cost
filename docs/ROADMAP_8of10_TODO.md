@@ -49,7 +49,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 6 / Submission
 - [x] Final decision-tree outcome recorded (docs/promising_directions/DECISION_TREE_OUTCOME.md; operating-point method + theory branch; to be revised after P2-40/47)  <-- N16
-- [ ] Manuscript update, limitations, reproducibility, anonymisation recheck  <-- N17
+- [~] Manuscript update, limitations, reproducibility, anonymisation recheck  <-- N17 (draft rewritten in PAPER_DRAFT_IJCAI.md, SUBMISSION_AUDIT.md written; real-data lines to refresh after P2_47_FINAL.md; LaTeX manuscript itself not in this repo)
 - [B] F8 declarations/submission (user)
 
 ## Next wakeup order
