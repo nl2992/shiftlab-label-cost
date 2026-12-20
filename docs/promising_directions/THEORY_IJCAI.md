@@ -52,3 +52,9 @@ Status: Theorem 2' and Theorem 1' proved under the stated assumptions (order-pre
 - Theorem 1' (delayed feedback): the issue-order product is not adapted to a filtration that excludes pending outcomes; eight simultaneously outstanding outcomes that share one fair sign give a counterexample to the stated proof. The manuscript now treats delay validity as simulation-checked and the proof as open.
 - Theorem 2': the ceiling assumes a fresh segment at the reversal (wealth reset, no pending labels); otherwise negatives accumulated before the onset reduce the labels needed.
 - Theorem 3': the cost term min(rho qbar H, R) upper-bounds spend; a lower bound is needed for an upper bound on net value. The 0.22 figure is not claimed in the manuscript.
+
+## Theorem 1' (corrected, after the 2026-12-20 review)
+Constant delay D; I_t = information available when event t is issued; query coin independent of d_t given I_t.
+(a) If E[d_t | full past] >= 0 under the null, Theorem 1 holds for any I_t-measurable bets (the bets are measurable with respect to the full past).
+(b) If only E[d_t | I_t] >= 0: split events into D residue classes t = r mod D with one wealth process W^r per class. The outcome of class-r event t is released when event t + D is issued, so each class product is a supermartingale with respect to I and P(sup W^r >= D/alpha) <= alpha/D; rolling back when max_r W^r >= D/alpha has level alpha (union bound; cost log D).
+Counterexample to the single issue-order product under the weak null: outcomes in blocks of D events share one fair sign; with bet 1/2 on every event the single product crosses 1/alpha in 64% of 20,000 simulated null runs (D = 8, T = 480) against 0.4% for the class-wise rule (tests/promising_directions/test_delay_validity.py). The deployed policies use the single product; their validity under delay is simulation-checked only.
