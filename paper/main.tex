@@ -53,11 +53,11 @@ The deployed certificate ingests released labels in event order, and each bet is
 
 \section{What Monitoring Can and Cannot Buy}
 \begin{theorem}[Detection ceiling]\label{th:ceiling}
-For a step reversal at $\tau$ that starts a fresh segment (wealth reset, no labels pending), after which each disagreement has $d=-1$ with probability $p_->1/2$ independently of the past, with $h$ events remaining, delay $D$, remaining budget $R$ and query rate at most $\bar q$,
-\begin{multline*}P(\text{rollback within }h)\le\min\{P(\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)\ge k^*),\\ P(\mathrm{Bin}(R,p_-)\ge k^*)\},\end{multline*}
-with $k^*=\lceil\log(1/\alpha)/\log(1.5)\rceil=8$ at $\alpha=0.05$.
+Condition on the history at a reversal time $\tau$, with current wealth $W_\tau$, $m$ queried labels pending, and remaining budget $R$. After $\tau$ each disagreement has $d=-1$ with probability $p_->1/2$ independently of the past, and the query rate is at most $\bar q$. With $h$ events remaining, delay $D$ and
+\[k_\tau=\max\Big\{0,\Big\lceil\tfrac{\log(1/\alpha)-\log W_\tau}{\log(1+\lambda_{\max})}\Big\rceil\Big\},\]
+\begin{multline*}P(\text{rollback within }h\mid\mathcal F_\tau)\le\min\{P(m+\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)\ge k_\tau),\\ P(m+\mathrm{Bin}(R,p_-)\ge k_\tau)\}.\end{multline*}
 \end{theorem}
-Detection probability is zero when $R<k^*$ or $h-D<k^*$. The constant $k^*=8$ comes from the bet cap $\lambda_{\max}=1/2$.
+A fresh segment ($W_\tau=1$, $m=0$) gives $k^*=\lceil\log(1/\alpha)/\log(1.5)\rceil=8$ at $\alpha=0.05$ and $\lambda_{\max}=1/2$. Detection probability is zero when $R+m<k_\tau$ or $h-D+m<k_\tau$. Wealth above one before the reversal lowers $k_\tau$, wealth below one raises it, and pending labels count at their worst case; the bound is a ceiling, not a power calculation (Appendix~A).
 \begin{theorem}[Label lower bound]\label{th:lb}
 Let queried outcomes be i.i.d.\ $\mathrm{Bern}(1/2)$ for the win indicator at the null boundary and $\mathrm{Bern}(p_1)$, $p_1<1/2$, under the alternative. Any detector with type-I error at most $\alpha$ and power $1-\beta$ that stops at a time $N$ with $E_1[N]<\infty$ satisfies $E_1[N]\,\mathrm{KL}(\mathrm{Bern}(p_1)\|\mathrm{Bern}(\tfrac12))\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
 \end{theorem}
@@ -108,7 +108,7 @@ Rollback monitoring is valid under any predictable acquisition rule, it needs a 
 
 \textbf{Theorem~\ref{th:delay}.} (a) Bets measurable with respect to $I_t$ are measurable with respect to the full past, so Theorem~\ref{th:valid} applies. (b) In class $r$ the outcome of event $t$ is released when event $t+D$ is issued, so each class factor is $I_{t+D}$-measurable and its conditional mean given $I_t$ is at most 1; each $W^r$ is a nonnegative supermartingale and $P(\sup_tW^r_t\ge D/\alpha)\le\alpha/D$. A union bound over the $D$ classes gives level $\alpha$, at a cost of $\log D$ in the evidence threshold. The simulation behind the counterexample is \texttt{tests/promising\_directions/test\_delay\_validity.py}.
 
-\textbf{Theorem~\ref{th:ceiling}.} A rollback from fresh wealth needs $k^*$ released negative queried disagreements, because each factor with $d=-1$ is at most $1+\lambda_{\max}=1.5$ and each with $d=+1$ is at most 1. Queries issued after $\tau+h-D$ are not released within the window, which gives the first binomial; at most $R$ queries remain, which gives the second.
+\textbf{Theorem~\ref{th:ceiling}.} Each released factor with $d=-1$ is at most $1+\lambda_{\max}$ and each with $d=+1$ is at most 1, so $W_{\tau+h}\le W_\tau(1+\lambda_{\max})^{N_-}$ with $N_-$ the number of negative labels released in the window, and a rollback needs $N_-\ge k_\tau$. At most $m$ of those are pending labels from before $\tau$; the post-$\tau$ ones were issued by event $\tau+h-D$, and the number of queried negatives among them is dominated by $\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)$, which gives the first term; at most $R$ queries remain, which gives the second. A Monte-Carlo check with $W_\tau\in\{0.5,1,3,10\}$, up to three pending labels and the most favourable constant bet confirms the bound in five configurations (\texttt{tests/promising\_directions/test\_ceiling\_nonfresh.py}).
 
 \textbf{Theorem~\ref{th:lb}.} Each queried label is an i.i.d.\ draw from the null or the alternative whatever the acquisition rule, so the log-likelihood ratio at the stopping time $N$ satisfies Wald's identity $E_1[\Lambda_N]=E_1[N]\,\mathrm{KL}$, and the data-processing inequality for the test event gives $E_1[\Lambda_N]\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
 
