@@ -25,7 +25,7 @@ DECISION RULE: do not keep tuning for empirical superiority. If a gate below is 
 - [x] P3-14 (result: DP optimum 109.2; best fixed-rate rule 98.8 (-9.6%), floor-rate monitoring 85.7 (-21%), spend-all 72.5 (-34%); sota/P3_14_DP.md) Stylised optimal acquisition policy by dynamic programming (P2, high upside)
 
 ## Phase 3: robustness and confirmation
-- [ ] P3-15 VE6 on late, repeated and recovering reversals; fixed-budget long-horizon exhaustion (protected reserve, budget-dependent ramp)
+- [x] P3-15 (result: at T=10000 VE5b exhausts before onset in 67% and detects 0.00; VE6's protected reserve removes exhaustion (detection 0.27, 23 cheaper than VE5b) but VE4 is cheaper still (1255.6 vs 1277.8); oracle 892.3; sota/P3_15_RESULTS.md) VE6 on late, repeated and recovering reversals; fixed-budget long-horizon exhaustion (protected reserve, budget-dependent ramp)
 - [ ] P3-16 Independent natural-drift families (3-5): eligibility and reporting rules frozen before evaluation; no filtering on policy performance; downloads need user approval with size
 - [ ] P3-17 Family-exclusion and concentration diagnostics (leave-one-family-out effects, excluding the largest family)
 - [ ] P3-18 Freeze one policy; one independent confirmation block (synthetic, spliced real, natural drift)
