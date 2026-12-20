@@ -15,7 +15,7 @@ E = lambda s, e, a, m: float(np.mean(agg[(s, e, a)][m]))
 rng = np.random.default_rng(0)
 print("# D2 Insects: natural-drift streams, frozen arms (protocol D2_INSECTS_PROTOCOL.md; seeds 9000-9099)\n")
 print("Rows %d; eligible episodes %d over %d files (one independent sensor family). Means are over episodes (mean over seeds first).\n" % (len(rows), len(eps), len(streams)))
-print("## Pooled (episode-weighted)\n\n| arm | cost | labels | promoted | early rollbacks/ep (false) | late rollbacks/ep (natural reversal detected) |\n|---|---|---|---|---|---|")
+print("## Pooled (episode-weighted)\n\n| arm | cost | labels | promoted | rollbacks before event 1000 per episode | late rollbacks/ep (natural reversal detected) |\n|---|---|---|---|---|---|")
 for a in ARMS:
     print("| %s | %.1f | %.1f | %.2f | %.3f | %.3f |" % (a, *[np.mean([E(s, e, a, m) for s, e in eps]) for m in ("cost", "labels", "promoted", "rb_early", "rb_late")]))
 print("\n## File-equal-weight cost\n\n| file | episodes | " + " | ".join(ARMS) + " |\n|---|---|" + "---|" * len(ARMS))
