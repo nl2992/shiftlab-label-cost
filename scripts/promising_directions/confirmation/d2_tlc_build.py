@@ -10,7 +10,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[3]
-RAW = Path("/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw/nyc_tlc_yellow")
+import os as _os
+_RAW_ROOT = Path(_os.environ.get("CONFIRM_RAW_ROOT", str(Path(__file__).resolve().parents[3].parent.parent / "data_confirmation_raw")))  # raw data stays outside the repository
+RAW = _RAW_ROOT / "nyc_tlc_yellow"
 OUT = ROOT / "docs/promising_directions/results/d2"
 T, DELAY = 2000, 24
 FEATS = ["hour", "wday", "trip_distance", "fare_amount", "passenger_count", "RatecodeID", "VendorID", "PULocationID", "DOLocationID", "dur_min"]
