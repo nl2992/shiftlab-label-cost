@@ -205,3 +205,4 @@ Rules for G: candidates are chosen and tuned on the DEV split (even episodes) of
 - Negatives kept in the paper: late, repeated, recovering reversals; fixed-budget exhaustion at long horizons; DISCERN-literal cheaper in stable worlds; no 20% label saving at matched detection (N14 gate not met); real controls show 0.012 false rollbacks per episode; fresh independent real data is thin.
 - Blocked on the user: U1 more downloads (Insects, Wild-Time need per-file authorisation and sizes), U2 author code, U3 push or PR (nothing pushed; target branch research/label-cost-8of10-ijcai), U4 TMLR declarations and submission. Not in this repo: the LaTeX manuscript.
 
+- 2026-12-20 Insects fresh-data check done (D2_INSECTS_RESULTS.md): all eight policies within 0.4% of each other; natural reversals in 12 of 151 episodes; VE5b not preferred on this family. Wild-Time not pursued.
