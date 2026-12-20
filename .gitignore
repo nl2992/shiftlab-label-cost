@@ -16,3 +16,5 @@ outputs/
 *.fdb_latexmk
 docs/promising_directions/sota/runs/n6b.jsonl
 docs/promising_directions/sota/runs/n9_confirm.jsonl
+docs/promising_directions/sota/runs/n42_dev.jsonl
+docs/promising_directions/sota/runs/n42_val.jsonl

@@ -67,7 +67,7 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [x] P2-37 Information-theoretic lower bound (THEORY_IJCAI.md Theorem 4: E1[N] KL >= kl(1-beta,alpha); 23.2 labels at p1=0.3; NP fixed-n ceiling table; 8-label k* is a bet-cap artefact; VE3 at adv=0.4 uses ~38 post-onset labels, detects 0.43 vs onset-oracle ceiling 0.81); test passes
 - [x] P2-38 Oracle frontier (sota/P2_38_RESULTS.md): onset oracle detects 0.89 vs VE3 0.45 at adv=0.4 (cost -46); acquisition share 0.95 (strong), 0.53-0.59 elsewhere
 - [x] P2-39 Counterfactual diagnosis (same file): delay -2.6..-5.8 cost; reserve is a promotion-timing trade-off (stable +42/+103); staleness absent; decision: activate P2-40, skip P2-41
-- [ ] P2-42 Monitoring regime map (phase diagram; one-factor sweeps then targeted interactions)
+- [x] P2-42 Monitoring regime map (P2_42_RESULTS.md dev, P2_42_VAL_RESULTS.md validation: 128/144 cells identical; break-even vs DISCERN-literal VE4 0.50; monitoring pays only for strong reversals, long horizon, adequate budget, delay <=100, price <=0.25; interactions beyond the central point not mapped)
 - [ ] P2-40 Economically adaptive acquisition (conditional on P2-39: acquisition timing dominant)
 - [x] P2-41 Stronger detection: SKIPPED by the decision tree (detector share 0.05-0.47 < 0.5; P2_38_RESULTS.md)
 - [ ] P2-43 Robustness to unknown reversal distributions
