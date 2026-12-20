@@ -15,3 +15,4 @@ outputs/
 *.fls
 *.fdb_latexmk
 docs/promising_directions/sota/runs/n6b.jsonl
+docs/promising_directions/sota/runs/n9_confirm.jsonl
