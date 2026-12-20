@@ -195,3 +195,4 @@ Rules for G: candidates are chosen and tuned on the DEV split (even episodes) of
 - 2026-12-19 P2-40 real-stream check (seeds 6000-6099, odd episodes): VE5b spliced 300.9 (VE4 316.0, native 314.2, ungated 310.8), detection 0.35; control false rollbacks 0.015/episode (nonzero, below 0.05 target).
 - 2026-12-19 P2-43 done: VE5b robust to uniform/early/gradual reversals (rank 1), not to late (+1.6 vs VE3), repeated (+5.4) or recovering (+21.6) reversals; no retuning.
 - 2026-12-19 P2-44 done: VE5b scales when budget grows with horizon; at fixed budget and T=10000 it exhausts labels before the onset (SR statistic has no forgetting); VE4 more robust.
+- 2026-12-20 P2-45 done: leave-one-family-out choices equal frozen within noise (-0.21 [-1.39,+0.75]); 7 families, mostly singletons.
