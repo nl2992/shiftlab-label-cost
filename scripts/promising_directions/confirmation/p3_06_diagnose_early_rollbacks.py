@@ -1,6 +1,6 @@
 import sys, json, gzip, collections, numpy as np
 from pathlib import Path
-ROOT=Path("/Users/nigelli/Desktop/Research/ICML/repos/shiftlab-label-cost"); SOTA=ROOT/"scripts/promising_directions/sota"
+ROOT=Path(__file__).resolve().parents[3]; SOTA=ROOT/"scripts/promising_directions/sota"
 sys.path.insert(0,str(SOTA)); sys.path.insert(0,str(SOTA/"competitors")); sys.path.insert(0,str(ROOT/"scripts/promising_directions")); sys.path.insert(0,str(ROOT/"scripts/promising_directions/confirmation"))
 import run_vs_sota as rv
 from simulator import policy_rng, run_episode
