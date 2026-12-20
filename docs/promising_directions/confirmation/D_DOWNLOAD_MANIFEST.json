@@ -98,5 +98,26 @@
   "downloaded": "2026-12-20",
   "authorisation": "user: 'Yes, download it' (2026-12-20)",
   "used": "ijcai27.sty and named.bst copied unmodified into paper/"
+ },
+ "d4_uci": {
+  "authorised_by": "user, 2026-12-20 ('Yes, download both')",
+  "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw",
+  "files": [
+   {
+    "name": "beijing.zip",
+    "source": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+    "bytes": 8192212,
+    "sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+    "dir": "beijing_uci501"
+   },
+   {
+    "name": "appliances.zip",
+    "source": "https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip",
+    "bytes": 11979507,
+    "sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+    "dir": "appliances_uci374"
+   }
+  ],
+  "note": "first Beijing URL guess returned 404 (9 bytes, deleted); the working link was read from the dataset page"
  }
 }
