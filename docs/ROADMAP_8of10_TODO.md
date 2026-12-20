@@ -71,7 +71,7 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [x] P2-40 (synthetic part done: P2_40_FINAL.md, VE5b mean3 275.3 vs VE3 282.4/VE4 282.7/DISCERN 286.6, -7.1 [-8.3,-5.9] vs VE3, fresh block 112000-112499; real-stream check DONE in P2_40_REAL.md: spliced 300.9 vs VE4 316.0 vs native 314.2; control false rb 0.015/episode) Economically adaptive acquisition (conditional on P2-39: acquisition timing dominant)
 - [x] P2-41 Stronger detection: SKIPPED by the decision tree (detector share 0.05-0.47 < 0.5; P2_38_RESULTS.md)
 - [x] P2-43 Robustness to unknown reversal distributions (P2_43_RESULTS.md: VE5b preferred for uniform/early/gradual reversals at pi>=50%; fails to be competitive for late, repeated and recovering reversals; criterion met 3 of 6)
-- [ ] P2-44 Horizon and budget scaling
+- [x] P2-44 Horizon and budget scaling (P2_44_RESULTS.md: VE5b scales with a fraction budget (T=10000: -93 vs VE3); at fixed B=200 it exhausts its budget before onset at T=10000 (70% of worlds) and loses detection; VE4 more robust there)
 - [ ] P2-45 Leave-one-family-out evaluation
 - [ ] P2-46 Claim-evidence register
 - [ ] P2-47 Freeze method and submission audit (fresh final block)
