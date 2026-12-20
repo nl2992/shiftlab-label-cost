@@ -75,3 +75,4 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [ ] P2-45 Leave-one-family-out evaluation
 - [ ] P2-46 Claim-evidence register
 - [ ] P2-47 Freeze method and submission audit (fresh final block)
+- [x] N9 VE4 (=VE3b) real-spliced iteration (N9_DEV.md, N9_CONFIRM.md, N9_SYNTH_VAL.md): confirmed on held-out real episodes (315.6 vs VE3 324.6; within 1.3 of P7s native at 89 vs 126 labels); synthetic validation: mean3 283.26 vs VE3 284.64 (-1.39 [-2.39,-0.38]), strong-cell detection 0.63; needs a fresh synthetic final block (P2-47)
