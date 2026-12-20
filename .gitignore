@@ -30,3 +30,7 @@ docs/promising_directions/sota/runs/n43_val.jsonl
 docs/promising_directions/sota/runs/n44_dev.jsonl
 docs/promising_directions/sota/runs/n45_sel.jsonl
 docs/promising_directions/sota/runs/n45_eval.jsonl
+docs/promising_directions/sota/runs/n47_final.jsonl
+docs/promising_directions/sota/runs/n47_final_ref.jsonl
+docs/promising_directions/sota/runs/n47_scen.jsonl
+docs/promising_directions/sota/runs/n47_real.jsonl

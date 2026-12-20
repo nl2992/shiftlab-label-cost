@@ -28,3 +28,7 @@ Gates are development targets; this record states what each phase shows and whic
 
 ## Next decisions (as queued)
 P2-42 regime map, P2-40 acquisition timing (activated), P2-43/44/45 robustness/scaling/leave-one-family-out, P2-46 claim-evidence register, P2-47 fresh final block and freeze.
+
+## Addendum (2026-12-20, after P2-40 to P2-47)
+The branch is unchanged: an operating-point method family with theory. VE5b (frozen, evaluated on two fresh synthetic blocks and two real-stream checks) lowers mean reversal-cell cost by about 7 against VE3 and VE4 and is the cheapest of six policies on spliced real streams (300.8 against 316.1 for VE4). The theory now covers valid rollback under any predictable acquisition and constant feedback delay (Thm 1, 1'), a detection ceiling with finite budget and delay (Thm 2'), a label lower bound for any valid detector (Thm 4) and a regime bound (Thm 3'). The regime map (89% of cells replicated) and the oracle diagnosis (acquisition timing carries the gap) locate where the method works. Boundaries stated in the paper: late, repeated and recovering reversals; fixed budgets at long horizons; stable worlds, where DISCERN-literal is cheaper; no label saving at matched detection (N14); thin independent real data. The claim list is CLAIM_EVIDENCE_REGISTER.md; the final-block report is sota/P2_47_FINAL.md.
+

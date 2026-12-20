@@ -16,4 +16,4 @@
 
 ## Tests
 - Focused files (test_reversal_adaptive, test_oracle_monitors, test_ve5, test_monitoring_baselines): 22 passed.
-- Full-suite status: see the final line of this file once the last run completes.
+- Full suite (tests/): 336 passed, 32 skipped, 0 failed (2026-12-20, after the final block).
