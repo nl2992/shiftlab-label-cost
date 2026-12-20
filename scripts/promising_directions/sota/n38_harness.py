@@ -21,6 +21,9 @@ def make(arm, w, rng):
         return TracedVE3(T, B, ALPHA, rng=rng, variant="V1", detector="eproc", window=None, ramp=True, name="VE3t")
     if arm in ("VE3_R120", "VE3_R160"):
         return TracedVE3(T, B, ALPHA, rng=rng, variant="V1", detector="eproc", window=None, ramp=True, reserve=int(arm[-3:]), name=arm)
+    if arm == "VE4":
+        from monitoring_baselines import ReversalAdaptiveStop
+        return ReversalAdaptiveStop(T, B, ALPHA, rng=rng, variant="V1", detector="eproc", window=None, ramp=True, reserve=80, theta_hi=0.30, n0_r=4.0, name="VE3b")
     if arm == "VE5":
         return VE5(T, B, ALPHA, rng=rng)
     if arm == "VE5b":
@@ -39,7 +42,7 @@ def run_world(arm, w, seed, delay=24, price=0.10, switch=5.0, budget=200):
         arm, delay = "VE3t", 1
     l = generate(w, seed)
     preds, labels = rv.build_stream(l, "zeros", np.random.default_rng(0))
-    pol = make(arm, w, policy_rng(7919, seed, "VE3" if arm in ("VE3t", "VE3_R120", "VE3_R160") else arm))  # same rng stream as VE3: paired
+    pol = make(arm, w, policy_rng(7919, seed, "VE3" if arm in ("VE3t", "VE3_R120", "VE3_R160") else ("VE3b" if arm == "VE4" else arm)))  # same rng stream as VE3: paired
     res = run_episode(pol, model_predictions=preds, labels=labels, delay=delay, budget=budget, label_price=price, switch_cost=switch, trace=True)
     assert res.requested_labels <= budget
     m = metrics(res, w, price, switch, budget)
