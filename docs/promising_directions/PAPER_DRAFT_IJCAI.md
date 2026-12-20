@@ -23,3 +23,6 @@ On the 20 real streams with a reversal spliced in at a pre-registered onset, VE3
 - [ ] Acknowledgements and funding removed; dataset citations kept.
 - [ ] Deadlines: abstract Jan 4, paper Jan 11, 2027 (AoE).
 - [ ] U4 declarations (user-owned): submission, reproducibility checklist, AI-use statement.
+
+## Update (VE4, selected on real dev data)
+VE4 (VE3 with theta_hi 0.30 and n0_r 4) is a detection-oriented operating point: on held-out real spliced episodes it costs 315.6 vs VE3 324.6 and is within 1.3 of P7s native at 89 vs 126 labels (N9_CONFIRM.md); on the synthetic validation block it detects 63% at the strong cell versus 41% for VE3 with 140 vs 121 labels and gives mean reversal-cell cost -1.39 [-2.39, -0.38] vs VE3 (N9_SYNTH_VAL.md). It was chosen using real dev episodes, so it needs a fresh final block before any claim; false rollbacks stay at 0 in 500 stable worlds.
