@@ -198,3 +198,10 @@ Rules for G: candidates are chosen and tuned on the DEV split (even episodes) of
 - 2026-12-20 P2-45 done: leave-one-family-out choices equal frozen within noise (-0.21 [-1.39,+0.75]); 7 families, mostly singletons.
 - 2026-12-20 P2-46 done: CLAIM_EVIDENCE_REGISTER.md (9 claims, 10 negatives, P7s history demoted to appendix).
 - 2026-12-20 Thm 2', Thm 1' (order-preserving delay), Thm 3' written (THEORY_IJCAI.md); MC test added; native-vs-stop break-even inconsistent with the stylised lower bound, flagged.
+
+## FINAL SUMMARY (2026-12-20): Phase II complete (P2-36 to P2-47)
+- Done: results registry, label lower bound (Thm 4), oracle frontier and counterfactuals, regime map (dev and validation, 128 of 144 cells agree), VE5b (dev, validation, two fresh blocks, real-stream checks, leave-one-family-out), robustness to unknown reversal distributions, horizon and budget scaling, claim-evidence register, final audit. Theory: Thm 1', 2', 3' written.
+- Headline: VE5b mean3 277.1 vs VE3 284.7 and VE4 284.5 on fresh worlds (113000-113499); spliced real streams 300.8 vs VE4 316.1; all five preregistered P2-47 claims held (P2_47_FINAL.md).
+- Negatives kept in the paper: late, repeated, recovering reversals; fixed-budget exhaustion at long horizons; DISCERN-literal cheaper in stable worlds; no 20% label saving at matched detection (N14 gate not met); real controls show 0.012 false rollbacks per episode; fresh independent real data is thin.
+- Blocked on the user: U1 more downloads (Insects, Wild-Time need per-file authorisation and sizes), U2 author code, U3 push or PR (nothing pushed; target branch research/label-cost-8of10-ijcai), U4 TMLR declarations and submission. Not in this repo: the LaTeX manuscript.
+

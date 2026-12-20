@@ -50,7 +50,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 6 / Submission
 - [x] Final decision-tree outcome recorded (docs/promising_directions/DECISION_TREE_OUTCOME.md; operating-point method + theory branch; to be revised after P2-40/47)  <-- N16
-- [~] Manuscript update, limitations, reproducibility, anonymisation recheck  <-- N17 (draft rewritten in PAPER_DRAFT_IJCAI.md, SUBMISSION_AUDIT.md written; real-data lines to refresh after P2_47_FINAL.md; LaTeX manuscript itself not in this repo)
+- [x] Manuscript prep, limitations, reproducibility, anonymisation recheck  <-- N17 (PAPER_DRAFT_IJCAI.md refreshed with P2-47 numbers, SUBMISSION_AUDIT.md; the LaTeX manuscript itself is not in this repo)
 - [B] F8 declarations/submission (user)
 
 ## Next wakeup order
@@ -75,5 +75,5 @@ N0, N1, N2, N3, N4 (finish Phase 1 on the 20 streams) -> N5, N6 (Phase 2) -> N7.
 - [x] P2-44 Horizon and budget scaling (P2_44_RESULTS.md: VE5b scales with a fraction budget (T=10000: -93 vs VE3); at fixed B=200 it exhausts its budget before onset at T=10000 (70% of worlds) and loses detection; VE4 more robust there)
 - [x] P2-45 Leave-one-family-out evaluation (P2_45_RESULTS.md: 7 families with eligible episodes; LOFO vs frozen VE5b -0.21 [-1.39,+0.75]; choice weakly determined; frozen constants not overfit within the grid)
 - [x] P2-46 Claim-evidence register (docs/promising_directions/CLAIM_EVIDENCE_REGISTER.md: 9 supported claims, 10 negatives/boundaries, narrative proposal)
-- [ ] P2-47 Freeze method and submission audit (fresh final block)
+- [x] P2-47 Freeze method and submission audit (P2_47_FINAL.md: all five preregistered claims held on fresh block 113000-113499 and real seeds 7000-7099; SUBMISSION_AUDIT.md; reproduce_all.sh; full suite 336 passed)
 - [x] N9 VE4 (=VE3b) real-spliced iteration (N9_DEV.md, N9_CONFIRM.md, N9_SYNTH_VAL.md): confirmed on held-out real episodes (315.6 vs VE3 324.6; within 1.3 of P7s native at 89 vs 126 labels); synthetic validation: mean3 283.26 vs VE3 284.64 (-1.39 [-2.39,-0.38]), strong-cell detection 0.63; needs a fresh synthetic final block (P2-47)
