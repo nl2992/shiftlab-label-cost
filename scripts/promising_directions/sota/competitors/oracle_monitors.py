@@ -40,7 +40,8 @@ class _OracleAcq:
         if not disagree or remaining <= 0 or self.mode == "off":
             return 0.0
         if self.mode == "onset":
-            return 1.0 if (self.t0 is not None and t >= self.t0) else 0.0
+            # q = 1e-6 (not 0) before onset: the base class treats q = 0 on a disagreement as budget exhaustion and stops for good
+            return 1.0 if (self.t0 is not None and t >= self.t0) else 1e-6
         rho = (self.n_disagree + 5.0) / (t + 20.0)
         return float(min(1.0, max(self.q_lo, remaining / max(rho * (self.T - t), 1e-9))))
 
