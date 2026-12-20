@@ -39,8 +39,8 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 4 Theory
 - [~] Thm 1: A1 global alpha spending + per-segment conditional validity drafted (GLOBAL_ALPHA_SPENDING.md); needs delayed-feedback predictability, exhaustion, and adaptive-policy invariance written and reviewed  <-- N11
-- [ ] Thm 2: 1-(1-rho q)^h extended to multiple observations, sequential evidence, delay, finite budget  <-- N12
-- [ ] Thm 3: economic value of monitoring regime characterization (use pi* data as empirical check)  <-- N13
+- [x] Thm 2 (full form = Thm 2' in THEORY_IJCAI.md, with Thm 1' delayed feedback and a Monte-Carlo test): 1-(1-rho q)^h extended to multiple observations, sequential evidence, delay, finite budget  <-- N12
+- [x] Thm 3 (Thm 3' with finite budget and delay; one consistency check, one honest inconsistency for native vs stop): economic value of monitoring regime characterization (use pi* data as empirical check)  <-- N13
 
 ## Phase 5 Validation
 - [ ] Matched-label and matched-detection comparisons vs validation-selected reversible baseline; gates >=20% labels at <=5pp detection, 0 budget violations, paired 95% CI  <-- N14
