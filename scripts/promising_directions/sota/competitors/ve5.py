@@ -26,16 +26,16 @@ class _VE5Acq:
 
 
 class VE5(ReversalAdaptiveStop):
-    def __init__(self, horizon, budget, alpha, *, rng, reserve=80, floor=0.05, p1_ref=0.30, full=10.0, h_min=150, name="VE5"):
+    def __init__(self, horizon, budget, alpha, *, rng, reserve=80, floor=0.05, p1_ref=0.30, full=10.0, h_min=150, start=1.0, name="VE5"):
         super().__init__(horizon, budget, alpha, rng=rng, variant="V1", detector="eproc", window=None, ramp=False, reserve=reserve, name=name)
-        self.floor, self.p1_ref, self.full, self.h_min = float(floor), float(p1_ref), float(full), int(h_min)
+        self.floor, self.p1_ref, self.full, self.h_min, self.start = float(floor), float(p1_ref), float(full), int(h_min), float(start)
         self.sr = 0.0
         self._lr_win = self._lr_loss = None
 
     def change_ramp(self) -> float:
-        if self.sr <= 1.0:
+        if self.sr <= self.start:
             return 0.0
-        return float(min(max(math.log(self.sr) / math.log(self.full), 0.0), 1.0))
+        return float(min(max(math.log(self.sr / self.start) / math.log(self.full / self.start), 0.0), 1.0))
 
     def _fire(self, verdict, ref):
         was_pre = self.phase == "pre"
