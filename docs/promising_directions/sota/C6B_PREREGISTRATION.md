@@ -1,0 +1,9 @@
+# C6b pre-registration: harm control with swapped roles (written before the run)
+
+Registered 2026-12-15, after the C6 result (`C6_ANALYSIS.md`) and before any swapped-role run. Same 307 episodes, settings, seeds, policies and runner as C6, with the two loss columns exchanged (`--swap-roles`): the deployed incumbent is now the better model, so every switch is the wrong move and the best policy is never switching.
+**Question.** What does each rule lose when switching is harmful, and does the certificate in P7s (and the other certified rules) protect against it where uncertified selectors do not?
+**Primary statistic.** Harm = cost(policy) minus cost(never switch), per episode averaged over seeds (zero means no harm; larger is worse), aggregated with equal dataset weight and the same family-clustered bootstrap as C6. Reported for every policy.
+**Primary comparisons (two):** P7s harm minus harm of discern_literal; P7s harm minus harm of model_picker_adapter (the cheapest uncertified selector in C6). A win is an upper bound below zero.
+**Secondary:** every other policy; share of episodes in which a policy ends costlier than never switching by more than 1 cost unit; mean number of switches.
+**Decision rule for the paper.** If uncertified selectors incur large harm here while certified rules do not, the paper's claim is 'certified switching trades some benefit-case cost for protection against harmful updates', stated with both tables side by side. If P7s also incurs substantial harm, the certificate does not buy protection at these settings and the claim is narrowed accordingly. No tuning on these runs.
+**Caveat registered in advance.** Swapped roles are a synthetic harm scenario built from real streams; they show harm from wrong switches, not the frequency of such updates in practice.

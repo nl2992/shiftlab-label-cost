@@ -1,0 +1,3884 @@
+{
+ "meta": {
+  "episodes": 152,
+  "datasets": 19,
+  "comparators": [
+   "CONTROL_never_switch",
+   "P7s_settled",
+   "SMCS+retain-incumbent",
+   "discern_literal",
+   "discern_style",
+   "gated_deployment",
+   "model_picker_adapter",
+   "model_selector_adapter",
+   "online_llm_picker",
+   "xu_acquisition_only"
+  ],
+  "primary": [
+   "gated_deployment",
+   "discern_literal"
+  ],
+  "n_seeds": 100
+ },
+ "all": {
+  "CONTROL_never_switch": {
+   "aggregate": -90.98680100250628,
+   "lo": -315.77766536458336,
+   "hi": -37.51371796664186,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -81.36862499999998,
+     "lo": -107.5289375,
+     "hi": -57.92922343749999,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "rialto",
+     "win": true
+    },
+    "metro": {
+     "mean": -595.3491875,
+     "lo": -643.0319999999999,
+     "hi": -551.0074109375,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -106.16500000000008,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -212.05966666666677,
+     "lo": -338.196,
+     "hi": -107.01400000000007,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -272.9331,
+     "lo": -453.2438200000001,
+     "hi": -94.67058875,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Tiantan": {
+     "mean": -7.220249999999974,
+     "lo": -24.848412499999995,
+     "hi": 9.921833333333344,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -14.201833333333317,
+     "lo": -33.362916666666656,
+     "hi": 4.514416666666705,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": -39.26935000000001,
+     "lo": -98.9778275,
+     "hi": -1.7554850000000215,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Dongsi": {
+     "mean": -4.99083333333336,
+     "lo": -23.068150000000003,
+     "hi": 13.092333333333244,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -14.052600000000007,
+     "lo": -31.116151249999994,
+     "hi": -0.024228750000013385,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -205.48018750000003,
+     "lo": -284.93303203125004,
+     "hi": -128.5327125,
+     "episodes": 16,
+     "cheaper": 14,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": 5.684999999999964,
+     "lo": -7.306500000000018,
+     "hi": 14.655333333333294,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -1.0242000000000189,
+     "lo": -19.40759999999998,
+     "hi": 9.539799999999946,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -32.2292,
+     "lo": -72.45533124999997,
+     "hi": -3.3770425000000035,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": -36.80014999999999,
+     "lo": -92.41486624999995,
+     "hi": 3.285323750000034,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -14.823200000000014,
+     "lo": -35.65419625,
+     "hi": 4.902596249999991,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -18.32415000000004,
+     "lo": -42.017661250000046,
+     "hi": 1.14311624999993,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -98.28690000000002,
+     "lo": -195.65756999999996,
+     "hi": -24.57557750000004,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 20.1442142857143,
+     "lo": 5.59950000000006,
+     "hi": 47.1339625,
+     "episodes": 7,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 9,
+   "n_win_families": 5,
+   "n_loss_datasets": 1
+  },
+  "P7s_settled": {
+   "aggregate": -3.34042908834587,
+   "lo": -12.362369878472265,
+   "hi": -0.9685719862971258,
+   "p_boot": 0.0015,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -1.3016875000000017,
+     "lo": -2.561521875000003,
+     "hi": -0.21801562500000377,
+     "episodes": 8,
+     "cheaper": 5,
+     "family": "rialto",
+     "win": true
+    },
+    "metro": {
+     "mean": -15.614562500000005,
+     "lo": -18.915915624999986,
+     "hi": -11.746893750000025,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -7.275500000000079,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -13.67033333333338,
+     "lo": -25.61450000000002,
+     "hi": -6.671500000000094,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -5.919749999999999,
+     "lo": -22.718368749999996,
+     "hi": 14.414293749999992,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": 0.6647500000000406,
+     "lo": -1.884566666666641,
+     "hi": 3.1647500000000264,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -1.3404999999999727,
+     "lo": -3.368749999999982,
+     "hi": 0.25958333333337197,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 1.5075000000000245,
+     "lo": 0.016445000000015003,
+     "hi": 4.457700000000028,
+     "episodes": 10,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -0.4689166666666959,
+     "lo": -4.988916666666721,
+     "hi": 3.7460833333332935,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 0.15114999999998702,
+     "lo": -0.5419000000000012,
+     "hi": 0.9674562499999959,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -12.263781250000001,
+     "lo": -22.53964453124998,
+     "hi": -3.1126523437499984,
+     "episodes": 16,
+     "cheaper": 9,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": -0.5510000000000493,
+     "lo": -3.774416666666762,
+     "hi": 2.5626666666666487,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 0.009800000000007003,
+     "lo": -8.797800000000006,
+     "hi": 8.413500000000067,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -2.0623499999999724,
+     "lo": -4.769209999999933,
+     "hi": 0.19937999999999628,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": -1.812799999999973,
+     "lo": -6.130464999999974,
+     "hi": 1.3719362500000478,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -0.5585000000000064,
+     "lo": -2.194117500000012,
+     "hi": 0.810411250000007,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -0.7867500000000206,
+     "lo": -2.2342262500000394,
+     "hi": 0.35985999999998286,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -4.643350000000043,
+     "lo": -8.747473750000049,
+     "hi": -0.9287912500000565,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 2.4684285714286154,
+     "lo": 0.1534285714286016,
+     "hi": 6.660255357142934,
+     "episodes": 7,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 5,
+   "n_win_families": 5,
+   "n_loss_datasets": 2,
+   "p_holm": 0.009000000000000001
+  },
+  "SMCS+retain-incumbent": {
+   "aggregate": -0.29764133771929996,
+   "lo": -11.209104782196983,
+   "hi": 4.763724658113881,
+   "p_boot": 0.8545,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 8.907625000000003,
+     "lo": 5.804437499999992,
+     "hi": 12.388243750000006,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": -15.634687500000009,
+     "lo": -19.776178125000012,
+     "hi": -10.916375000000015,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -6.913000000000011,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -11.724333333333371,
+     "lo": -17.820499999999925,
+     "hi": -8.073500000000024,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": 13.4331,
+     "lo": -4.879233750000003,
+     "hi": 30.91252250000001,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -5.909916666666632,
+     "lo": -24.222583333333304,
+     "hi": 6.417833333333287,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 9.401916666666674,
+     "lo": -4.001233333333296,
+     "hi": 25.443666666666672,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 10.746350000000017,
+     "lo": -0.8024212499999801,
+     "hi": 25.053201250000008,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -10.773333333333346,
+     "lo": -22.627818749999925,
+     "hi": -0.5296562500000768,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_002": {
+     "mean": -0.0012000000000014666,
+     "lo": -6.279414999999985,
+     "hi": 4.865679999999984,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -12.753656249999995,
+     "lo": -48.80128749999996,
+     "hi": 10.600067968749995,
+     "episodes": 16,
+     "cheaper": 5,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": 1.817500000000005,
+     "lo": -0.9871666666666764,
+     "hi": 6.121583333333376,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -1.2830000000000326,
+     "lo": -5.06460250000003,
+     "hi": 1.0186999999999613,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 1.918600000000015,
+     "lo": -4.329227499999965,
+     "hi": 8.689915000000019,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 10.236150000000006,
+     "lo": -4.473778749999977,
+     "hi": 29.871937500000016,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 3.680799999999985,
+     "lo": -0.45950000000002833,
+     "hi": 8.072617499999994,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 0.6828499999999877,
+     "lo": -8.96030750000003,
+     "hi": 8.028655000000045,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 1.6635499999999694,
+     "lo": -4.358232500000045,
+     "hi": 9.398629999999962,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": -3.1504999999999654,
+     "lo": -6.965651785714278,
+     "hi": 0.025285714285745695,
+     "episodes": 7,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 3,
+   "n_win_families": 3,
+   "n_loss_datasets": 1,
+   "p_holm": 0.8545
+  },
+  "discern_literal": {
+   "aggregate": 2.6992030701754217,
+   "lo": -3.766251994949546,
+   "hi": 8.468255121753252,
+   "p_boot": 0.42,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 7.643875000000027,
+     "lo": 6.684573437500029,
+     "hi": 8.554407812500079,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 4.963312499999994,
+     "lo": 3.6394921875000317,
+     "hi": 6.572812499999959,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 0.784999999999684,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 3.8903333333333117,
+     "lo": 2.353999999999928,
+     "hi": 6.636000000000024,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 23.5069,
+     "lo": 1.7761500000000283,
+     "hi": 46.71326625000001,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -4.828583333333303,
+     "lo": -19.644333333333304,
+     "hi": 3.6841666666667456,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 1.6898333333332876,
+     "lo": -8.115916666666777,
+     "hi": 11.719750000000019,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 8.550650000000033,
+     "lo": -2.4128099999999923,
+     "hi": 24.49300250000004,
+     "episodes": 10,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -11.049166666666698,
+     "lo": -29.46875000000001,
+     "hi": 4.136339583333282,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -0.8325999999999993,
+     "lo": -7.153075000000001,
+     "hi": 4.0660500000000095,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -5.327062499999993,
+     "lo": -42.530013281250014,
+     "hi": 20.498404687500035,
+     "episodes": 16,
+     "cheaper": 4,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": 1.9766666666666641,
+     "lo": 0.3739999999999952,
+     "hi": 4.182249999999982,
+     "episodes": 6,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -2.1842000000000668,
+     "lo": -6.542100000000142,
+     "hi": -0.0003000000000042746,
+     "episodes": 5,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_011": {
+     "mean": -3.8141999999999827,
+     "lo": -18.62970374999997,
+     "hi": 7.53349999999997,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 11.804850000000007,
+     "lo": -2.9138999999999755,
+     "hi": 33.78406375,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 4.361799999999997,
+     "lo": 0.5826500000000067,
+     "hi": 10.25801125000001,
+     "episodes": 10,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 3.275849999999983,
+     "lo": -0.45065250000001356,
+     "hi": 9.341731249999963,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 8.213100000000065,
+     "lo": 1.2060500000000332,
+     "hi": 18.381561250000075,
+     "episodes": 10,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": -1.3415000000000066,
+     "lo": -8.855000000000055,
+     "hi": 3.904857142857178,
+     "episodes": 7,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 1,
+   "n_win_families": 1,
+   "n_loss_datasets": 7
+  },
+  "discern_style": {
+   "aggregate": -70.42123187656642,
+   "lo": -202.08260069444444,
+   "hi": -39.12017447711412,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -88.97743749999998,
+     "lo": -114.70224999999999,
+     "hi": -65.08359062499999,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "rialto",
+     "win": true
+    },
+    "metro": {
+     "mean": -286.9529375,
+     "lo": -289.89482656250004,
+     "hi": -283.42262500000004,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -113.99950000000001,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -201.14016666666672,
+     "lo": -285.948,
+     "hi": -116.97149999999999,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -138.06975000000003,
+     "lo": -221.76485250000002,
+     "hi": -55.22149,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Tiantan": {
+     "mean": -15.301416666666645,
+     "lo": -32.84841666666666,
+     "hi": 1.7633333333333496,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -22.071999999999957,
+     "lo": -41.273583333333306,
+     "hi": -3.1818333333332873,
+     "episodes": 6,
+     "cheaper": 5,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_022": {
+     "mean": -44.43689999999999,
+     "lo": -100.22804875000001,
+     "hi": -8.710401249999984,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Dongsi": {
+     "mean": -12.83499999999998,
+     "lo": -31.515656249999946,
+     "hi": 6.285916666666689,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -19.890700000000002,
+     "lo": -38.40535,
+     "hi": -4.50327250000002,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -175.36396874999997,
+     "lo": -226.6732421875,
+     "hi": -122.83284374999994,
+     "episodes": 16,
+     "cheaper": 14,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": -3.3535000000000488,
+     "lo": -15.752333333333377,
+     "hi": 5.4896666666666265,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -8.729600000000028,
+     "lo": -26.793000000000006,
+     "hi": 0.5811999999999216,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -40.15279999999997,
+     "lo": -80.99120749999994,
+     "hi": -10.505824999999977,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": -44.054700000000004,
+     "lo": -103.50811874999995,
+     "hi": -4.585982500000018,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_043": {
+     "mean": -20.662350000000014,
+     "lo": -42.15779375000001,
+     "hi": 0.036908749999997104,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -25.88085,
+     "lo": -49.480551249999984,
+     "hi": -5.367606249999998,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_009": {
+     "mean": -89.03890000000006,
+     "lo": -152.45013375000002,
+     "hi": -26.933533750000038,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 12.90907142857145,
+     "lo": -0.00814285714284527,
+     "hi": 38.6932142857143,
+     "episodes": 7,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 12,
+   "n_win_families": 6,
+   "n_loss_datasets": 0,
+   "p_holm": 0.0
+  },
+  "gated_deployment": {
+   "aggregate": -32.005157033208015,
+   "lo": -104.41994322916662,
+   "hi": -12.757905516193025,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 3.413875000000014,
+     "lo": 0.3503593750000213,
+     "hi": 7.254429687500012,
+     "episodes": 8,
+     "cheaper": 3,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": -175.9770625,
+     "lo": -203.3517,
+     "hi": -152.1935125,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -31.125,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -121.676,
+     "lo": -175.68700000000004,
+     "hi": -79.042,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -98.30305,
+     "lo": -159.8493175,
+     "hi": -40.2822775,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Tiantan": {
+     "mean": -11.226749999999976,
+     "lo": -25.99200208333333,
+     "hi": 3.4127500000000786,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -2.644999999999991,
+     "lo": -12.890324999999969,
+     "hi": 5.805241666666693,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": -0.720049999999975,
+     "lo": -7.951472499999983,
+     "hi": 5.363661250000034,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -13.780499999999975,
+     "lo": -32.80058333333332,
+     "hi": 5.723308333333346,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -4.843549999999998,
+     "lo": -10.245849999999999,
+     "hi": -0.6294324999999984,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -72.02709374999995,
+     "lo": -112.51673203124992,
+     "hi": -34.796734375000014,
+     "episodes": 16,
+     "cheaper": 11,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": 2.0133333333332692,
+     "lo": 0.05833333333332765,
+     "hi": 5.411499999999928,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -8.351700000000012,
+     "lo": -25.682,
+     "hi": 0.6144999999999584,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -16.01499999999996,
+     "lo": -33.20608124999996,
+     "hi": -3.0484187499999797,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": -13.06180000000001,
+     "lo": -51.99946124999997,
+     "hi": 10.96400375000001,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -0.3111500000000035,
+     "lo": -3.7607500000000074,
+     "hi": 2.474522500000012,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -2.638850000000045,
+     "lo": -15.884500000000042,
+     "hi": 7.914783749999961,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -54.797350000000016,
+     "lo": -98.0564775,
+     "hi": -14.07228625000003,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 13.974714285714303,
+     "lo": 0.18385714285716404,
+     "hi": 39.73421428571428,
+     "episodes": 7,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 7,
+   "n_win_families": 4,
+   "n_loss_datasets": 3
+  },
+  "model_picker_adapter": {
+   "aggregate": 13.297536669799488,
+   "lo": 5.261728477802562,
+   "hi": 24.739201171874996,
+   "p_boot": 0.0015,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 24.218750000000007,
+     "lo": 21.374062500000008,
+     "hi": 28.162375000000008,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 20.154499999999995,
+     "lo": 17.201790624999997,
+     "hi": 23.461632812500014,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 9.842999999999904,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 19.910833333333276,
+     "lo": 14.204499999999982,
+     "hi": 23.15549999999996,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 42.90585,
+     "lo": 21.22773625,
+     "hi": 67.02388750000004,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": 5.228416666666694,
+     "lo": -8.43174166666658,
+     "hi": 20.25673124999997,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 14.297749999999999,
+     "lo": 1.5449166666666514,
+     "hi": 26.79566666666666,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 26.68945,
+     "lo": 11.293246249999985,
+     "hi": 42.4762175,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -3.0820833333333013,
+     "lo": -12.723416666666603,
+     "hi": 6.652500000000003,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 11.066949999999986,
+     "lo": 4.018138749999993,
+     "hi": 17.485006249999984,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": 27.86440624999999,
+     "lo": 16.685957031250023,
+     "hi": 40.44474062499998,
+     "episodes": 16,
+     "cheaper": 2,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": -9.802833333333382,
+     "lo": -29.16608333333335,
+     "hi": 6.945204166666657,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 2.2293999999999867,
+     "lo": -17.626300000000004,
+     "hi": 21.28179999999993,
+     "episodes": 5,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 6.620049999999989,
+     "lo": -5.633433750000016,
+     "hi": 18.563703749999984,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 24.82930000000001,
+     "lo": 3.8981762500000263,
+     "hi": 46.016842500000024,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 5.7120499999999925,
+     "lo": -4.036831250000011,
+     "hi": 15.124800000000011,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 8.89559999999998,
+     "lo": -4.6956762500000035,
+     "hi": 22.38858249999993,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 13.04194999999998,
+     "lo": -0.8024062500000729,
+     "hi": 28.244986249999958,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": 2.0298571428571557,
+     "lo": -9.406499999999962,
+     "hi": 18.778071428571458,
+     "episodes": 7,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 9,
+   "p_holm": 0.009000000000000001
+  },
+  "model_selector_adapter": {
+   "aggregate": 9.864176441102746,
+   "lo": 0.9410383357007578,
+   "hi": 19.784586979166672,
+   "p_boot": 0.029,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 20.993875000000035,
+     "lo": 17.422375000000024,
+     "hi": 25.810515625000047,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 8.900812499999995,
+     "lo": 2.5517499999999984,
+     "hi": 15.115374999999993,
+     "episodes": 8,
+     "cheaper": 1,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 6.934999999999945,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 14.02366666666662,
+     "lo": 6.0359999999999445,
+     "hi": 28.180999999999983,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 36.79690000000001,
+     "lo": 11.938411249999989,
+     "hi": 62.91679125000001,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -3.72025000000005,
+     "lo": -31.6793333333333,
+     "hi": 27.974916666666513,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 23.381500000000045,
+     "lo": 12.714833333333388,
+     "hi": 34.0481666666667,
+     "episodes": 6,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 19.895650000000003,
+     "lo": -0.4953624999999747,
+     "hi": 38.45923499999997,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -7.574166666666703,
+     "lo": -22.27983333333348,
+     "hi": 6.146666666666609,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 7.677399999999986,
+     "lo": -3.9450075000000195,
+     "hi": 16.659864999999982,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": 23.8823125,
+     "lo": 8.440881250000002,
+     "hi": 39.615428124999994,
+     "episodes": 16,
+     "cheaper": 2,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": -16.97333333333341,
+     "lo": -41.008250000000096,
+     "hi": 6.265833333333309,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 7.635800000000029,
+     "lo": -23.724352500000023,
+     "hi": 42.255200000000116,
+     "episodes": 5,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 3.7658000000000014,
+     "lo": -13.944127499999997,
+     "hi": 19.25462750000001,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 20.39984999999998,
+     "lo": -6.4232400000000585,
+     "hi": 46.985116250000004,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 0.4167999999999779,
+     "lo": -15.265792500000028,
+     "hi": 14.94008749999996,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 6.545850000000018,
+     "lo": -10.07751249999995,
+     "hi": 20.530630000000002,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 16.26309999999999,
+     "lo": -0.14453999999996978,
+     "hi": 32.290893749999995,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": -1.827214285714293,
+     "lo": -19.385500000000004,
+     "hi": 18.299219642857135,
+     "episodes": 7,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 6,
+   "p_holm": 0.058
+  },
+  "online_llm_picker": {
+   "aggregate": 11.170111466165404,
+   "lo": 2.7352303967250857,
+   "hi": 23.829765581597226,
+   "p_boot": 0.0085,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 25.152000000000005,
+     "lo": 21.806187500000004,
+     "hi": 30.027125000000005,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 19.230874999999994,
+     "lo": 15.49745000000001,
+     "hi": 23.283865625,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 10.548999999999921,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 16.603166666666556,
+     "lo": 13.345999999999947,
+     "hi": 21.731999999999857,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 42.02944999999998,
+     "lo": 20.11645874999999,
+     "hi": 65.08808125000002,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": 0.013750000000015916,
+     "lo": -15.83277499999995,
+     "hi": 16.27449999999998,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 12.549750000000046,
+     "lo": 1.6020000000000512,
+     "hi": 22.57800000000006,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 21.581050000000005,
+     "lo": 4.882081249999997,
+     "hi": 37.56825000000003,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -4.821333333333357,
+     "lo": -14.754833333333352,
+     "hi": 6.123416666666652,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 7.263999999999984,
+     "lo": 0.7804749999999652,
+     "hi": 12.954617500000007,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": 27.796000000000017,
+     "lo": 15.301102343749989,
+     "hi": 40.967282812500024,
+     "episodes": 16,
+     "cheaper": 2,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": -16.731333333333357,
+     "lo": -35.75200000000004,
+     "hi": 2.2346666666666692,
+     "episodes": 6,
+     "cheaper": 5,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 2.5259999999999936,
+     "lo": -18.278399999999998,
+     "hi": 26.03140000000002,
+     "episodes": 5,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 4.321299999999982,
+     "lo": -9.218856250000005,
+     "hi": 17.497618750000004,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 20.468600000000023,
+     "lo": -1.3174162499999469,
+     "hi": 42.97439750000002,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 3.4003500000000004,
+     "lo": -8.470531250000013,
+     "hi": 14.162935000000012,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 6.526299999999985,
+     "lo": -5.671807500000032,
+     "hi": 18.594621249999964,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 10.652549999999986,
+     "lo": -2.9364175000000436,
+     "hi": 25.02446250000001,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": 3.120642857142871,
+     "lo": -10.487214285714256,
+     "hi": 22.824714285714315,
+     "episodes": 7,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 8,
+   "p_holm": 0.025500000000000002
+  },
+  "xu_acquisition_only": {
+   "aggregate": -5.8674353696742,
+   "lo": -19.74864236111113,
+   "hi": -1.6938920668580064,
+   "p_boot": 0.006,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -0.7762499999999939,
+     "lo": -4.2189578124999985,
+     "hi": 4.443734374999999,
+     "episodes": 8,
+     "cheaper": 7,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": -25.901812500000013,
+     "lo": -31.055551562500003,
+     "hi": -20.313314062500012,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -11.111500000000035,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -17.805666666666724,
+     "lo": -26.641999999999996,
+     "hi": -10.594500000000153,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -13.813950000000006,
+     "lo": -29.424176250000006,
+     "hi": 1.2624299999999922,
+     "episodes": 10,
+     "cheaper": 8,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -4.88366666666668,
+     "lo": -16.54041666666667,
+     "hi": 2.8781666666666106,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -3.5074999999999883,
+     "lo": -10.518416666666672,
+     "hi": 2.634916666666674,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 5.711900000000003,
+     "lo": -2.0516062500000283,
+     "hi": 17.004278750000033,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -9.868416666666718,
+     "lo": -18.542416666666714,
+     "hi": -1.6063708333333933,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_002": {
+     "mean": -3.10510000000001,
+     "lo": -5.584475000000011,
+     "hi": -0.7474737500000191,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -22.56600000000002,
+     "lo": -35.26865000000003,
+     "hi": -11.144897656250018,
+     "episodes": 16,
+     "cheaper": 13,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": -1.1534166666666958,
+     "lo": -4.028000000000039,
+     "hi": 0.9331749999999552,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -0.14460000000000833,
+     "lo": -6.7031999999999865,
+     "hi": 5.57480000000001,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -5.438299999999989,
+     "lo": -9.916769999999984,
+     "hi": -1.691129999999999,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": 4.20785000000001,
+     "lo": -7.678592499999971,
+     "hi": 17.53771249999999,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -0.03250000000000739,
+     "lo": -2.159476250000026,
+     "hi": 2.1609024999999757,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 2.3304499999999364,
+     "lo": -1.9540475000000732,
+     "hi": 7.61638625,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -7.521650000000034,
+     "lo": -13.20933875000003,
+     "hi": -2.1422587500000434,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 3.8988571428571595,
+     "lo": -1.8413678571428136,
+     "hi": 13.53090892857145,
+     "episodes": 7,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 7,
+   "n_win_families": 5,
+   "n_loss_datasets": 0,
+   "p_holm": 0.024
+  }
+ },
+ "dev": {
+  "CONTROL_never_switch": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "P7s_settled": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "SMCS+retain-incumbent": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "discern_literal": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "discern_style": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "gated_deployment": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "model_picker_adapter": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "model_selector_adapter": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "online_llm_picker": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  },
+  "xu_acquisition_only": {
+   "aggregate": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "p_boot": 0.0,
+   "datasets": 0,
+   "families": 0,
+   "per_dataset": {},
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 0
+  }
+ },
+ "confirm": {
+  "CONTROL_never_switch": {
+   "aggregate": -90.98680100250628,
+   "lo": -323.7100217447917,
+   "hi": -34.820927300967284,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -81.36862499999998,
+     "lo": -107.5289375,
+     "hi": -57.540375,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "rialto",
+     "win": true
+    },
+    "metro": {
+     "mean": -595.3491875,
+     "lo": -645.17675,
+     "hi": -550.9488687499999,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -106.16500000000008,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -212.05966666666677,
+     "lo": -338.196,
+     "hi": -107.01400000000007,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -272.9331,
+     "lo": -457.7930950000001,
+     "hi": -95.30973125,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Tiantan": {
+     "mean": -7.220249999999974,
+     "lo": -24.87300000000003,
+     "hi": 9.750416666666638,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -14.201833333333317,
+     "lo": -32.94541666666667,
+     "hi": 4.518491666666718,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": -39.26935000000001,
+     "lo": -99.72189875,
+     "hi": -1.308206249999986,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Dongsi": {
+     "mean": -4.99083333333336,
+     "lo": -22.251999999999992,
+     "hi": 12.593833333333285,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -14.052600000000007,
+     "lo": -31.527148750000002,
+     "hi": 0.5241499999999967,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -205.48018750000003,
+     "lo": -283.12007890625,
+     "hi": -132.36083359375,
+     "episodes": 16,
+     "cheaper": 14,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": 5.684999999999964,
+     "lo": -6.9898333333333325,
+     "hi": 14.655333333333294,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -1.0242000000000189,
+     "lo": -19.4121,
+     "hi": 9.535299999999927,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -32.2292,
+     "lo": -73.89634749999996,
+     "hi": -2.9196299999999984,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": -36.80014999999999,
+     "lo": -97.80379124999997,
+     "hi": 2.9435450000000074,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -14.823200000000014,
+     "lo": -37.22817875000002,
+     "hi": 4.983353749999967,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -18.32415000000004,
+     "lo": -40.736027500000034,
+     "hi": 0.9093499999999269,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -98.28690000000002,
+     "lo": -191.60917125,
+     "hi": -24.417437500000037,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 20.1442142857143,
+     "lo": 5.614714285714314,
+     "hi": 47.05439464285716,
+     "episodes": 7,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 8,
+   "n_win_families": 5,
+   "n_loss_datasets": 1
+  },
+  "P7s_settled": {
+   "aggregate": -3.34042908834587,
+   "lo": -12.247152951388909,
+   "hi": -1.0016754376653287,
+   "p_boot": 0.002,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -1.3016875000000017,
+     "lo": -2.5261890624999954,
+     "hi": -0.2212359375000014,
+     "episodes": 8,
+     "cheaper": 5,
+     "family": "rialto",
+     "win": true
+    },
+    "metro": {
+     "mean": -15.614562500000005,
+     "lo": -19.072399999999984,
+     "hi": -11.617875000000014,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -7.275500000000079,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -13.67033333333338,
+     "lo": -25.61450000000002,
+     "hi": -6.671500000000094,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -5.919749999999999,
+     "lo": -22.613330000000005,
+     "hi": 14.280586250000002,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": 0.6647500000000406,
+     "lo": -2.082916666666634,
+     "hi": 3.1647500000000264,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -1.3404999999999727,
+     "lo": -3.452333333333314,
+     "hi": 0.25958333333337197,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 1.5075000000000245,
+     "lo": 0.015248750000028366,
+     "hi": 4.458051250000024,
+     "episodes": 10,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -0.4689166666666959,
+     "lo": -4.730666666666679,
+     "hi": 3.7460833333332935,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 0.15114999999998702,
+     "lo": -0.5419025000000147,
+     "hi": 1.0336987499999921,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -12.263781250000001,
+     "lo": -22.655085156250006,
+     "hi": -3.493948437499992,
+     "episodes": 16,
+     "cheaper": 9,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": -0.5510000000000493,
+     "lo": -3.7750000000000816,
+     "hi": 2.5626666666666487,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 0.009800000000007003,
+     "lo": -8.797800000000006,
+     "hi": 8.413500000000067,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -2.0623499999999724,
+     "lo": -4.704726249999963,
+     "hi": 0.19213499999999922,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": -1.812799999999973,
+     "lo": -5.974276249999984,
+     "hi": 1.30535000000001,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -0.5585000000000064,
+     "lo": -2.1924612500000107,
+     "hi": 0.8086000000000013,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -0.7867500000000206,
+     "lo": -2.255257500000034,
+     "hi": 0.34160874999993457,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -4.643350000000043,
+     "lo": -9.009000000000048,
+     "hi": -1.0196212500000574,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 2.4684285714286154,
+     "lo": 0.15178571428571835,
+     "hi": 6.70792857142864,
+     "episodes": 7,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 5,
+   "n_win_families": 5,
+   "n_loss_datasets": 2
+  },
+  "SMCS+retain-incumbent": {
+   "aggregate": -0.29764133771929996,
+   "lo": -11.407993880208343,
+   "hi": 4.679983398339586,
+   "p_boot": 0.85,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 8.907625000000003,
+     "lo": 5.836187499999994,
+     "hi": 12.31305468750001,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": -15.634687500000009,
+     "lo": -19.697962499999992,
+     "hi": -10.827876562500014,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -6.913000000000011,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -11.724333333333371,
+     "lo": -17.820499999999925,
+     "hi": -8.073500000000024,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": 13.4331,
+     "lo": -5.109181250000032,
+     "hi": 30.161693749999998,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -5.909916666666632,
+     "lo": -23.98333749999992,
+     "hi": 6.6355000000000315,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 9.401916666666674,
+     "lo": -4.2150833333333395,
+     "hi": 25.606083333333327,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 10.746350000000017,
+     "lo": -0.6738374999999778,
+     "hi": 25.086775000000017,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -10.773333333333346,
+     "lo": -22.24849999999998,
+     "hi": -0.5315000000000841,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_002": {
+     "mean": -0.0012000000000014666,
+     "lo": -6.367349999999979,
+     "hi": 5.085509999999966,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -12.753656249999995,
+     "lo": -50.015632031249964,
+     "hi": 10.324192968749998,
+     "episodes": 16,
+     "cheaper": 5,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": 1.817500000000005,
+     "lo": -0.9790833333333163,
+     "hi": 6.123750000000001,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -1.2830000000000326,
+     "lo": -5.064700000000028,
+     "hi": 0.93949999999993,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 1.918600000000015,
+     "lo": -4.271917499999927,
+     "hi": 8.639753750000045,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 10.236150000000006,
+     "lo": -4.5686187499999695,
+     "hi": 30.580037500000007,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 3.680799999999985,
+     "lo": -0.4772950000000113,
+     "hi": 8.220874999999994,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 0.6828499999999877,
+     "lo": -9.194618750000041,
+     "hi": 7.992103750000002,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 1.6635499999999694,
+     "lo": -4.28228375000005,
+     "hi": 9.535362499999989,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": -3.1504999999999654,
+     "lo": -6.95235714285713,
+     "hi": 0.027785714285723122,
+     "episodes": 7,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 3,
+   "n_win_families": 3,
+   "n_loss_datasets": 1
+  },
+  "discern_literal": {
+   "aggregate": 2.6992030701754217,
+   "lo": -3.666363713727729,
+   "hi": 8.228514065520955,
+   "p_boot": 0.4095,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 7.643875000000027,
+     "lo": 6.635698437499985,
+     "hi": 8.594370312500034,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 4.963312499999994,
+     "lo": 3.639500000000032,
+     "hi": 6.5320624999999595,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 0.784999999999684,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 3.8903333333333117,
+     "lo": 2.353999999999928,
+     "hi": 6.636000000000024,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 23.5069,
+     "lo": 1.2310375000000142,
+     "hi": 46.985786250000025,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -4.828583333333303,
+     "lo": -19.52108333333331,
+     "hi": 3.967000000000089,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 1.6898333333332876,
+     "lo": -8.37958333333348,
+     "hi": 11.739416666666733,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 8.550650000000033,
+     "lo": -2.1980199999999854,
+     "hi": 24.52442000000003,
+     "episodes": 10,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -11.049166666666698,
+     "lo": -28.63975000000002,
+     "hi": 4.330416666666622,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -0.8325999999999993,
+     "lo": -7.158273750000005,
+     "hi": 3.8776500000000054,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": -5.327062499999993,
+     "lo": -41.00735078124999,
+     "hi": 20.033275000000025,
+     "episodes": 16,
+     "cheaper": 4,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": 1.9766666666666641,
+     "lo": 0.3739999999999952,
+     "hi": 4.182249999999982,
+     "episodes": 6,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -2.1842000000000668,
+     "lo": -6.542100000000142,
+     "hi": -0.0003000000000042746,
+     "episodes": 5,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_011": {
+     "mean": -3.8141999999999827,
+     "lo": -18.34609999999998,
+     "hi": 7.45200874999995,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 11.804850000000007,
+     "lo": -3.2376612499999946,
+     "hi": 34.272465000000025,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 4.361799999999997,
+     "lo": 0.5589999999999918,
+     "hi": 10.373474999999997,
+     "episodes": 10,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 3.275849999999983,
+     "lo": -0.47556875000002286,
+     "hi": 9.141999999999948,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 8.213100000000065,
+     "lo": 1.214345000000039,
+     "hi": 17.94185000000012,
+     "episodes": 10,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": -1.3415000000000066,
+     "lo": -8.855000000000055,
+     "hi": 3.904857142857178,
+     "episodes": 7,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 1,
+   "n_win_families": 1,
+   "n_loss_datasets": 7
+  },
+  "discern_style": {
+   "aggregate": -70.42123187656642,
+   "lo": -211.37655937500003,
+   "hi": -38.29165465790646,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -88.97743749999998,
+     "lo": -114.7032421875,
+     "hi": -65.18004062499996,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "rialto",
+     "win": true
+    },
+    "metro": {
+     "mean": -286.9529375,
+     "lo": -289.89475000000004,
+     "hi": -283.24592343750004,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -113.99950000000001,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -201.14016666666672,
+     "lo": -285.948,
+     "hi": -116.97149999999999,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -138.06975000000003,
+     "lo": -221.132875,
+     "hi": -56.547729999999994,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Tiantan": {
+     "mean": -15.301416666666645,
+     "lo": -32.735666666666624,
+     "hi": 1.8848333333333283,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -22.071999999999957,
+     "lo": -41.63019791666663,
+     "hi": -3.4069999999999254,
+     "episodes": 6,
+     "cheaper": 5,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_022": {
+     "mean": -44.43689999999999,
+     "lo": -101.65773750000001,
+     "hi": -8.968824999999981,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Dongsi": {
+     "mean": -12.83499999999998,
+     "lo": -31.856499999999954,
+     "hi": 5.005749999999996,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -19.890700000000002,
+     "lo": -38.306083750000006,
+     "hi": -4.237790000000013,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -175.36396874999997,
+     "lo": -227.03612187500002,
+     "hi": -121.54649765624994,
+     "episodes": 16,
+     "cheaper": 14,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": -3.3535000000000488,
+     "lo": -15.75247916666671,
+     "hi": 5.4896666666666265,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -8.729600000000028,
+     "lo": -26.793000000000006,
+     "hi": 0.5799999999999272,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -40.15279999999997,
+     "lo": -80.21577624999996,
+     "hi": -9.790848749999995,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": -44.054700000000004,
+     "lo": -103.04148749999992,
+     "hi": -4.10867499999999,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_043": {
+     "mean": -20.662350000000014,
+     "lo": -42.89758,
+     "hi": 0.027926249999996766,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -25.88085,
+     "lo": -50.01886500000001,
+     "hi": -5.670560000000044,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_009": {
+     "mean": -89.03890000000006,
+     "lo": -149.98993375000003,
+     "hi": -31.16251375000006,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 12.90907142857145,
+     "lo": -0.008857142857130336,
+     "hi": 38.69485714285717,
+     "episodes": 7,
+     "cheaper": 1,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 12,
+   "n_win_families": 6,
+   "n_loss_datasets": 0
+  },
+  "gated_deployment": {
+   "aggregate": -32.005157033208015,
+   "lo": -107.66480351562497,
+   "hi": -12.265625096185056,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 3.413875000000014,
+     "lo": 0.29400000000002446,
+     "hi": 7.2221250000000214,
+     "episodes": 8,
+     "cheaper": 3,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": -175.9770625,
+     "lo": -203.8026328125,
+     "hi": -151.5496875,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -31.125,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -121.676,
+     "lo": -175.68700000000004,
+     "hi": -79.042,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -98.30305,
+     "lo": -160.701915,
+     "hi": -38.630892499999995,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "air_Tiantan": {
+     "mean": -11.226749999999976,
+     "lo": -25.99200208333333,
+     "hi": 3.5378333333333765,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -2.644999999999991,
+     "lo": -12.942356249999946,
+     "hi": 5.804833333333359,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": -0.720049999999975,
+     "lo": -7.871388749999995,
+     "hi": 5.474827500000078,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -13.780499999999975,
+     "lo": -32.80058333333332,
+     "hi": 5.712166666666637,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": -4.843549999999998,
+     "lo": -10.47880499999997,
+     "hi": -0.6978387499999982,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -72.02709374999995,
+     "lo": -111.22911015624993,
+     "hi": -35.62210624999995,
+     "episodes": 16,
+     "cheaper": 11,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": 2.0133333333332692,
+     "lo": 0.0658333333333303,
+     "hi": 5.411499999999928,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -8.351700000000012,
+     "lo": -25.682,
+     "hi": 0.6070999999999458,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -16.01499999999996,
+     "lo": -34.08628749999995,
+     "hi": -2.8553499999999743,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": -13.06180000000001,
+     "lo": -50.58795875000002,
+     "hi": 11.289471250000025,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -0.3111500000000035,
+     "lo": -3.765572500000004,
+     "hi": 2.3714162500000056,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": -2.638850000000045,
+     "lo": -16.10367625000004,
+     "hi": 7.937321249999947,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -54.797350000000016,
+     "lo": -99.51316374999999,
+     "hi": -16.00027250000004,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 13.974714285714303,
+     "lo": 0.18356607142859127,
+     "hi": 39.74150000000001,
+     "episodes": 7,
+     "cheaper": 0,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 7,
+   "n_win_families": 4,
+   "n_loss_datasets": 3
+  },
+  "model_picker_adapter": {
+   "aggregate": 13.297536669799488,
+   "lo": 5.229222028746002,
+   "hi": 24.620053255208315,
+   "p_boot": 0.0,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 24.218750000000007,
+     "lo": 21.444437500000006,
+     "hi": 28.151125000000008,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 20.154499999999995,
+     "lo": 17.262640625000024,
+     "hi": 23.46919531250001,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 9.842999999999904,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 19.910833333333276,
+     "lo": 14.204499999999982,
+     "hi": 23.15549999999996,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 42.90585,
+     "lo": 21.668586249999976,
+     "hi": 66.56404125000003,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": 5.228416666666694,
+     "lo": -8.502583333333254,
+     "hi": 20.560916666666625,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 14.297749999999999,
+     "lo": 1.1700833333333132,
+     "hi": 26.169250000000016,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 26.68945,
+     "lo": 11.86662375,
+     "hi": 41.98370874999997,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -3.0820833333333013,
+     "lo": -12.720329166666595,
+     "hi": 7.479831250000005,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 11.066949999999986,
+     "lo": 4.09935624999998,
+     "hi": 17.577849999999998,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": 27.86440624999999,
+     "lo": 16.68507421874996,
+     "hi": 40.39062968749995,
+     "episodes": 16,
+     "cheaper": 2,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": -9.802833333333382,
+     "lo": -29.16608333333335,
+     "hi": 6.840916666666639,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 2.2293999999999867,
+     "lo": -17.9822,
+     "hi": 22.103499999999986,
+     "episodes": 5,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 6.620049999999989,
+     "lo": -5.851529999999975,
+     "hi": 18.649177500000032,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 24.82930000000001,
+     "lo": 5.252153750000042,
+     "hi": 46.348021250000016,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 5.7120499999999925,
+     "lo": -4.499402500000017,
+     "hi": 15.059413749999994,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 8.89559999999998,
+     "lo": -5.306446249999998,
+     "hi": 22.458533749999955,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 13.04194999999998,
+     "lo": -1.1728212500000452,
+     "hi": 28.496529999999975,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": 2.0298571428571557,
+     "lo": -9.420467857142786,
+     "hi": 18.96071428571428,
+     "episodes": 7,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 9
+  },
+  "model_selector_adapter": {
+   "aggregate": 9.864176441102746,
+   "lo": 1.0021594433593664,
+   "hi": 19.70137708333334,
+   "p_boot": 0.031,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 20.993875000000035,
+     "lo": 17.475668750000025,
+     "hi": 25.86300000000002,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 8.900812499999995,
+     "lo": 2.4476703125000054,
+     "hi": 15.00489999999999,
+     "episodes": 8,
+     "cheaper": 1,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 6.934999999999945,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 14.02366666666662,
+     "lo": 6.0359999999999445,
+     "hi": 28.180999999999983,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 36.79690000000001,
+     "lo": 12.68290875,
+     "hi": 63.063013749999996,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -3.72025000000005,
+     "lo": -31.681166666666655,
+     "hi": 27.58408333333321,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 23.381500000000045,
+     "lo": 12.714833333333388,
+     "hi": 34.702850000000055,
+     "episodes": 6,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 19.895650000000003,
+     "lo": -0.017844999999962342,
+     "hi": 38.44176875,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -7.574166666666703,
+     "lo": -21.3925,
+     "hi": 6.146666666666609,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 7.677399999999986,
+     "lo": -3.684768750000017,
+     "hi": 16.59813999999998,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": 23.8823125,
+     "lo": 8.988313281250019,
+     "hi": 39.22378593749998,
+     "episodes": 16,
+     "cheaper": 2,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": -16.97333333333341,
+     "lo": -40.21666666666689,
+     "hi": 5.588666666666626,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 7.635800000000029,
+     "lo": -25.504800000000024,
+     "hi": 42.32430000000011,
+     "episodes": 5,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 3.7658000000000014,
+     "lo": -14.09953125,
+     "hi": 19.009649999999993,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 20.39984999999998,
+     "lo": -6.90777625000006,
+     "hi": 48.11328250000003,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 0.4167999999999779,
+     "lo": -15.793350000000034,
+     "hi": 15.119541249999978,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 6.545850000000018,
+     "lo": -11.351110000000011,
+     "hi": 20.474428749999962,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 16.26309999999999,
+     "lo": 0.142387500000024,
+     "hi": 32.75525250000003,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": -1.827214285714293,
+     "lo": -19.385500000000004,
+     "hi": 18.580928571428558,
+     "episodes": 7,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 7
+  },
+  "online_llm_picker": {
+   "aggregate": 11.170111466165404,
+   "lo": 2.8490327675189056,
+   "hi": 23.815521874999977,
+   "p_boot": 0.008,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": 25.152000000000005,
+     "lo": 21.791004687500013,
+     "hi": 29.981521875000002,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": 19.230874999999994,
+     "lo": 15.61979218750002,
+     "hi": 23.381678124999993,
+     "episodes": 8,
+     "cheaper": 0,
+     "family": "metro",
+     "win": false
+    },
+    "air_quality_co": {
+     "mean": 10.548999999999921,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 0,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": 16.603166666666556,
+     "lo": 13.345999999999947,
+     "hi": 21.731999999999857,
+     "episodes": 3,
+     "cheaper": 0,
+     "family": "bike_hour",
+     "win": false
+    },
+    "elec_MT_010": {
+     "mean": 42.02944999999998,
+     "lo": 20.833843749999982,
+     "hi": 65.72756500000001,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": 0.013750000000015916,
+     "lo": -15.796699999999927,
+     "hi": 16.686749999999943,
+     "episodes": 6,
+     "cheaper": 3,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": 12.549750000000046,
+     "lo": 1.6020000000000512,
+     "hi": 22.336500000000047,
+     "episodes": 6,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 21.581050000000005,
+     "lo": 4.565967500000015,
+     "hi": 37.71089750000003,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -4.821333333333357,
+     "lo": -15.302689583333414,
+     "hi": 5.6690833333333375,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_002": {
+     "mean": 7.263999999999984,
+     "lo": 0.8019862499999622,
+     "hi": 12.916262499999997,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "openml_ldpa": {
+     "mean": 27.796000000000017,
+     "lo": 14.77669843750002,
+     "hi": 41.423789062500035,
+     "episodes": 16,
+     "cheaper": 2,
+     "family": "openml_ldpa",
+     "win": false
+    },
+    "air_Wanliu": {
+     "mean": -16.731333333333357,
+     "lo": -36.148749999999964,
+     "hi": 2.2893333333333223,
+     "episodes": 6,
+     "cheaper": 5,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": 2.5259999999999936,
+     "lo": -19.12870000000001,
+     "hi": 24.975377500000082,
+     "episodes": 5,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": 4.321299999999982,
+     "lo": -9.054295000000023,
+     "hi": 17.611377499999975,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_014": {
+     "mean": 20.468600000000023,
+     "lo": -0.8707312499999578,
+     "hi": 42.968281250000025,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": 3.4003500000000004,
+     "lo": -8.87963875000002,
+     "hi": 14.217677500000015,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 6.526299999999985,
+     "lo": -5.656533749999942,
+     "hi": 18.669653749999924,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": 10.652549999999986,
+     "lo": -2.885927500000032,
+     "hi": 24.930926250000027,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_041": {
+     "mean": 3.120642857142871,
+     "lo": -10.653328571428547,
+     "hi": 23.465214285714296,
+     "episodes": 7,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 0,
+   "n_win_families": 0,
+   "n_loss_datasets": 8
+  },
+  "xu_acquisition_only": {
+   "aggregate": -5.8674353696742,
+   "lo": -18.962140451388898,
+   "hi": -1.5341010661612013,
+   "p_boot": 0.004,
+   "datasets": 19,
+   "families": 6,
+   "per_dataset": {
+    "rialto": {
+     "mean": -0.7762499999999939,
+     "lo": -4.155442187500002,
+     "hi": 4.385109375000003,
+     "episodes": 8,
+     "cheaper": 7,
+     "family": "rialto",
+     "win": false
+    },
+    "metro": {
+     "mean": -25.901812500000013,
+     "lo": -30.967812500000015,
+     "hi": -20.205500000000008,
+     "episodes": 8,
+     "cheaper": 8,
+     "family": "metro",
+     "win": true
+    },
+    "air_quality_co": {
+     "mean": -11.111500000000035,
+     "lo": NaN,
+     "hi": NaN,
+     "episodes": 1,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "bike_hour": {
+     "mean": -17.805666666666724,
+     "lo": -26.641999999999996,
+     "hi": -10.594500000000153,
+     "episodes": 3,
+     "cheaper": 3,
+     "family": "bike_hour",
+     "win": true
+    },
+    "elec_MT_010": {
+     "mean": -13.813950000000006,
+     "lo": -28.897787500000007,
+     "hi": 0.7756187499999989,
+     "episodes": 10,
+     "cheaper": 8,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Tiantan": {
+     "mean": -4.88366666666668,
+     "lo": -16.54041666666667,
+     "hi": 2.8781666666666106,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Dingling": {
+     "mean": -3.5074999999999883,
+     "lo": -10.290333333333317,
+     "hi": 2.6446666666666943,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_022": {
+     "mean": 5.711900000000003,
+     "lo": -2.104926250000005,
+     "hi": 17.09300500000002,
+     "episodes": 10,
+     "cheaper": 5,
+     "family": "electricity",
+     "win": false
+    },
+    "air_Dongsi": {
+     "mean": -9.868416666666718,
+     "lo": -18.12833333333337,
+     "hi": -1.608500000000068,
+     "episodes": 6,
+     "cheaper": 4,
+     "family": "air_quality",
+     "win": true
+    },
+    "elec_MT_002": {
+     "mean": -3.10510000000001,
+     "lo": -5.568550000000011,
+     "hi": -0.8245500000000191,
+     "episodes": 10,
+     "cheaper": 7,
+     "family": "electricity",
+     "win": true
+    },
+    "openml_ldpa": {
+     "mean": -22.56600000000002,
+     "lo": -34.85838515625004,
+     "hi": -10.59243828125,
+     "episodes": 16,
+     "cheaper": 13,
+     "family": "openml_ldpa",
+     "win": true
+    },
+    "air_Wanliu": {
+     "mean": -1.1534166666666958,
+     "lo": -4.028000000000039,
+     "hi": 0.9329999999999549,
+     "episodes": 6,
+     "cheaper": 2,
+     "family": "air_quality",
+     "win": false
+    },
+    "air_Shunyi": {
+     "mean": -0.14460000000000833,
+     "lo": -6.7031999999999865,
+     "hi": 5.57480000000001,
+     "episodes": 5,
+     "cheaper": 1,
+     "family": "air_quality",
+     "win": false
+    },
+    "elec_MT_011": {
+     "mean": -5.438299999999989,
+     "lo": -9.792966249999974,
+     "hi": -1.7985762500000244,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_014": {
+     "mean": 4.20785000000001,
+     "lo": -8.069354999999975,
+     "hi": 17.45921624999999,
+     "episodes": 10,
+     "cheaper": 4,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_043": {
+     "mean": -0.03250000000000739,
+     "lo": -2.1058000000000106,
+     "hi": 2.179302499999984,
+     "episodes": 10,
+     "cheaper": 3,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_027": {
+     "mean": 2.3304499999999364,
+     "lo": -2.022887500000075,
+     "hi": 7.374486249999945,
+     "episodes": 10,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    },
+    "elec_MT_009": {
+     "mean": -7.521650000000034,
+     "lo": -13.41622375000003,
+     "hi": -2.3046100000000314,
+     "episodes": 10,
+     "cheaper": 6,
+     "family": "electricity",
+     "win": true
+    },
+    "elec_MT_041": {
+     "mean": 3.8988571428571595,
+     "lo": -1.8315160714285574,
+     "hi": 13.534428571428606,
+     "episodes": 7,
+     "cheaper": 2,
+     "family": "electricity",
+     "win": false
+    }
+   },
+   "n_win_datasets": 7,
+   "n_win_families": 5,
+   "n_loss_datasets": 0
+  }
+ },
+ "gate": {
+  "strongest_primary": "discern_literal",
+  "aggregate_ci_below_zero": false,
+  "datasets_won": 1,
+  "families_won": 1,
+  "met_pre_fresh_data": false,
+  "note": "fresh-data confirmation (Workstream D) is additionally required"
+ },
+ "mean_cost": {
+  "gated_deployment": 319.02851315789474,
+  "discern_style": 359.1169539473684,
+  "discern_literal": 283.3776315789474,
+  "SMCS+retain-incumbent": 286.1590493421052,
+  "model_picker_adapter": 271.2194572368421,
+  "model_selector_adapter": 274.8328947368421,
+  "online_llm_picker": 273.391,
+  "xu_acquisition_only": 292.526947368421,
+  "P7s_settled": 289.95063486842105,
+  "CONTROL_never_switch": 383.2763157894737,
+  "P7s_E2": 286.5695065789473
+ },
+ "mean_labels": {
+  "gated_deployment": 100.3992105263158,
+  "discern_style": 149.1153947368421,
+  "discern_literal": 83.34210526315789,
+  "SMCS+retain-incumbent": 157.95598684210526,
+  "model_picker_adapter": 42.4391447368421,
+  "model_selector_adapter": 157.97368421052633,
+  "online_llm_picker": 62.8042105263158,
+  "xu_acquisition_only": 154.8271052631579,
+  "P7s_settled": 110.0666447368421,
+  "CONTROL_never_switch": 0.0,
+  "P7s_E2": 127.79144736842105
+ },
+ "mean_switches": {
+  "gated_deployment": 0.5205263157894737,
+  "discern_style": 0.14861842105263157,
+  "discern_literal": 0.618421052631579,
+  "SMCS+retain-incumbent": 0.69625,
+  "model_picker_adapter": 2.324934210526316,
+  "model_selector_adapter": 2.263157894736842,
+  "online_llm_picker": 2.716184210526316,
+  "xu_acquisition_only": 0.6759868421052632,
+  "P7s_settled": 0.6585526315789474,
+  "CONTROL_never_switch": 0.0,
+  "P7s_E2": 0.6378289473684211
+ },
+ "validation_problems": []
+}

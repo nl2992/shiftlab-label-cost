@@ -1,0 +1,647 @@
+{
+ "n_seeds": 10,
+ "split": "dev",
+ "swap_roles": false,
+ "per_dataset": {
+  "air_quality_co": {
+   "native": {
+    "cost": 165.9,
+    "labels": 54.0,
+    "switches": 1.0
+   },
+   "E1_H500": {
+    "cost": 165.155,
+    "labels": 63.1,
+    "switches": 1.0
+   },
+   "E2_H200": {
+    "cost": 165.155,
+    "labels": 63.1,
+    "switches": 1.0
+   },
+   "E3_H1": {
+    "cost": 165.155,
+    "labels": 63.1,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 163.09999999999997,
+    "labels": 22.0,
+    "switches": 1.0
+   },
+   "never": {
+    "cost": 314.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "spam": {
+   "native": {
+    "cost": 242.89499999999998,
+    "labels": 63.9,
+    "switches": 1.0
+   },
+   "E1_H500": {
+    "cost": 236.175,
+    "labels": 103.5,
+    "switches": 1.0
+   },
+   "E2_H200": {
+    "cost": 236.27000000000004,
+    "labels": 105.4,
+    "switches": 1.0
+   },
+   "E3_H1": {
+    "cost": 236.27000000000004,
+    "labels": 105.4,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 233.6,
+    "labels": 52.0,
+    "switches": 1.0
+   },
+   "never": {
+    "cost": 849.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "bike_hour": {
+   "native": {
+    "cost": 276.44666666666666,
+    "labels": 81.60000000000001,
+    "switches": 1.0
+   },
+   "E1_H500": {
+    "cost": 260.0516666666667,
+    "labels": 117.7,
+    "switches": 1.0
+   },
+   "E2_H200": {
+    "cost": 257.5983333333333,
+    "labels": 125.3,
+    "switches": 1.0
+   },
+   "E3_H1": {
+    "cost": 257.68833333333333,
+    "labels": 127.09999999999998,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 250.24999999999997,
+    "labels": 58.333333333333336,
+    "switches": 1.0
+   },
+   "never": {
+    "cost": 609.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "air_Tiantan": {
+   "native": {
+    "cost": 313.095,
+    "labels": 135.89999999999998,
+    "switches": 0.75
+   },
+   "E1_H500": {
+    "cost": 303.3433333333333,
+    "labels": 145.86666666666667,
+    "switches": 0.6833333333333332
+   },
+   "E2_H200": {
+    "cost": 302.8016666666667,
+    "labels": 147.03333333333333,
+    "switches": 0.6833333333333332
+   },
+   "E3_H1": {
+    "cost": 302.8283333333333,
+    "labels": 147.56666666666666,
+    "switches": 0.6833333333333332
+   },
+   "discern_literal": {
+    "cost": 297.17499999999995,
+    "labels": 90.16666666666667,
+    "switches": 0.6666666666666666
+   },
+   "never": {
+    "cost": 360.6666666666667,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "rialto": {
+   "native": {
+    "cost": 64.111875,
+    "labels": 47.2375,
+    "switches": 1.0
+   },
+   "E1_H500": {
+    "cost": 62.980000000000004,
+    "labels": 49.6,
+    "switches": 1.0
+   },
+   "E2_H200": {
+    "cost": 62.980000000000004,
+    "labels": 49.6,
+    "switches": 1.0
+   },
+   "E3_H1": {
+    "cost": 62.980000000000004,
+    "labels": 49.6,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 57.1125,
+    "labels": 27.25,
+    "switches": 1.0
+   },
+   "never": {
+    "cost": 191.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "air_Dingling": {
+   "native": {
+    "cost": 269.8525,
+    "labels": 121.38333333333333,
+    "switches": 0.3333333333333333
+   },
+   "E1_H500": {
+    "cost": 270.3533333333333,
+    "labels": 130.4,
+    "switches": 0.3333333333333333
+   },
+   "E2_H200": {
+    "cost": 270.3883333333333,
+    "labels": 131.1,
+    "switches": 0.3333333333333333
+   },
+   "E3_H1": {
+    "cost": 270.44083333333333,
+    "labels": 132.15,
+    "switches": 0.3333333333333333
+   },
+   "discern_literal": {
+    "cost": 283.6916666666666,
+    "labels": 83.83333333333333,
+    "switches": 0.5
+   },
+   "never": {
+    "cost": 282.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "metro": {
+   "native": {
+    "cost": 147.06,
+    "labels": 66.2,
+    "switches": 1.0
+   },
+   "E1_H500": {
+    "cost": 132.136875,
+    "labels": 90.23750000000001,
+    "switches": 1.0
+   },
+   "E2_H200": {
+    "cost": 132.391875,
+    "labels": 95.3375,
+    "switches": 1.0
+   },
+   "E3_H1": {
+    "cost": 132.395,
+    "labels": 95.4,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 126.2375,
+    "labels": 27.25,
+    "switches": 1.0
+   },
+   "never": {
+    "cost": 715.625,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "air_Dongsi": {
+   "native": {
+    "cost": 323.62916666666666,
+    "labels": 130.24999999999997,
+    "switches": 0.75
+   },
+   "E1_H500": {
+    "cost": 320.8825,
+    "labels": 125.64999999999998,
+    "switches": 0.85
+   },
+   "E2_H200": {
+    "cost": 320.8825,
+    "labels": 125.64999999999998,
+    "switches": 0.85
+   },
+   "E3_H1": {
+    "cost": 320.8833333333333,
+    "labels": 125.66666666666664,
+    "switches": 0.85
+   },
+   "discern_literal": {
+    "cost": 318.19166666666666,
+    "labels": 100.5,
+    "switches": 0.6666666666666666
+   },
+   "never": {
+    "cost": 359.6666666666667,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_022": {
+   "native": {
+    "cost": 240.90299999999996,
+    "labels": 82.86,
+    "switches": 0.7
+   },
+   "E1_H500": {
+    "cost": 240.33650000000003,
+    "labels": 84.73,
+    "switches": 0.7
+   },
+   "E2_H200": {
+    "cost": 240.3485,
+    "labels": 84.97000000000001,
+    "switches": 0.7
+   },
+   "E3_H1": {
+    "cost": 240.3485,
+    "labels": 84.97000000000001,
+    "switches": 0.7
+   },
+   "discern_literal": {
+    "cost": 238.38499999999993,
+    "labels": 59.7,
+    "switches": 0.7
+   },
+   "never": {
+    "cost": 276.1,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_010": {
+   "native": {
+    "cost": 338.87750000000005,
+    "labels": 111.75,
+    "switches": 0.9
+   },
+   "E1_H500": {
+    "cost": 305.2005,
+    "labels": 143.41000000000003,
+    "switches": 0.9
+   },
+   "E2_H200": {
+    "cost": 305.355,
+    "labels": 155.1,
+    "switches": 0.9
+   },
+   "E3_H1": {
+    "cost": 305.4085,
+    "labels": 156.17000000000002,
+    "switches": 0.9
+   },
+   "discern_literal": {
+    "cost": 322.545,
+    "labels": 80.9,
+    "switches": 0.7
+   },
+   "never": {
+    "cost": 684.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "air_Wanliu": {
+   "native": {
+    "cost": 262.2925,
+    "labels": 162.1833333333333,
+    "switches": 0.43333333333333335
+   },
+   "E1_H500": {
+    "cost": 259.25083333333333,
+    "labels": 171.68333333333337,
+    "switches": 0.5
+   },
+   "E2_H200": {
+    "cost": 259.42333333333335,
+    "labels": 175.13333333333333,
+    "switches": 0.5
+   },
+   "E3_H1": {
+    "cost": 259.52833333333336,
+    "labels": 177.23333333333335,
+    "switches": 0.5
+   },
+   "discern_literal": {
+    "cost": 259.125,
+    "labels": 119.16666666666667,
+    "switches": 0.5
+   },
+   "never": {
+    "cost": 288.1666666666667,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "air_Shunyi": {
+   "native": {
+    "cost": 347.30833333333334,
+    "labels": 100.5,
+    "switches": 1.0
+   },
+   "E1_H500": {
+    "cost": 341.06,
+    "labels": 104.53333333333335,
+    "switches": 1.0
+   },
+   "E2_H200": {
+    "cost": 341.06083333333333,
+    "labels": 104.55000000000001,
+    "switches": 1.0
+   },
+   "E3_H1": {
+    "cost": 341.06083333333333,
+    "labels": 104.55000000000001,
+    "switches": 1.0
+   },
+   "discern_literal": {
+    "cost": 326.65833333333336,
+    "labels": 56.5,
+    "switches": 0.8333333333333334
+   },
+   "never": {
+    "cost": 376.1666666666667,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_002": {
+   "native": {
+    "cost": 185.27349999999996,
+    "labels": 93.07000000000001,
+    "switches": 0.5599999999999999
+   },
+   "E1_H500": {
+    "cost": 183.88799999999998,
+    "labels": 101.75999999999999,
+    "switches": 0.5
+   },
+   "E2_H200": {
+    "cost": 183.91,
+    "labels": 102.2,
+    "switches": 0.5
+   },
+   "E3_H1": {
+    "cost": 183.91,
+    "labels": 102.2,
+    "switches": 0.5
+   },
+   "discern_literal": {
+    "cost": 184.055,
+    "labels": 89.1,
+    "switches": 0.5
+   },
+   "never": {
+    "cost": 218.0,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_014": {
+   "native": {
+    "cost": 238.5585,
+    "labels": 101.57000000000001,
+    "switches": 0.6
+   },
+   "E1_H500": {
+    "cost": 238.4445,
+    "labels": 106.88999999999999,
+    "switches": 0.6
+   },
+   "E2_H200": {
+    "cost": 238.45850000000002,
+    "labels": 107.16999999999999,
+    "switches": 0.6
+   },
+   "E3_H1": {
+    "cost": 238.45850000000002,
+    "labels": 107.16999999999999,
+    "switches": 0.6
+   },
+   "discern_literal": {
+    "cost": 238.725,
+    "labels": 80.5,
+    "switches": 0.7
+   },
+   "never": {
+    "cost": 267.2,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_011": {
+   "native": {
+    "cost": 314.79650000000004,
+    "labels": 113.13,
+    "switches": 0.7
+   },
+   "E1_H500": {
+    "cost": 313.52000000000004,
+    "labels": 124.0,
+    "switches": 0.7
+   },
+   "E2_H200": {
+    "cost": 313.55100000000004,
+    "labels": 127.02000000000001,
+    "switches": 0.7
+   },
+   "E3_H1": {
+    "cost": 313.58700000000005,
+    "labels": 127.73999999999998,
+    "switches": 0.7
+   },
+   "discern_literal": {
+    "cost": 310.64,
+    "labels": 90.8,
+    "switches": 0.7
+   },
+   "never": {
+    "cost": 359.5,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_043": {
+   "native": {
+    "cost": 214.1645,
+    "labels": 95.28999999999999,
+    "switches": 0.63
+   },
+   "E1_H500": {
+    "cost": 214.012,
+    "labels": 96.24000000000001,
+    "switches": 0.7
+   },
+   "E2_H200": {
+    "cost": 214.012,
+    "labels": 96.24000000000001,
+    "switches": 0.7
+   },
+   "E3_H1": {
+    "cost": 214.012,
+    "labels": 96.24000000000001,
+    "switches": 0.7
+   },
+   "discern_literal": {
+    "cost": 209.64000000000001,
+    "labels": 70.8,
+    "switches": 0.7
+   },
+   "never": {
+    "cost": 228.1,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_027": {
+   "native": {
+    "cost": 362.39,
+    "labels": 113.6,
+    "switches": 0.73
+   },
+   "E1_H500": {
+    "cost": 361.832,
+    "labels": 116.63999999999999,
+    "switches": 0.8
+   },
+   "E2_H200": {
+    "cost": 361.84250000000003,
+    "labels": 116.84999999999998,
+    "switches": 0.8
+   },
+   "E3_H1": {
+    "cost": 361.84250000000003,
+    "labels": 116.84999999999998,
+    "switches": 0.8
+   },
+   "discern_literal": {
+    "cost": 360.755,
+    "labels": 85.1,
+    "switches": 0.8
+   },
+   "never": {
+    "cost": 386.1,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "openml_ldpa": {
+   "native": {
+    "cost": 480.88875,
+    "labels": 113.4,
+    "switches": 1.00625
+   },
+   "E1_H500": {
+    "cost": 470.3421875,
+    "labels": 146.09375,
+    "switches": 1.1
+   },
+   "E2_H200": {
+    "cost": 465.9203125,
+    "labels": 159.53125,
+    "switches": 1.1
+   },
+   "E3_H1": {
+    "cost": 471.53999999999996,
+    "labels": 162.8,
+    "switches": 1.0375
+   },
+   "discern_literal": {
+    "cost": 455.353125,
+    "labels": 62.0625,
+    "switches": 0.875
+   },
+   "never": {
+    "cost": 657.5625,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_041": {
+   "native": {
+    "cost": 255.181875,
+    "labels": 133.8875,
+    "switches": 0.5375
+   },
+   "E1_H500": {
+    "cost": 254.95749999999998,
+    "labels": 137.65,
+    "switches": 0.6625
+   },
+   "E2_H200": {
+    "cost": 254.99124999999998,
+    "labels": 138.325,
+    "switches": 0.6625
+   },
+   "E3_H1": {
+    "cost": 255.00437499999998,
+    "labels": 138.5875,
+    "switches": 0.6625
+   },
+   "discern_literal": {
+    "cost": 247.58125,
+    "labels": 64.125,
+    "switches": 0.5
+   },
+   "never": {
+    "cost": 240.125,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  },
+  "elec_MT_009": {
+   "native": {
+    "cost": 412.7085,
+    "labels": 114.77000000000001,
+    "switches": 0.86
+   },
+   "E1_H500": {
+    "cost": 407.5965,
+    "labels": 139.33,
+    "switches": 0.9
+   },
+   "E2_H200": {
+    "cost": 407.91099999999994,
+    "labels": 146.22,
+    "switches": 0.9
+   },
+   "E3_H1": {
+    "cost": 407.99199999999996,
+    "labels": 147.84,
+    "switches": 0.9
+   },
+   "discern_literal": {
+    "cost": 407.46500000000003,
+    "labels": 101.3,
+    "switches": 0.8
+   },
+   "never": {
+    "cost": 522.8,
+    "labels": 0.0,
+    "switches": 0.0
+   }
+  }
+ }
+}

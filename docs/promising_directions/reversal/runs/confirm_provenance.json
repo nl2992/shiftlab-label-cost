@@ -1,0 +1,35 @@
+{
+ "run": "confirm",
+ "git_head": "2c4bee075176f7e56f9516ef36a97f44426f60b7",
+ "git_dirty": false,
+ "command": "python scripts/promising_directions/reversal_harness.py --split confirm --seeds 200 --workers 7 --out docs/promising_directions/reversal/runs/confirm.jsonl",
+ "analysis_command": "python scripts/promising_directions/reversal_analysis.py docs/promising_directions/reversal/runs/confirm.jsonl --out docs/promising_directions/reversal/REVERSAL_RESULTS_confirm.json",
+ "files_sha256": {
+  "scripts/promising_directions/reversal_harness.py": "e72405b9ab145c212dac14820c67e89bfb24497d98ea6617e5efc593593e9e72",
+  "scripts/promising_directions/reversal_analysis.py": "782677fa581e44277ccaf990e15ef69d0cc440be77cae15aeb487351098dca3e",
+  "paper/b3_plus/figures/make_reversal_figures.py": "2dde5076df29a3b9ccb4fcec58118f78a95d6d71e601b57261e872c9bbcaf8b6",
+  "scripts/promising_directions/b3_plus_policy.py": "aa78018c634ff2781dccd66d12e4d3d0fbe0557b7834f4227b3fedbe46a1909b",
+  "scripts/promising_directions/b3_plus_experiments.py": "6af59b443441f0e1a0b28c59a5a0a10f23d68ab74f9e7de32129e27ac1de1bc7",
+  "scripts/promising_directions/b1_certified_switching.py": "7565a647f3bb3f940d4fbd2a948597b9ffe42ef0485550a771d137e7930baebd",
+  "docs/promising_directions/reversal/REVERSAL_PROTOCOL.md": "6c1e2d526815ff9cd9274d4ef4865196aa8d1c6ebc04d2db6ea03c5b632fe8f0",
+  "configs/promising_directions/real_datasets.json": "c9e03ae7c3931d1990c685cf58df635609fc13c0527f2a86006922d47fb8cf45"
+ },
+ "seeds": 200,
+ "python": "3.12.2",
+ "platform": "macOS-15.5-arm64-arm-64bit",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0"
+ },
+ "note": "Confirmation split (odd-indexed episodes). Analysis code frozen at git_head before this run; run once; no changes to harness or analysis after launch.",
+ "started_utc": "2026-12-15T04:15:14+00:00",
+ "finished_utc": "2026-12-15T04:54:04+00:00",
+ "episodes": 43,
+ "outputs_sha256": {
+  "docs/promising_directions/reversal/runs/confirm.jsonl": "9a04ad410b619e30a629a0aad280a2d9194c4c73cd68252c21053f92c57b2964",
+  "docs/promising_directions/reversal/REVERSAL_RESULTS_confirm.json": "ce10813ab2b9f27318d3db87a7ed1c2c87183dc13532e1ef8c141800e3b95083"
+ },
+ "analysis_scripts_unchanged_since_launch": true
+}

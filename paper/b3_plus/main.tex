@@ -34,7 +34,7 @@ procedure promotes the challenger at event~244 of 2000 on average and then spend
 200-label budget. We propose \emph{settled-decision acquisition}, which attenuates the paced query
 rate while the promoted challenger remains ahead. The construction of the evidence process, the
 promotion threshold and the rollback test are unchanged, so the type-I error bound of each
-certificate is preserved, and a positive query floor keeps a reversal detectable. On \NStreams{}
+certificate is preserved, and a positive query floor keeps a reversal detectable in principle (measured detection is weaker than \textsf{Ungated}'s, Section~\ref{sec:reversal}). On \NStreams{}
 real datasets (\NEpisodes{} episodes), settled-decision acquisition uses \MeanSaving\% fewer labels
 than the ungated procedure (median \MedSaving\%), deployment loss, switches and rollbacks are
 identical on every query seed in \NSameEpisodes{} of \NEpisodes{} episodes, and net cost is lower
@@ -42,7 +42,11 @@ on \NCheaper{} of the \NStreams{} datasets (mean \MeanCostChange\%; label spend 
 104 to 483 cost units per episode). Relative to buying no labels while the decision is settled,
 keeping the certificate costs the ungated procedure \RVPremUngated{} cost units per episode on
 average, and the gate removes a median \RVPremRemovedMed\% of that premium; cutting the ungated
-budget to the same label count instead raises cost on \RVMatchBDearer{} datasets.
+budget to the same label count instead raises cost on \RVMatchBDearer{} datasets. In a
+pre-registered comparison on the same streams, the procedure is cheaper than gated deployment
+(by 35.9 cost units per episode) but dearer than DISCERN as printed (by 7.2) and than three
+uncertified online selectors, so we claim a cheaper way to keep a certificate alive, not the lowest
+net cost.
 \end{abstract}
 
 \section{Introduction}
@@ -69,7 +73,7 @@ multiplies the paced query probability by an acquisition multiplier $r_t$. The m
 in a post-promotion \textsc{settled} state, when the recent paired advantage still favours the
 deployed challenger, and $0.25$ in an optional pre-promotion \textsc{hopeless} state, when even an
 upper confidence bound on the challenger's advantage cannot repay the switching cost. A positive
-query floor keeps a reversal detectable, which answers the first constraint. The multiplier is
+query floor keeps a reversal detectable in principle, which answers the first constraint; Section~\ref{sec:reversal} measures how weak that detection is. The multiplier is
 computed only from labels released before each event, so it stays predictable under any fixed
 delay $d$, which answers the second, and because it enters only through that predictable
 propensity, the type-I error bound of each certificate is preserved
@@ -106,6 +110,12 @@ raises cost on \RVMatchBDearer{} of them.
   \item We price the certificate itself: against buying no labels while settled and against a
   budget-matched ungated procedure, we measure what keeping rollback capability costs and how
   much of that cost the gate removes (Section~\ref{sec:premium}).
+  \item We report a pre-registered comparison against published rules on the same streams
+  (Section~\ref{sec:published}) and a swapped-role harm control. The procedure beats gated
+  deployment, is not distinguishable from certified switching with a retained incumbent, and
+  loses to DISCERN as printed in both the benefit and the harm case. A pre-registered faster-acquisition
+  variant closes about half of that gap on the confirmation split but not all of it. We state the narrower
+  claim that follows.
 \end{itemize}
 
 \section{Related Work}\label{sec:related}
@@ -137,6 +147,22 @@ from one error budget, whereas our certificates restart at each switch and are b
 sequentially to detect harmful shifts. None of these works treats a hard per-episode label budget,
 label delay and a switching cost together, and neither gated deployment nor DISCERN keeps a
 certificate alive after promotion for rollback; our method reduces that post-promotion spend.
+
+\paragraph{Concurrent work on sequential model-update decisions.} Three recent preprints treat
+related decisions; we read their full texts but did not run their code. \citet{zhou2026sold} decide
+whether a language-model update is improved, worsened or negligible by an anytime-valid test, choose
+which prompt from a fixed pool to label using a judge's probabilities, and report needing fewer labels
+than DISCERN in their setting; there is no deployed model, switching cost, delay, per-episode
+budget or rollback. \citet{benhamou2026promote} give each candidate trading rule a share of testing wealth
+at birth, with lifetime allocations summing to at most one, so that the probability of ever promoting a
+null rule is bounded by a weighted Ville argument, and include transaction costs and delayed
+execution; there is no label budget and candidates, not repeated promotions and rollbacks of one
+pair, are the unit. This is the union-bound argument that would give our procedure episode-level control
+with segment thresholds $\log(1/\alpha_j)$, $\sum_j\alpha_j\le\alpha$; we do not use it by default
+(Section~\ref{sec:limits}) and do not claim it as new. \citet{guo2026evidence} gate the adoption of a
+challenger over a moving incumbent across several environments, control stream-level multiplicity, and
+study how evidence is acquired and budgeted across environments; there is no label price, delay or
+switching cost, and no rollback.
 
 \paragraph{Label budgets and delay in data streams.} Stream learning studies label budgets and
 label delay directly: active learning on drifting streams queries labels under a budget to keep a
@@ -441,6 +467,112 @@ streams: \texttt{air\_Tiantan}, \texttt{air\_Shunyi}, \texttt{elec\_MT\_011},
 52\% to 69\% of query seeds. It differs from both certified procedures in its test as well as in
 its lack of monitoring.
 
+\subsection{Comparison with published rules}\label{sec:published}
+We compared the procedure (\textsf{Ours}) with published rules on the same \NStreams{} datasets and
+\NEpisodes{} episodes, with 100 paired query seeds, the same budget, delay and cost model, and
+with the comparisons, the two primary comparators and the decision rule fixed in a pre-registration
+committed before the run. Aggregates weight datasets equally and intervals are family-clustered
+bootstraps over source families (the 20 datasets come from 7 families). \emph{DISCERN as
+printed} labels every disagreement with unit weights and stops at its verdict; our earlier paced
+variant of DISCERN was a handicapped implementation and is not reported. Model Picker, Online LLM Picker and
+Model Selector are adapters of methods designed for a different problem, and they give no certificate.
+
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Net cost per episode on the \NStreams{} datasets, dataset-weighted, with the difference
+from \textsf{Ours} (positive: the comparator is cheaper) and its 95\% interval; the last two
+columns give the harm when every switch is wrong (swapped roles, cost minus never switching).}
+\label{tab:published}
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Net cost & Ours $-$ rule [95\%] & Labels & Harm\\
+\midrule
+Model Picker (adapter, no certificate) & 268.5 & $+19.6$ [11.9, 37.6] & 42 & $+12.2$\\
+Online LLM Picker (adapter) & 270.4 & $+18.1$ [10.0, 38.5] & 62 & $+15.2$\\
+Model Selector (adapter) & 272.3 & $+16.0$ [8.3, 33.7] & 162 & $+17.3$\\
+DISCERN as printed & 282.0 & $+7.2$ [3.2, 17.0] & 79 & $+4.9$\\
+Certified switching, retained incumbent & 284.1 & $+3.4$ [$-3.0$, 9.1] & 162 & $+11.8$\\
+\textsf{Ours} & 289.4 & & 107 & $+7.0$\\
+Gated deployment & 320.5 & $-35.9$ [$-107.7$, $-15.1$] & 97 & $+6.1$\\
+Never switch & 392.1 & $-125.2$ [$-400.5$, $-58.1$] & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:published} shows that \textsf{Ours} beats gated deployment on 8 datasets in 5
+families and loses on one (\texttt{rialto}), and beats never switching by 125 cost units. It does
+not beat DISCERN as printed on any of 20 datasets, which is cheaper on average because it
+buys 79 rather than 107 labels; the gap holds in both halves of the development and confirmation
+split. The three uncertified selectors are also cheaper by 16 to 20 units. The 20 datasets were
+screened for headroom (never switching costs 392 against 268 for the best rule), which favours
+eager switching and flatters those selectors. In the harm control every rule loses to never
+switching on 93 to 99\% of episodes, the certified rules mainly through label spend and the
+selectors through 1.7 to 2.2 wrong switches per episode. \textsf{Ours} has lower harm than
+Model Selector ($-10.4$ [$-13.4$, $-3.9$]) and the retained-incumbent rule, but not significantly
+lower than Model Picker ($-5.3$ [$-8.1$, $+2.6$]), and it is not distinguishable from DISCERN
+($+2.1$ [$-1.3$, $+5.0$]). In expectation, if a fraction $\pi$ of updates are harmful, \textsf{Ours}
+is cheaper than Model Picker only when $\pi>0.79$, and DISCERN as printed is cheaper in both cases.
+These figures describe this benchmark and a synthetic harm scenario, not a population of
+deployments. The pre-registered requirement that \textsf{Ours} beat the strongest primary
+comparator was not met.
+
+\paragraph{A faster-acquisition variant.}
+Because the label budget is paced over the whole remaining horizon, \textsf{Ours} switches later
+than DISCERN as printed, which asks on every disagreement. Cutting labels after promotion explains
+little of the gap (on the development split it closes 1.9 of 8.3 cost units, at DISCERN's label
+count). We therefore pre-registered three variants that spread the remaining budget over at most
+$H\in\{500,200,1\}$ steps (a change to label spend only; the propensity stays predictable and at
+least $p_{\min}$, so Proposition~\ref{prop:validity} is untouched), chose among them on the
+development split by a rule fixed in advance (lower net cost, harm at most 2 units worse, and
+moderate-reversal detection at most 0.05 lower), and ran the winner ($H=200$) once on the
+confirmation split. It is cheaper than \textsf{Ours} by $3.3$ [1.0, 12.4] but not cheaper than
+DISCERN as printed ($+2.7$ [$-3.8$, $+8.5$] confirmation-split difference, one dataset won and
+seven lost), so the requirement above is still not met, and it buys more labels (128 against 83).
+On the development split its harm was $+7.6$ against $+6.9$, and its moderate-reversal detection did
+not fall. The three variants and the reversal checks used the development split of the same seven
+families, so this is a development-family result, not independent confirmation.
+
+\subsection{When monitoring after promotion pays}\label{sec:reversal}
+The streams above rarely reverse, so they cannot show what rollback monitoring is worth. We
+therefore built semi-synthetic reversals from the real paired-loss streams of five datasets (the
+challenger's losses are swapped with the incumbent's on a fraction $\varphi\in\{0.65,0.8,1\}$ of
+events from an onset at 20, 50 or 75\% of the episode), froze the protocol and its decision tree
+before any result, and ran a development and a confirmation split, the latter once with unchanged
+code. Five streams are five clusters, and the reversals are synthetic, so nothing here estimates
+how often real deployments reverse.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_reversal_detection.pdf}
+\caption{Detection of a controlled reversal after promotion (confirmation split; the legend's
+``Ungated (P3b)'' is \textsf{Ungated} and ``Settled gate (P7s)'' is \textsf{Ours}; the fork with global
+alpha is a diagnostic). (a) Fraction of runs in which the reversal is detected before the episode
+ends, per stream, for a moderate reversal at 50\% onset; no arm reaches the 80\% target. (b) Detection
+averaged over streams for a full reversal against onset.}
+\label{fig:reversal}
+\end{figure}
+
+Figure~\ref{fig:reversal} shows that detection is weak for every arm. At the moderate cell ($\varphi=0.8$, onset 50\%) no arm detects the
+reversal in 80\% of runs; the ungated procedure detects it in 41 to 44\% on the three streams with
+the best power, \textsf{Ours} in 37, 37 and 7\%. \textsf{Ours} detects less than \textsf{Ungated} on all five
+streams (pooled difference $-0.11$) and more than a constant query rate of 0.05 on all five
+($+0.16$), whose detection is at most 4\% at the moderate cell; the state-dependent pacing, not the floor, carries the
+detection. Monitoring pays only when the reversal is strong and early: a finite break-even
+reversal probability exists on 4 of 5 streams for a full swap at onset 20\%, on 2 to 3 for a full
+swap at 50\%, and essentially never for late onsets or weak swaps. The sign of the net value agrees
+between the two splits in 41 of 45 cells, but the break-even probabilities moved by a factor of 2
+to 5 (for example 0.03 to 0.17 on \texttt{rialto}), so we report ranges, roughly 5 to 50\%
+depending on the stream, and no single figure.
+
+End to end against \textsf{Ungated}, \textsf{Ours} saves 4.5 cost units per episode when nothing
+reverses (cheaper on 5 of 5 streams), is about even under a moderate reversal ($-0.5$), and costs
+4.9 more under a full reversal at 50\% onset and 11.5 more at 20\% onset. Stopping at the verdict
+is cheapest without reversal (6.8 below \textsf{Ungated}, 2.4 below \textsf{Ours}) and costs 40.6 more than
+\textsf{Ungated} (29.2 more than \textsf{Ours}) under a full reversal at 20\% onset. Our recommendation is therefore conditional: stop at the verdict if
+reversals are unlikely, late or mild; keep a certificate alive, with \textsf{Ungated}-style pacing if
+detection matters more than label cost, if a strong early reversal has probability above the range
+above. \textsf{Ours} is a cost-saving point whose price is weaker rollback power, not a method that
+keeps monitoring as effective as the ungated one. The sensitivity of these results to the label delay was not run.
+
 \subsection{What keeping the certificate costs}\label{sec:premium}
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Every variant against the ungated procedure on all \NStreams{} datasets: dataset-level
@@ -550,11 +682,18 @@ streams only.
 
 The gate's settings were fixed on synthetic development regimes, including one in which the
 challenger's advantage reverses, before the real-data evaluation; $\gamma_A$ and the margin grid
-are not varied here. The value of rollback monitoring is not shown on these streams: \textsf{Ungated}
+are not varied here. The value of rollback monitoring is not shown on these real streams (Section~\ref{sec:reversal} uses semi-synthetic reversals): \textsf{Ungated}
 rolls back at most \RVMaxRollbacks{} times per episode, buying no labels while settled is cheaper
 on all \NStreams{}, and these records do not separate \textsf{Ungated}'s loss-raising rollbacks into
 false alarms and transient reversals. Reduced post-promotion monitoring rests on the floor-rate
 queries and can detect a reversal later than \textsf{Ungated}.
+
+The datasets come from 7 source families, and 20 of 20 evidence streams are byte-identical to
+copies used in a companion study, so they are not fresh evidence for our
+programme. Nothing here is held out as confirmation data. DISCERN is implemented from its
+published algorithm, not from author code, and the three preprints in the related work were read but not run. The break-even harm shares are not pre-registered, and the reversal-economics
+analysis (not reported here) gives ranges, not point estimates, for the reversal probabilities at
+which monitoring pays.
 
 Proposition~\ref{prop:validity} controls the error of each certificate segment; it
 does not bound errors accumulated over a sequence of promotions and rollbacks, each of which
@@ -569,11 +708,14 @@ promotion at event 244; settled-decision acquisition spends 67 with the same dep
 summaries. Across \NStreams{} real datasets the
 gate uses \MeanSaving\% fewer labels (median \MedSaving\%) and lowers net cost on \NCheaper{} of
 them, by \MeanCostChange\% on average (median \MedCostChange\%), while the certificate and its type-I
-error guarantee are retained and rollback monitoring continues at the floor rate $p_{\min}$.
+error guarantee are retained, and rollback monitoring continues at the floor rate $p_{\min}$ with weaker detection than \textsf{Ungated} (Section~\ref{sec:reversal}).
 Keeping the certificate costs the ungated procedure \RVPremUngated{} cost units per episode
 relative to buying no labels while settled, and the gate removes a median \RVPremRemovedMed\% of
 that premium. The saving grows with the label price: in this configuration the gate is cheaper on
-every dataset once a label costs more than about $0.067$.
+every dataset once a label costs more than about $0.067$. Against published rules the gate
+beats gated deployment but not DISCERN as printed, which buys fewer labels and is cheaper in both
+the benefit and the harm case; our contribution is a cheaper way to keep a certificate alive after
+promotion and a measurement of what that costs, not the lowest net cost on these streams.
 
 \bibliography{references}
 \bibliographystyle{tmlr}
@@ -603,4 +745,27 @@ gate.}
 \label{tab:deltas}
 \input{tables/table8_variant_deltas}
 \end{table}
+
+\section{Names in the paper and in the released code}\label{app:names}
+\begin{center}\footnotesize
+\begin{tabular}{lll}
+\toprule
+Paper name & Code key & Meaning\\
+\midrule
+Never switch & \texttt{P0} (\texttt{CONTROL\_never\_switch}) & keep the incumbent, buy no labels\\
+\textsf{Ungated} & \texttt{P3b} & budgeted certified switching with rollback, paced queries\\
+One-shot & \texttt{P6} & certify once, then stop\\
+\textsf{Ours} & \texttt{P7s} (\texttt{P7s\_settled}) & \textsf{Ungated} with settled-decision acquisition\\
+Cost-aware & \texttt{P4ref} & cost-aware promotion with the full remaining horizon\\
+DISCERN as printed & \texttt{discern\_literal} & labels every disagreement, stops at its verdict\\
+Gated deployment & \texttt{gated\_deployment} & off-policy confidence-sequence promotion\\
+\bottomrule
+\end{tabular}
+\end{center}
+The aggregation used throughout is stated where each number appears: Table~\ref{tab:main} and the
+macros weight datasets equally for percentage savings (the label saving is \MeanSaving\% so weighted and
+34.1\% pooled over episodes; the cost saving is \MeanCostChange\% against 1.05\% pooled), and the
+comparison with published rules weights datasets equally with intervals clustered by source family.
+The value 0.22 for the largest cost increase is in cost units, not percent.
+
 \end{document}

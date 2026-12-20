@@ -20,7 +20,7 @@ sys.path.insert(0, str(SOTA / "competitors"))
 sys.path.insert(0, str(SOTA.parent))  # scripts/promising_directions, for b3_plus_policy
 
 from b3_plus_policy import b1
-from certificate_stops import DiscernStyleStop, GatedDeploymentStop
+from certificate_stops import DiscernLiteralStop, DiscernStyleStop, GatedDeploymentStop
 from controls import FixedModel
 from model_picker import ModelPickerDeploymentAdapter
 from model_selector import ModelSelectorCausalAdapter
@@ -96,6 +96,7 @@ def build_suite(
     pols = [
         GatedDeploymentStop(horizon, budget, alpha, rng=r("gated_deployment"), p_min=p_min),
         DiscernStyleStop(horizon, budget, alpha, eps, rng=r("discern_style"), p_min=p_min),
+        DiscernLiteralStop(horizon, budget, alpha, eps, rng=r("discern_literal")),
         SMCSDeploymentPolicy(2, r("smcs"), alpha=alpha),
         ModelPickerDeploymentAdapter(2, 2, r("model_picker")),
         ModelSelectorCausalAdapter(2, 2, r("model_selector")),
@@ -137,6 +138,7 @@ def run_dataset(
     delay,
     with_controls,
     label_mode="zeros",
+    ep_offset=0,
 ):
     """Returns {policy: (K, n_seeds) net cost}, per-episode diagnostics, and any validation gripes."""
     K, T = losses.shape[0], losses.shape[1]
@@ -144,13 +146,14 @@ def run_dataset(
     diag: dict[str, dict[str, np.ndarray]] = {}
     problems: list[str] = []
     for ep in range(K):
+        gep = ep + ep_offset  # global episode index: seeds are keyed on it, so single-episode calls stay distinct
         for si in range(n_seeds):
             # the stream is paired across policies within an (episode, seed)
             preds, labels = build_stream(
-                losses[ep], label_mode, np.random.default_rng([SEED_BASE, ep, si, 7])
+                losses[ep], label_mode, np.random.default_rng([SEED_BASE, gep, si, 7])
             )
             for pol in build_suite(
-                T, budget, cs, cq, alpha, eps, p_min, delay, ep, si, with_controls=with_controls
+                T, budget, cs, cq, alpha, eps, p_min, delay, gep, si, with_controls=with_controls
             ):
                 res = run_episode(
                     pol,

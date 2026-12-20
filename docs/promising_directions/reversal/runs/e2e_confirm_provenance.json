@@ -1,0 +1,19 @@
+{
+ "run": "e2e_confirm",
+ "git_head": "afa767ed1877c00bbd2bdb4eead13644ff38435c",
+ "git_dirty": false,
+ "command": "python scripts/promising_directions/reversal_e2e.py --split confirm --seeds 200 --workers 7 --out docs/promising_directions/reversal/runs/e2e_confirm.jsonl",
+ "files_sha256": {
+  "scripts/promising_directions/reversal_e2e.py": "f469bd420d1d8bd91f7b7003d64135706c15ce0760a9f42df75bb755395c0c8e",
+  "scripts/promising_directions/reversal_harness.py": "e72405b9ab145c212dac14820c67e89bfb24497d98ea6617e5efc593593e9e72",
+  "scripts/promising_directions/b3_plus_policy.py": "aa78018c634ff2781dccd66d12e4d3d0fbe0557b7834f4227b3fedbe46a1909b"
+ },
+ "started_utc": "2026-12-15T04:58:08+00:00",
+ "note": "Secondary, end-to-end arms; confirmation split only (dev not used to design it).",
+ "finished_utc": "2026-12-15T05:29:48+00:00",
+ "outputs_sha256": {
+  "docs/promising_directions/reversal/runs/e2e_confirm.jsonl": "d8a007bbc8fcd28bc45bafe7855350fcfbd48ba7d2e991d1649c7f8df95fc370",
+  "docs/promising_directions/reversal/REVERSAL_E2E_confirm.json": "7eac4d1997eb20ff5939ab1b10752525c4c9acbebc878a8b0327221c7ce8ab56"
+ },
+ "analysis_command": "python scripts/promising_directions/reversal_e2e_analysis.py docs/promising_directions/reversal/runs/e2e_confirm.jsonl --out docs/promising_directions/reversal/REVERSAL_E2E_confirm.json"
+}

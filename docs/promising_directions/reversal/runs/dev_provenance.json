@@ -1,0 +1,33 @@
+{
+ "run": "dev",
+ "git_head": "d1bc93c2aae3271be0d73d6c8b15ad98695954ca",
+ "git_dirty": false,
+ "command": "python scripts/promising_directions/reversal_harness.py --split dev --seeds 200 --workers 7 --out docs/promising_directions/reversal/runs/dev.jsonl",
+ "files_sha256": {
+  "scripts/promising_directions/reversal_harness.py": "e72405b9ab145c212dac14820c67e89bfb24497d98ea6617e5efc593593e9e72",
+  "scripts/promising_directions/b3_plus_policy.py": "aa78018c634ff2781dccd66d12e4d3d0fbe0557b7834f4227b3fedbe46a1909b",
+  "scripts/promising_directions/b3_plus_experiments.py": "6af59b443441f0e1a0b28c59a5a0a10f23d68ab74f9e7de32129e27ac1de1bc7",
+  "scripts/promising_directions/b1_certified_switching.py": "7565a647f3bb3f940d4fbd2a948597b9ffe42ef0485550a771d137e7930baebd",
+  "docs/promising_directions/reversal/REVERSAL_PROTOCOL.md": "b66f29ff5b8f686758490541a49620b3114f3b4500afc237f2d6fa9c719a6d6f",
+  "configs/promising_directions/real_datasets.json": "c9e03ae7c3931d1990c685cf58df635609fc13c0527f2a86006922d47fb8cf45"
+ },
+ "seed_base_episode_u": 20261101,
+ "seeds": 200,
+ "python": "3.12.2",
+ "platform": "macOS-15.5-arm64-arm-64bit",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0"
+ },
+ "started_utc": "2026-12-15T03:28:12+00:00",
+ "finished_utc": "2026-12-15T04:05:53+00:00",
+ "outputs_sha256": {
+  "docs/promising_directions/reversal/runs/dev.jsonl": "643edd7d85377f6016b56f910796aeb3acd018d7ef182bb742dc2bd1bd791a72",
+  "docs/promising_directions/reversal/REVERSAL_RESULTS_dev.json": "2800891d2fcbb29d12155754d823eefc721910c5adfc79ec1f0ca5d2a4f23c01",
+  "scripts/promising_directions/reversal_analysis.py": "782677fa581e44277ccaf990e15ef69d0cc440be77cae15aeb487351098dca3e"
+ },
+ "episodes": 43,
+ "analysis_command": "python scripts/promising_directions/reversal_analysis.py docs/promising_directions/reversal/runs/dev.jsonl --out docs/promising_directions/reversal/REVERSAL_RESULTS_dev.json"
+}

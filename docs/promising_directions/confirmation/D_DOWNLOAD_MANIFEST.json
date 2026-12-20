@@ -1,0 +1,89 @@
+{
+ "downloaded_utc": "2026-12-15",
+ "authorised_by": "user, in chat, per file (Gas Sensor data.csv, Airlines airlines.arff); NSL-KDD swapped for CIC-IDS2017 by the same reply",
+ "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw (outside the repository; raw data is never committed)",
+ "files": [
+  {
+   "family": "gas_sensor_drift",
+   "source": "https://archive.ics.uci.edu/static/public/270/data.csv",
+   "dataset_doi": "10.24432/C5MK6M",
+   "licence": "CC BY 4.0 (stated on the UCI page)",
+   "bytes": 23699130,
+   "rows": 13910,
+   "sha256": "0dcc22a2a984483c4c6aed0e227331b9a9aab414532d9fd8ad1c3bad837a7c3d",
+   "path": "gas_sensor_uci270/data.csv"
+  },
+  {
+   "family": "airlines",
+   "source": "https://openml.org/data/v1/download/66526/airlines.arff",
+   "openml_id": 1169,
+   "licence": "OpenML 'Public'; upstream terms unconfirmed",
+   "bytes": 19168157,
+   "rows": 539383,
+   "sha256": "c7683a90b40c2cabb1ddc950413da8efa231c058327b8c95511c40af13516c14",
+   "path": "airlines_openml1169/airlines.arff",
+   "status": "DROPPED by user 2026-12-15: fails the time-order criterion; raw file retained outside the repo, not used"
+  },
+  {
+   "family": "nyc_tlc_yellow",
+   "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/<file>",
+   "licence": "NYC TLC Trip Record Data, published openly by the NYC Taxi and Limousine Commission (open data terms; confirm at download)",
+   "files": [
+    {
+     "name": "yellow_tripdata_2019-01.parquet",
+     "bytes": 110439634,
+     "sha256": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d"
+    },
+    {
+     "name": "yellow_tripdata_2019-07.parquet",
+     "bytes": 93877343,
+     "sha256": "f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4"
+    },
+    {
+     "name": "yellow_tripdata_2020-01.parquet",
+     "bytes": 93562858,
+     "sha256": "0c32c1d5ef0d37ac3ff1a3f1880f247cc40165edf18626e5a86866296a4a5b93"
+    },
+    {
+     "name": "yellow_tripdata_2020-07.parquet",
+     "bytes": 13387778,
+     "sha256": "14a450d61c1828a3e9f3f29e3e2594b4c0eb687cd2fb0e9eeb2e10dbed9e4eb2"
+    },
+    {
+     "name": "yellow_tripdata_2021-01.parquet",
+     "bytes": 21686067,
+     "sha256": "66af41de61fcd2d86f8b3365576cc44486dba5559812d2a3ed334d76437422dd"
+    },
+    {
+     "name": "yellow_tripdata_2021-07.parquet",
+     "bytes": 43697690,
+     "sha256": "14354e321ef5ded1c3419104ff9e63c512121c355b978b7f88a542722153b630"
+    }
+   ],
+   "total_bytes": 376651358,
+   "status": "downloaded 2026-12-19 after the user authorised all six files in chat (sizes matched the HEAD check)",
+   "why": "chronological, dated, COVID-era demand/tip shift; frozen models trained on early months",
+   "location": "/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw/nyc_tlc_yellow (outside the repo)"
+  }
+ ],
+ "pending": [
+  "insects (Google Drive folder: files not yet enumerated)",
+  "CIC-IDS2017 (replaces NSL-KDD; licence and files unverified, nothing fetched)"
+ ],
+ "pending_proposals": [
+  {
+   "family": "wild_time_huffpost_arxiv",
+   "source": "Wild-Time (Yao et al., NeurIPS 2022 D&B, arXiv 2211.14238); data hosted on Google Drive, fetched by the wild-time-data package (PyPI) or the repo scripts (github.com/huaxiuyao/Wild-Time)",
+   "licence": "HuffPost and arXiv components CC0 per the repo; code MIT; helper package Apache 2.0 (verify at download)",
+   "bytes": "UNKNOWN (not stated in search results)",
+   "status": "NOT downloaded; needs exact file list and size before asking for authorisation"
+  },
+  {
+   "family": "insects",
+   "source": "Souza et al., DMKD 34 (2020), doi 10.1007/s10618-020-00698-5; repository https://sites.google.com/view/uspdsrepository (Google Drive 'USP DS Repository.zip')",
+   "licence": "CC BY 4.0 per the host site",
+   "bytes": "UNKNOWN",
+   "status": "NOT downloaded; archive size and contents not determinable without downloading"
+  }
+ ]
+}

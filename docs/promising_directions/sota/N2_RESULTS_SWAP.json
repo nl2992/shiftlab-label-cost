@@ -1,0 +1,416 @@
+{
+ "n_episodes": 307,
+ "native_vs_c6_max_abs_diff": 0.0,
+ "results": {
+  "all": {
+   "P7s_stop-native_P7s": {
+    "mean": 0.8123266335227284,
+    "lo": -0.2287694022727237,
+    "hi": 5.259752622767857,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_stop-discern_literal": {
+    "mean": 2.8672616903409063,
+    "lo": -0.10972020725535922,
+    "hi": 7.175354631696458,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_stop-gated_deployment": {
+    "mean": 1.7124827083333387,
+    "lo": -1.6621197022124636,
+    "hi": 6.746789341517878,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix01-native_P7s": {
+    "mean": 0.8180462215909093,
+    "lo": -0.21905260416666894,
+    "hi": 5.267070265997025,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix01-discern_literal": {
+    "mean": 2.872981278409087,
+    "lo": -0.1008575037290838,
+    "hi": 7.181734297495069,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix01-gated_deployment": {
+    "mean": 1.7182022964015193,
+    "lo": -1.652862895600895,
+    "hi": 6.751998772321451,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix05-native_P7s": {
+    "mean": 0.6163303409090909,
+    "lo": -0.1883809863636381,
+    "hi": 3.866126021515377,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix05-discern_literal": {
+    "mean": 2.671265397727269,
+    "lo": -0.24919644334380958,
+    "hi": 6.168678831845286,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix05-gated_deployment": {
+    "mean": 1.516486415719701,
+    "lo": -1.7240463439833458,
+    "hi": 5.8020303385416705,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix10-native_P7s": {
+    "mean": 0.32394353219696864,
+    "lo": -0.18409393409090993,
+    "hi": 2.165945297280843,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix10-discern_literal": {
+    "mean": 2.3788785890151463,
+    "lo": -0.6328256628759321,
+    "hi": 5.60111456944447,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix10-gated_deployment": {
+    "mean": 1.2240996070075787,
+    "lo": -2.072617518939396,
+    "hi": 4.5776647693452555,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 3
+   }
+  },
+  "dev": {
+   "P7s_stop-native_P7s": {
+    "mean": 0.8959261458333335,
+    "lo": -0.17297267156862856,
+    "hi": 6.094066964285706,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_stop-discern_literal": {
+    "mean": 3.447430416666659,
+    "lo": -2.050210840073511,
+    "hi": 10.671104603794658,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_stop-gated_deployment": {
+    "mean": 3.1408827083333355,
+    "lo": -1.9159204032738004,
+    "hi": 11.374358779761932,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix01-native_P7s": {
+    "mean": 0.8999884374999996,
+    "lo": -0.16730670955881982,
+    "hi": 6.104026785714277,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix01-discern_literal": {
+    "mean": 3.451492708333325,
+    "lo": -2.043439894301453,
+    "hi": 10.674284964037719,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix01-gated_deployment": {
+    "mean": 3.1449450000000017,
+    "lo": -1.907190783263297,
+    "hi": 11.382839471726218,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix05-native_P7s": {
+    "mean": 0.7834242708333325,
+    "lo": -0.13970138888888564,
+    "hi": 5.192388392857141,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix05-discern_literal": {
+    "mean": 3.3349285416666583,
+    "lo": -2.1158923022727434,
+    "hi": 9.838599975446428,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix05-gated_deployment": {
+    "mean": 3.028380833333334,
+    "lo": -1.9195361590073476,
+    "hi": 10.441775102678582,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix10-native_P7s": {
+    "mean": 0.5128535416666646,
+    "lo": -0.10768377246732636,
+    "hi": 3.274468749999999,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix10-discern_literal": {
+    "mean": 3.0643578124999897,
+    "lo": -2.2363202473958372,
+    "hi": 8.261456148437526,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix10-gated_deployment": {
+    "mean": 2.7578101041666665,
+    "lo": -1.9833175347222287,
+    "hi": 8.649701050967277,
+    "n_datasets": 20,
+    "n_families": 7,
+    "datasets_arm_cheaper": 2
+   }
+  },
+  "confirm": {
+   "P7s_stop-native_P7s": {
+    "mean": 0.762845551378448,
+    "lo": -0.42725232638888266,
+    "hi": 7.502643513257577,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_stop-discern_literal": {
+    "mean": 2.0352238565162883,
+    "lo": -0.06997380533854576,
+    "hi": 5.3165956163194785,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_stop-gated_deployment": {
+    "mean": -0.021397211779440914,
+    "lo": -3.281387629596666,
+    "hi": 3.696018035037888,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 5
+   },
+   "P7s_fix01-native_P7s": {
+    "mean": 0.7707575971177952,
+    "lo": -0.41451346230157915,
+    "hi": 7.514992092803028,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix01-discern_literal": {
+    "mean": 2.043135902255636,
+    "lo": -0.05999542643229811,
+    "hi": 5.319088324652811,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 2
+   },
+   "P7s_fix01-gated_deployment": {
+    "mean": -0.013485166040093444,
+    "lo": -3.269099523465985,
+    "hi": 3.701342404513898,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 5
+   },
+   "P7s_fix05-native_P7s": {
+    "mean": 0.4694397086466175,
+    "lo": -0.37085148756123676,
+    "hi": 4.687717282196966,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix05-discern_literal": {
+    "mean": 1.7418180137844583,
+    "lo": -0.6969488665674798,
+    "hi": 4.934838585069449,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix05-gated_deployment": {
+    "mean": -0.3148030545112713,
+    "lo": -3.772459477391075,
+    "hi": 3.0823173611111097,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 6
+   },
+   "P7s_fix10-native_P7s": {
+    "mean": 0.13935867794486217,
+    "lo": -0.35013578125000827,
+    "hi": 2.0751407015306147,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 7
+   },
+   "P7s_fix10-discern_literal": {
+    "mean": 1.4117369830827027,
+    "lo": -2.2846909387972048,
+    "hi": 4.939941927083359,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 3
+   },
+   "P7s_fix10-gated_deployment": {
+    "mean": -0.6448840852130264,
+    "lo": -4.9677343131510545,
+    "hi": 2.995368354301958,
+    "n_datasets": 19,
+    "n_families": 6,
+    "datasets_arm_cheaper": 6
+   }
+  }
+ },
+ "means": {
+  "all": {
+   "P7s_native": {
+    "cost": 253.35788925081434,
+    "labels": 141.21120521172637,
+    "switches": 0.10521172638436481,
+    "loss": 245.7712703583062
+   },
+   "P7s_stop": {
+    "cost": 255.11222312703583,
+    "labels": 136.41775244299674,
+    "switches": 0.08400651465798045,
+    "loss": 247.87130293159612
+   },
+   "P7s_fix01": {
+    "cost": 255.1184315960912,
+    "labels": 136.5419218241042,
+    "switches": 0.08400651465798045,
+    "loss": 247.87130293159612
+   },
+   "P7s_fix05": {
+    "cost": 254.6752671009772,
+    "labels": 137.53921824104233,
+    "switches": 0.09104234527687295,
+    "loss": 247.34309446254068
+   },
+   "P7s_fix10": {
+    "cost": 254.0796563517915,
+    "labels": 138.46739413680783,
+    "switches": 0.09488599348534202,
+    "loss": 246.68185667752442
+   },
+   "discern_literal": {
+    "cost": 251.92866449511402,
+    "labels": 78.63843648208469,
+    "switches": 0.05537459283387622,
+    "loss": 247.7198697068404
+   }
+  },
+  "dev": {
+   "P7s_native": {
+    "cost": 252.0255548387097,
+    "labels": 143.66851612903227,
+    "switches": 0.10335483870967742,
+    "loss": 244.32535483870967
+   },
+   "P7s_stop": {
+    "cost": 253.86079677419357,
+    "labels": 140.12432258064518,
+    "switches": 0.0843225806451613,
+    "loss": 246.4329677419355
+   },
+   "P7s_fix01": {
+    "cost": 253.86548064516128,
+    "labels": 140.21800000000002,
+    "switches": 0.0843225806451613,
+    "loss": 246.4329677419355
+   },
+   "P7s_fix05": {
+    "cost": 253.61078709677423,
+    "labels": 141.04283870967743,
+    "switches": 0.09135483870967742,
+    "loss": 246.1018709677419
+   },
+   "P7s_fix10": {
+    "cost": 253.05215161290317,
+    "labels": 142.0507741935484,
+    "switches": 0.09670967741935484,
+    "loss": 245.46606451612908
+   },
+   "discern_literal": {
+    "cost": 249.60451612903228,
+    "labels": 74.02580645161291,
+    "switches": 0.03870967741935484,
+    "loss": 245.70967741935485
+   }
+  },
+  "confirm": {
+   "P7s_native": {
+    "cost": 254.71651973684206,
+    "labels": 138.70539473684212,
+    "switches": 0.10710526315789475,
+    "loss": 247.24572368421056
+   },
+   "P7s_stop": {
+    "cost": 256.38834868421054,
+    "labels": 132.6380263157895,
+    "switches": 0.08368421052631579,
+    "loss": 249.3380263157895
+   },
+   "P7s_fix01": {
+    "cost": 256.39611184210526,
+    "labels": 132.7932894736842,
+    "switches": 0.08368421052631579,
+    "loss": 249.3380263157895
+   },
+   "P7s_fix05": {
+    "cost": 255.76075657894734,
+    "labels": 133.96644736842106,
+    "switches": 0.0907236842105263,
+    "loss": 248.60881578947368
+   },
+   "P7s_fix10": {
+    "cost": 255.12744078947367,
+    "labels": 134.8132894736842,
+    "switches": 0.0930263157894737,
+    "loss": 247.92164473684207
+   },
+   "discern_literal": {
+    "cost": 254.29868421052632,
+    "labels": 83.34210526315789,
+    "switches": 0.07236842105263158,
+    "loss": 249.76973684210526
+   }
+  }
+ }
+}
