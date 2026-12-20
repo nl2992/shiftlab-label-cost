@@ -34,7 +34,7 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 ## Phase 3 Method
 - [x] V1 explicit reserve + paced q + unweighted windowed rollback, and V2 state-dependent multiplier: implemented, tested, validated; NEGATIVE (sota/N7_VALIDATION.md): detection 0.27/0.28 at adv=0.4 vs 0.68 for P7s native at equal labels; stable label saving 5.6% < 25%; registered rule selects none  [N7 done, negative]
 - [x] V2 (see N7): done, negative  [N8 folded into N7]
-- [ ] V3 economic acquisition J(q): DEFERRED, not built: N7 shows the deficit is detector power at equal labels, which acquisition changes cannot repair; revisit only if a stronger detector is adopted  <-- N9 (decision pending)
+- [x] V3 economic acquisition J(q): SUPERSEDED by P2-40 (activated by the oracle diagnosis); old note: DEFERRED, not built: N7 shows the deficit is detector power at equal labels, which acquisition changes cannot repair; revisit only if a stronger detector is adopted  <-- N9 (decision pending)
 - [~] Ablation run SKIPPED (failed method); causal-information and hard-budget tests done for V1/V2 (tests/promising_directions/test_reversal_adaptive.py)  <-- N10
 
 ## Phase 4 Theory
@@ -44,11 +44,11 @@ The earlier 8of10 loop already ran Phases 0, 1 (mostly), 2 (semi-synthetic) and 
 
 ## Phase 5 Validation
 - [ ] Matched-label and matched-detection comparisons vs validation-selected reversible baseline; gates >=20% labels at <=5pp detection, 0 budget violations, paired 95% CI  <-- N14
-- [ ] Fresh real data, NEW families only (user decision 2026-12-18: no reuse of sibling streams). Authorised families: Gas Sensor (already downloaded, CC BY 4.0), NYC TLC taxi, Insects (Google Drive zip, size unknown), Wild-Time (arXiv/HuffPost). Before each download list filename, source, size, licence in confirmation/D_DOWNLOAD_MANIFEST.json; raw data stays outside the repo; Insects and Wild-Time component terms to verify first; if a family fails the time-order/licence criteria, drop it and report  <-- D2/D3
+- [B] Fresh real data, NEW families only (Gas Sensor done, NYC TLC dropped by criterion; Insects and Wild-Time BLOCKED: file sizes unknown and per-file download authorisation needed from the user; ask again if desired) (user decision 2026-12-18: no reuse of sibling streams). Authorised families: Gas Sensor (already downloaded, CC BY 4.0), NYC TLC taxi, Insects (Google Drive zip, size unknown), Wild-Time (arXiv/HuffPost). Before each download list filename, source, size, licence in confirmation/D_DOWNLOAD_MANIFEST.json; raw data stays outside the repo; Insects and Wild-Time component terms to verify first; if a family fails the time-order/licence criteria, drop it and report  <-- D2/D3
 - [~] Validity: A3 ran >=20,000 boundary-null paths; re-run for any new policy; leakage, delayed-label-across-segment and post-exhaustion tests  <-- N15
 
 ## Phase 6 / Submission
-- [ ] Final decision-tree outcome recorded (after N14)  <-- N16
+- [x] Final decision-tree outcome recorded (docs/promising_directions/DECISION_TREE_OUTCOME.md; operating-point method + theory branch; to be revised after P2-40/47)  <-- N16
 - [ ] Manuscript update, limitations, reproducibility, anonymisation recheck  <-- N17
 - [B] F8 declarations/submission (user)
 
