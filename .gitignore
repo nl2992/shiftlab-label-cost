@@ -18,3 +18,9 @@ docs/promising_directions/sota/runs/n6b.jsonl
 docs/promising_directions/sota/runs/n9_confirm.jsonl
 docs/promising_directions/sota/runs/n42_dev.jsonl
 docs/promising_directions/sota/runs/n42_val.jsonl
+docs/promising_directions/sota/runs/n40b_final.jsonl
+docs/promising_directions/sota/runs/n40b_final_ref.jsonl
+docs/promising_directions/sota/runs/n40b_val.jsonl
+docs/promising_directions/sota/runs/n40b_val_ve4.jsonl
+docs/promising_directions/sota/runs/n40_dev.jsonl
+docs/promising_directions/sota/runs/n40b_dev.jsonl
