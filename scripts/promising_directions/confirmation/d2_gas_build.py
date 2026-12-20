@@ -9,7 +9,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[3]
-RAW = Path("/Users/nigelli/Desktop/Research/ICML/data_confirmation_raw/gas_sensor_uci270/data.csv")
+import os as _os
+_RAW_ROOT = Path(_os.environ.get("CONFIRM_RAW_ROOT", str(Path(__file__).resolve().parents[3].parent.parent / "data_confirmation_raw")))  # raw data stays outside the repository
+RAW = _RAW_ROOT / "gas_sensor_uci270/data.csv"
 OUT = ROOT / "docs/promising_directions/results/d2"
 T, DELAY, STARTS = 2000, 24, (4000, 6000, 8000, 10000)
 
