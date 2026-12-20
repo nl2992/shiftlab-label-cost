@@ -11,8 +11,8 @@ import common_evaluator as ce  # noqa: E402
 
 import gzip
 rows = [json.loads(l) for l in (gzip.open(sys.argv[1], 'rt') if sys.argv[1].endswith('.gz') else open(sys.argv[1]))]
-REFS = ["VE3b", "fr80_q05", "P7s_native"]
-ARMS = ["VE3", "VE3b", "fr80_q05", "P7s_native"]
+REFS = ["VE3b", "fr80_q05", "P7s_native", "P3b_ungated"]
+ARMS = ["VE3", "VE3b", "fr80_q05", "P7s_native", "P3b_ungated"]
 agg = defaultdict(lambda: defaultdict(list))  # (kind, arm, stream, episode) -> metric -> list over seeds
 for r in rows:
     k = (r["kind"], r["arm"], r["stream"], r["episode"])
@@ -21,7 +21,7 @@ for r in rows:
 streams = sorted({k[2] for k in agg})
 eps = {s: sorted({k[3] for k in agg if k[2] == s}) for s in streams}
 mean = lambda kind, arm, s, m: np.mean([np.mean(agg[(kind, arm, s, e)][m]) for e in eps[s]])
-print("# N9 dev results (VE4 = VE3b; even-indexed episodes; seeds 0-49): reversal spliced into the real streams (protocol N9_PREREGISTRATION.md)\n")
+print("# N9 results (VE4 = VE3b): reversal spliced into the real streams (protocol N9_PREREGISTRATION.md)\n")
 print("Rows: %d; eligible episodes %d over %d streams; seeds as stated in the title; dataset-equal-weight means.\n" % (len(rows), sum(len(v) for v in eps.values()), len(streams)))
 for kind in ("spliced", "control"):
     print("## %s\n" % kind)
