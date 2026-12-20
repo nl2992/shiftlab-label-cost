@@ -77,13 +77,17 @@
    "licence": "HuffPost and arXiv components CC0 per the repo; code MIT; helper package Apache 2.0 (verify at download)",
    "bytes": "UNKNOWN (not stated in search results)",
    "status": "NOT downloaded; needs exact file list and size before asking for authorisation"
-  },
-  {
-   "family": "insects",
-   "source": "Souza et al., DMKD 34 (2020), doi 10.1007/s10618-020-00698-5; repository https://sites.google.com/view/uspdsrepository (Google Drive 'USP DS Repository.zip')",
-   "licence": "CC BY 4.0 per the host site",
-   "bytes": "UNKNOWN",
-   "status": "NOT downloaded; archive size and contents not determinable without downloading"
   }
- ]
+ ],
+ "insects_usp": {
+  "file": "usp_ds_repository.zip",
+  "source": "USP Data Stream Repository (https://sites.google.com/view/uspdsrepository), Google Drive file 'USP DS Repository.zip'",
+  "licence": "CC BY 4.0 (host site)",
+  "bytes": 599633529,
+  "sha256": "d4a36d5f1fd84b3d559cddba0a286d46cf85c34186cdca228e56ecb36381b2af",
+  "downloaded": "2026-12-20",
+  "authorisation": "user: 'I approve everything' (2026-12-20); size was unknowable before download (Drive scan page); 2 GB cap used",
+  "extracted": "INSECTS/*.csv only (10 files)",
+  "raw_dir": "data_confirmation_raw/insects_usp (outside the repo)"
+ }
 }
