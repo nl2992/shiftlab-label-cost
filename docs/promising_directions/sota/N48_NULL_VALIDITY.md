@@ -10,6 +10,6 @@ VE5b made 0 false rollbacks in 20,000 stable worlds (no reversal; seeds 120000-1
 
 VE5b spends 25 to 29 more labels than VE4 and VE3 in stable worlds and costs 2.4 to 2.9 more per world; promotion and switching are identical across the three arms.
 
-Scope: the bound covers this stable-world configuration. VE5b's rollback rule is a Shiryaev-Roberts ramp, so the anytime-valid guarantee of Theorem 1 attaches to the promotion certificate and the 0.00018 figure is an empirical bound for this world. On real control streams VE5b raised 0.012 false rollbacks per episode (P2-47), above this synthetic rate.
+Scope: the bound covers this stable-world configuration. VE5b's rollback certificate is the same adaptive-bet e-process as VE3's; the Shiryaev-Roberts statistic only sets the query rate, which Theorem 1 allows to be any predictable rule, so the certificate's level guarantee applies to VE5b under the full-past null. On real control streams VE5b raised 0.012 false rollbacks per episode (P2-47), above this synthetic rate. The bound is two-sided exact (Clopper-Pearson); see NULL_COUNT_LEDGER.md for what each null count in the project counts.
 
 Run: scripts/promising_directions/sota/n48_null_validity.py; rows in sota/runs/n48_null_validity.jsonl.gz.
