@@ -39,7 +39,7 @@ Two frozen models, an incumbent and a challenger, serve a stream of $T$ events. 
 \section{Valid Rollback}
 After promotion each segment runs a wealth process $W_t=\prod_{s\le t\ \text{queried}}(1-\lambda_s d_s)$ with bets $\lambda_s\in[0,1/2]$; rollback fires when $W_t\ge 1/\alpha$ \cite{ville1939,ramdas2023}.
 \begin{theorem}[Acquisition-invariant validity]\label{th:valid}
-If $q_t$ and $\lambda_t$ are predictable and the query coin is independent of $d_t$ given the past, then $W_t$ is a nonnegative supermartingale under the null and $P(\sup_t W_t\ge 1/\alpha)\le\alpha$.
+If $q_t$ and $\lambda_t\in[0,1/2]$ are predictable, the query coin is independent of $d_t$ given the past, and the null $E[d_t\mid\text{past, disagreement}]\ge0$ holds, then $W_t$ is a nonnegative supermartingale under the null and $P(\sup_t W_t\ge 1/\alpha)\le\alpha$.
 \end{theorem}
 The condition covers budget exhaustion, evidence-ramped rates and restarts. The null condition is the conditional-mean statement that the challenger is not worse given the past.
 \begin{theorem}[Delayed feedback]\label{th:delay}
@@ -49,13 +49,13 @@ Part~(b) is needed because outcomes pending at issue time can be dependent: if t
 
 \section{What Monitoring Can and Cannot Buy}
 \begin{theorem}[Detection ceiling]\label{th:ceiling}
-For a step reversal at $\tau$ that starts a fresh segment (wealth reset, no labels pending), with $h$ events remaining, delay $D$, remaining budget $R$ and query rate at most $\bar q$,
+For a step reversal at $\tau$ that starts a fresh segment (wealth reset, no labels pending), after which each disagreement has $d=-1$ with probability $p_->1/2$ independently of the past, with $h$ events remaining, delay $D$, remaining budget $R$ and query rate at most $\bar q$,
 \begin{multline*}P(\text{rollback within }h)\le\min\{P(\mathrm{Bin}(\max(h-D,0),\rho\bar q p_-)\ge k^*),\\ P(\mathrm{Bin}(R,p_-)\ge k^*)\},\end{multline*}
 with $k^*=\lceil\log(1/\alpha)/\log(1.5)\rceil=8$ at $\alpha=0.05$.
 \end{theorem}
 Detection probability is zero when $R<k^*$ or $h-D<k^*$. The constant $k^*=8$ comes from the bet cap $\lambda_{\max}=1/2$.
 \begin{theorem}[Label lower bound]\label{th:lb}
-For any valid detector, $E_1[N]\,\mathrm{KL}(\mathrm{Bern}(p_1)\|\mathrm{Bern}(\tfrac12))\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
+Let queried outcomes be i.i.d.\ $\mathrm{Bern}(1/2)$ for the win indicator at the null boundary and $\mathrm{Bern}(p_1)$, $p_1<1/2$, under the alternative. Any detector with type-I error at most $\alpha$ and power $1-\beta$ that stops at a time $N$ with $E_1[N]<\infty$ satisfies $E_1[N]\,\mathrm{KL}(\mathrm{Bern}(p_1)\|\mathrm{Bern}(\tfrac12))\ge\mathrm{kl}(1-\beta,\alpha)$ \cite{wald1945}.
 \end{theorem}
 At $\alpha=0.05$ and power 0.8 this gives at least 94.7, 23.2, 9.9 and 5.2 labels at $p_1=0.4,0.3,0.2,0.1$. The bound is on expected labels under i.i.d.\ outcomes at the stopping time. The economic break-even reversal probability against stop-at-verdict is estimated empirically (Section~6).
 
