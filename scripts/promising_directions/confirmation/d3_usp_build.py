@@ -12,7 +12,8 @@ OUT = ROOT / "docs/promising_directions/results/d2"; T, DELAY, START, MAXEP = 20
 FILES = ["Airlines", "Electricity", "ForestCoverType", "KDDCUP99", "NOAA", "PokerHand", "Powersupply", "Rialto", "SensorStream"]
 rec = {}
 for name in FILES:
-    df = pd.read_csv(RAW / f"{name}.csv", header=None, skipinitialspace=True)
+    nf = len(open(RAW / f"{name}.csv").readline().split(","))
+    df = pd.read_csv(RAW / f"{name}.csv", header=None, skipinitialspace=True, names=range(nf + 1)).dropna(axis=1, how="all")  # Powersupply has one row with a trailing comma
     y = pd.factorize(df.iloc[:, -1])[0]; X = df.iloc[:, :-1]
     X = pd.get_dummies(X, dtype=float).fillna(0).to_numpy(dtype=float)
     n = len(y); K = min(MAXEP, (n - START) // T)
