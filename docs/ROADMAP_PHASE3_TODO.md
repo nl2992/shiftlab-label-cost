@@ -7,7 +7,7 @@ RULES: preregister before running; dev -> validation -> final once; freeze befor
 DECISION RULE: do not keep tuning for empirical superiority. If a gate below is missed, record it and move to the theory-first narrative.
 
 ## Phase 1: correctness and scientific validity
-- [ ] P3-01 Audit theorem statements and proofs in the manuscript against THEORY_IJCAI.md (assumptions, delay, fresh segment, i.i.d. scope of the label bound); fix wording
+- [x] P3-01 Audit theorem statements and proofs in the manuscript against THEORY_IJCAI.md (assumptions, delay, fresh segment, i.i.d. scope of the label bound); fix wording  -> done: null condition and bet range added to Thm 1, reversal model (p_-) added to the ceiling, i.i.d./stopping/power scope and p_1 defined in the label bound; label-bound constants re-derived (kl(0.8,0.05)=1.9065, 94.8 labels at p1=0.4)
 - [ ] P3-02 Delay-valid certificate: implement the class-wise (residue-class, Bonferroni) rollback detector as a policy variant; measure its power loss vs the single product; null validity under the weak null (shared-sign blocks) and in the stable-world null (>=20,000 worlds)
 - [ ] P3-03 Natural-reversal ground truth from offline paired-loss trajectories, independent of any policy (persistence and magnitude criteria preregistered); apply to Insects and the eight USP datasets; report prevalence, correct/unnecessary rollbacks, missed reversals, avoidable loss; retain stable episodes
 - [ ] P3-04 Reconcile null-experiment denominators and intervals across the manuscript, N48 and P2-47 (what each 0-of-N counts)
