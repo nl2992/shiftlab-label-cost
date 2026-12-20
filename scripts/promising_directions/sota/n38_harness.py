@@ -10,6 +10,7 @@ import run_vs_sota as rv  # noqa: E402
 from n5_harness import ALPHA, metrics  # noqa: E402
 from n5_synth import World, generate, reversal_mask  # noqa: E402
 from oracle_monitors import OracleMonitor, TracedVE3  # noqa: E402
+from ve5 import VE5  # noqa: E402
 from simulator import policy_rng, run_episode  # noqa: E402
 
 
@@ -20,6 +21,8 @@ def make(arm, w, rng):
         return TracedVE3(T, B, ALPHA, rng=rng, variant="V1", detector="eproc", window=None, ramp=True, name="VE3t")
     if arm in ("VE3_R120", "VE3_R160"):
         return TracedVE3(T, B, ALPHA, rng=rng, variant="V1", detector="eproc", window=None, ramp=True, reserve=int(arm[-3:]), name=arm)
+    if arm == "VE5":
+        return VE5(T, B, ALPHA, rng=rng)
     if arm == "O_onset":
         return OracleMonitor(T, B, ALPHA, rng=rng, kind="onset", t0=onset)
     if arm == "O_strength":
