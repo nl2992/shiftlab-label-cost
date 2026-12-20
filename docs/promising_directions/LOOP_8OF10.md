@@ -197,3 +197,4 @@ Rules for G: candidates are chosen and tuned on the DEV split (even episodes) of
 - 2026-12-19 P2-44 done: VE5b scales when budget grows with horizon; at fixed budget and T=10000 it exhausts labels before the onset (SR statistic has no forgetting); VE4 more robust.
 - 2026-12-20 P2-45 done: leave-one-family-out choices equal frozen within noise (-0.21 [-1.39,+0.75]); 7 families, mostly singletons.
 - 2026-12-20 P2-46 done: CLAIM_EVIDENCE_REGISTER.md (9 claims, 10 negatives, P7s history demoted to appendix).
+- 2026-12-20 Thm 2', Thm 1' (order-preserving delay), Thm 3' written (THEORY_IJCAI.md); MC test added; native-vs-stop break-even inconsistent with the stylised lower bound, flagged.

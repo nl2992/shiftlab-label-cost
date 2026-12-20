@@ -176,3 +176,25 @@ def test_label_lower_bound_and_np_ceiling():
             n += 1
         ns.append(n)
     assert np.mean(ns) >= wald_lower_bound(0.3) * 0.97
+
+
+def test_theorem2prime_detection_ceiling_holds_in_simulation():
+    """Monte Carlo of the adaptive-bet e-process with q <= qbar: empirical detection <= min(delay bound, budget bound) + 3 SE."""
+    from math import ceil, log
+    from scipy.stats import binom
+    rng = np.random.default_rng(3)
+    alpha, lam, rho, pm, qbar, h, D, R = 0.05, 0.5, 0.25, 0.3, 0.2, 400, 24, 200
+    kstar = ceil(log(1 / alpha) / log(1 + lam))
+    bound = min(binom.sf(kstar - 1, max(h - D, 0), rho * qbar * pm), binom.sf(kstar - 1, R, pm))
+    n, hits = 2000, 0
+    for _ in range(n):
+        logw, spent = 0.0, 0
+        for t in range(h - D):
+            if rng.random() < rho and rng.random() < qbar and spent < R:
+                spent += 1
+                d = -1 if rng.random() < pm else 1   # pm is the probability that a queried disagreement is negative; positives are ignored (they only lower W), so this simulation is more favourable to detection than the real e-process and the bound must still hold
+                logw += np.log(1 - lam * d) if d == -1 else np.log(1 - 0.0 * d)
+                if logw >= log(1 / alpha):
+                    hits += 1; break
+    freq = hits / n
+    assert freq <= bound + 3 * np.sqrt(max(bound * (1 - bound), 1e-4) / n)
