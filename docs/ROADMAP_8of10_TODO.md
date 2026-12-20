@@ -2,6 +2,7 @@
 Deadlines: abstract Jan 4, paper Jan 11, 2027 (AoE). Targets are proposals, not results.
 Operating rules live in docs/promising_directions/LOOP_8OF10.md (one bounded task per wakeup, tests green, commit locally, never push, preregister before running, no tuning on confirm data, negative results reported as negative).
 LOOP CONTINUITY: every wakeup must end by scheduling the next one (ScheduleWakeup, <=3300 s while a background job runs) until ALL items, including Phase II (P2-36..P2-47) at the bottom, are [x], skipped-with-reason or [B]; the only valid stops are the stop rules in LOOP_8OF10.md (3 consecutive no-insight wakeups, 2 infra failures) or the user saying stop.
+WRITING STYLE (user request 2026-12-20): all prose follows the installed anti-defensive-writing skill (lead with the claim, positive scope, each necessary limit stated once in a limitations/discussion position); real negatives and failed gates stay reported plainly, never omitted.
 Status key: [x] done in repo (evidence cited) | [~] partial | [ ] open | [B] blocked on user.
 
 ## Key reconciliation finding (honest)
