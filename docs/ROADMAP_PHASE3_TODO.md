@@ -27,7 +27,7 @@ DECISION RULE: do not keep tuning for empirical superiority. If a gate below is 
 ## Phase 3: robustness and confirmation
 - [x] P3-15 (result: at T=10000 VE5b exhausts before onset in 67% and detects 0.00; VE6's protected reserve removes exhaustion (detection 0.27, 23 cheaper than VE5b) but VE4 is cheaper still (1255.6 vs 1277.8); oracle 892.3; sota/P3_15_RESULTS.md) VE6 on late, repeated and recovering reversals; fixed-budget long-horizon exhaustion (protected reserve, budget-dependent ramp)
 - [ ] P3-16 Independent natural-drift families (3-5): eligibility and reporting rules frozen before evaluation; no filtering on policy performance; downloads need user approval with size
-- [ ] P3-17 Family-exclusion and concentration diagnostics (leave-one-family-out effects, excluding the largest family)
+- [x] P3-17 (result: spliced advantage and USP disadvantage keep their sign under every leave-one-file-out; magnitudes concentrate in metro (spliced), Electricity/Rialto (USP); Insects null; confirmation/P3_17_FAMILY_DIAGNOSTICS.md) Family-exclusion and concentration diagnostics (leave-one-family-out effects, excluding the largest family)
 - [ ] P3-18 Freeze one policy; one independent confirmation block (synthetic, spliced real, natural drift)
 
 ## Phase 4: manuscript
