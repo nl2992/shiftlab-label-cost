@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrrrr}\toprule
+scenario & stop & VE4 & VE5b & DE-CuSum & Native & oracle & Native fr.\\\midrule
+stable & \textbf{212} & 214 & 217 & 220 & 235 & 212 & 0.14\\
+weak persistent & \textbf{268} & 275 & 276 & 278 & 249 & 269 & 0.08\\
+strong, onset 500 & 323 & 281 & \textbf{248} & 263 & 215 & 227 & 0.04\\
+strong, onset 1000 & 286 & 277 & \textbf{259} & 279 & 226 & 232 & 0.08\\
+strong, onset 1500 & \textbf{249} & 252 & 254 & 259 & 239 & 236 & 0.11\\
+gradual & 275 & 272 & \textbf{264} & 278 & 233 & 246 & 0.10\\
+temporary & \textbf{234} & 240 & 257 & 247 & 291 & 282 & 0.11\\
+multiple & \textbf{242} & 245 & 251 & 252 & 290 & 263 & 0.39\\
+uncertain onset & 287 & 275 & \textbf{257} & 274 & 228 & 233 & 0.08\\
+long, fixed $B$ & 1285 & \textbf{1252} & 1295 & 1297 & 1279 & 893 & 0.14\\
+long, $B\propto T$ & 1294 & 921 & \textbf{882} & 916 & 902 & 831 & 0.22\\
+\bottomrule\end{tabular}}\caption{Frozen confirmation (seeds 147000--147499, 500 worlds per cell, fixed promotion): mean net cost. Bold: cheapest of the level-$\alpha$ arms shown (oracle and native detector excluded). The last column is the share of worlds in which the native detector rolls back at an event without a reversal (after a recovery included); every level-$\alpha$ arm has 0.00 in the stable world.}\label{tab:final}\end{table}
