@@ -1,0 +1,15 @@
+# T05 can the class-wise (weak-null) detector be improved?
+
+**Construction tried.** Batches of b consecutive events with queried-label sum S_j; K = ceil((D - 1)/b) + 1 interleaved chains (batch j belongs to chain j mod K) so that each chain's previous batch is fully released before the next begins; per-chain wealth W^r = prod (1 - lam S_j), lam <= 1/b so each factor is nonnegative; roll back when max_r W^r >= K/alpha. b = 1 is the class-wise rule of Theorem 1'(b); b = D gives two chains.
+**Validity (proved).** For a batch j starting at event jb, every item t in it has I_t containing I_{jb}, so E[d_t | I_{jb}] = E[E[d_t | I_t] | I_{jb}] >= 0 under the weak null; the query indicator s_t is I_t-measurable with a coin independent of d_t, so E[s_t d_t | I_t] >= 0 and E[S_j | I_{jb}] >= 0. The bet lam is I_{jb}-measurable (it may use anything released by jb, in particular all earlier batches of the chain). On the sampled filtration of one chain the product is a nonnegative supermartingale started at 1; Ville gives P(sup W^r >= K/alpha) <= alpha/K and the union bound over K chains gives level alpha. The normalising constant must not depend on the batch's own queries (a data-dependent denominator breaks the conditional-mean statement), so lam <= 1/b is fixed in advance.
+**Power (simulation, D = 24, T = 500, 25% of events queried, 4,000 runs; script t05_blockwise.py).** Power at negative-label probability 0.7 / 0.9 / 1.0 with lam = 0.9/b, and null rate on shared-sign blocks:
+| b | chains K | power 0.7 | power 0.9 | power 1.0 | null rate |
+|---|---|---|---|---|---|
+| 1 (class-wise) | 24 | 0.011 | 0.150 | 0.380 | 0.001 |
+| 2 | 13 | 0.001 | 0.040 | 0.171 | 0.012 |
+| 4 | 7 | 0.000 | 0.005 | 0.074 | 0.020 |
+| 8 | 4 | 0.000 | 0.000 | 0.009 | 0.029 |
+| 24 | 2 | 0.000 | 0.000 | 0.000 | 0.030 |
+With lam = 0.5/b power is 0.000 in every cell. All variants are valid (null rate below 0.05). Power falls as b grows: the fixed per-label bet cap 1/b shrinks faster than the number of chains falls, so the saving in the Bonferroni factor (log K) does not pay.
+**Reading.** No valid aggregation tried beats the class-wise rule; the best is b = 1, which already detects nothing at the central cell. The loss is a price of the weak null itself: against a null whose D outcomes in a block are copies of one fair sign, only one effective observation per block of D events carries evidence, so about k* = 8 negative blocks, i.e. at least 8 x 24 = 192 events of reversal at full querying, are needed before level alpha can be reached, whatever aggregation is used (a heuristic argument, not proved as a lower bound). Averaging or multiplying delayed processes was not assumed valid: each construction above was proved before it was run.
+**Decision (conditional tree).** No material improvement: keep the strong-null guarantee for the deployed single product, report the weak-null limitation (T04) and the class-wise rule as the conservative alternative. No further work on this branch for the submission.
