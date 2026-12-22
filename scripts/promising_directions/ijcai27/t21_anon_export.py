@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 INCLUDE = ["paper/main.tex", "paper/refs.bib", "paper/ijcai27.sty", "paper/named.bst", "paper/make_t18_assets.py", "paper/tables_t18_dp.tex", "paper/tables_t18_final.tex", "paper/tables.tex",
-           "paper/figures", "paper/figs", "scripts/promising_directions/ijcai27", "tests/promising_directions", "docs/promising_directions/ijcai27", "docs/promising_directions/confirmation",
-           "configs/promising_directions", "requirements-lock.txt", "pyproject.toml"]
+           "paper/figures", "paper/figs", "scripts/promising_directions/ijcai27", "tests/promising_directions/test_t20_checksums.py", "docs/promising_directions/ijcai27", "docs/promising_directions/confirmation",
+           "configs/promising_directions", "docs/promising_directions/results/b3_plus/all_streams/losses", "requirements-lock.txt", "pyproject.toml"]
 SKIP = ("__pycache__", ".pyc", ".DS_Store")
 TEMPLATE = ("paper/ijcai27.sty", "paper/named.bst", "t21_anon_export.py")  # third-party template comments
 PATH = re.compile(r"/Users/[^/\s\"]+/[^\s\"]*?(data_confirmation_raw|Research/ICML)")

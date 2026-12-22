@@ -44,7 +44,7 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 ### Phase 9: submission (P0)
 - [x] T20 P3-22. Find the cause of the failing Online LLM Picker test and fix it; pin dependencies; clean-environment full test run; checksums of frozen models and loss caches; rebuild tables from committed outputs; regenerate headline results; README points to the rollback paper.
 - [x] T21 Anonymous artifact: export without Git history, strip absolute paths and user metadata, PDF metadata, supplementary identifiers; check the IJCAI supplement limit and generative-AI policy by reading the call for papers (fetch the page; do not rely on memory); AI-assistance disclosure drafted for the user to approve.
-- [ ] T22 Final consistency: abstract, tables, figures and conclusion use identical definitions; page limit; every abstract claim traced to a file. Report to the user.
+- [x] T22 Final consistency: abstract, tables, figures and conclusion use identical definitions; page limit; every abstract claim traced to a file. Report to the user.
 
 ## BLOCKED (needs the user)
 - DISCERN reference text.
@@ -77,3 +77,4 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 2026-12-22 T19 done: mechanical scan clean (Type 3 font in DP map fixed); Codex audit gave 22 findings, 16 fixed, 1 rebutted, 5 partly fixed or left OPEN (proposition conditional model, delay-theorem filtrations, ceiling burst assumption, interval on pooled natural cost difference, B5 oracle row) in T19_REVIEW_AUDIT.md; T03 md vacuity claim corrected.
 2026-12-22 T20 done except the clean-environment install (needs user's yes): Picker test passes (13) in venv, fails only under the system python without deps; lockfile, checksum verifier (20/20 caches, 28 result files) and test added; reports regenerate identically; README points to the rollback paper.
 2026-12-22 T21 done: CFP and submission pages read (7+2 pages, 50 MB supplement, AI-use rules); anonymous zip builder (149 files, 2.2 MB, 0 hits); PDF metadata clean; BLOCKED for the user: the AI policy forbids AI-generated initial text and requires a Use of AI statement (draft in T21_SUBMISSION_CHECKS.md), ORCIDs, reciprocal reviewer, reproducibility checklist.
+2026-12-22 T22 done: abstract claims traced to files (T22_CLAIM_TRACE.md); advisor fixes applied (native cost direction, schematic label, abstract wording, pooled VE5b-Stop +5.67 per episode [1.05, 24.58] family bootstrap, anonymous zip runs from a fresh unzip); full AI policy read and recorded. OPEN: Algorithm 1 agreement-event release and SR cap, proposition/delay/ceiling proof rewrites, B5 oracle row.

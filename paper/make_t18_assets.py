@@ -24,7 +24,7 @@ def box(x, w, t, fc):
 box(0.1, 2.3, "certified\npromotion", "#dfe6e9"); box(3.0, 3.6, "monitoring reserve:\nbuy labels, delay $D$", "#fadbd8"); box(7.2, 2.6, "roll back\n(cost $c_s$)", "#d5f5e3")
 for a, b in ((2.5, 3.0), (6.7, 7.2)): ax.add_patch(FancyArrowPatch((a, 2.55), (b, 2.55), arrowstyle="-|>", mutation_scale=7, lw=0.6))
 ax.text(4.8, 1.2, "e-process $W_t\\geq1/\\alpha$ (level $\\alpha$ for any predictable query rule)", ha="center", fontsize=5.8)
-ax.text(4.8, 0.45, "labels cost $c_q$; budget $B$; bound: Prop. 1, DP benchmark: Sec. 7", ha="center", fontsize=5.8)
+ax.text(4.8, 0.45, "labels cost $c_q$; budget $B$; economic bound: Sec. 5, DP benchmark: Sec. 7", ha="center", fontsize=5.8)
 fig.savefig(OUT / "fig_schematic.pdf"); plt.close(fig)
 
 # ---- F2 economic feasibility
