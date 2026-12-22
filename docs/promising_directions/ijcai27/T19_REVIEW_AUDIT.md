@@ -19,11 +19,11 @@ Sources: mechanical scan (em-dash, banned vocabulary, citation tilde, fonts) and
 | 8 | MAJOR | Native "cheaper than VE5b" direction | Fixed: registered denominator stated |
 | 9 | MAJOR | Algorithm 1 "query 80 labels at the start" misdescribes the reserve | Fixed: reserve of 80 protected for monitoring. Not fixed: release processing on agreement events and the SR cap 1e6 are not yet in the algorithm box (OPEN, T22 check) |
 | 10 | MINOR | T=10000 and S11 budget exceptions; C4 scenario list | Fixed in text |
-| 11 | CRITICAL | Proposition needs a conditional model for labels and future losses | Partly fixed: conditional assumptions stated in the proposition and numerical-zero-crossing wording; formal rewrite with sigma, N and pending labels OPEN for the second human math review |
+| 11 | CRITICAL | Proposition needs a conditional model for labels and future losses | Partly fixed: conditional assumptions stated in the proposition and numerical-zero-crossing wording; formal conditional model (history, N<=B stopping time, Wald under adaptive sampling) written into the proposition and proof on 2026-12-22; still wants the second human math review |
 | 12 | MAJOR | Maximiser does not identify a monitor; grid is not a certificate | Fixed by wording; tightening E1N >= P not added (OPEN) |
-| 13 | MAJOR | Delay theorem filtration/independence | Partly fixed (coin independent of full issue history); full filtration proof OPEN, BLOCKED on human math review |
+| 13 | MAJOR | Delay theorem filtration/independence | Partly fixed (coin independent of full issue history); filtration proof written (issue-order filtration for (a), nested I_t per class for (b)) 2026-12-22; still wants human review |
 | 14 | MAJOR | Persistent-sign row is not a weak-null counterexample | Fixed: relabelled stress test; block construction remains the counterexample |
-| 15 | MAJOR | Ceiling needs the burst assumption inside the theorem and running-maximum argument | Partly fixed: live segment added; burst bound stays in the text after the theorem (OPEN) |
+| 15 | MAJOR | Ceiling needs the burst assumption inside the theorem and running-maximum argument | Partly fixed: live segment added; burst bound moved into the theorem statement 2026-12-22 (running-maximum argument was already the W_{tau+h} bound) |
 | 16 | MINOR | Wald power condition dropped | Fixed |
 | 17 | MAJOR | DP accuracy and structure scope | Fixed: grid approximation, three cells, 144/216, pi=1 immediate onset |
 | 18 | MAJOR | T11 event is window-defined, not post-promotion reversal | Fixed: wording; the family-bootstrap interval on the pooled cost difference is OPEN |
