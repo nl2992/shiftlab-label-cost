@@ -1,0 +1,26 @@
+[
+ {
+  "kind": "iid",
+  "reps": 1500,
+  "promoted": 1472,
+  "false_rollbacks": 9,
+  "rate_per_promoted": 0.006114130434782609,
+  "min_issue_minus_promotion": 24
+ },
+ {
+  "kind": "blocks",
+  "reps": 1500,
+  "promoted": 1485,
+  "false_rollbacks": 202,
+  "rate_per_promoted": 0.13602693602693602,
+  "min_issue_minus_promotion": 24
+ },
+ {
+  "kind": "markov",
+  "reps": 1500,
+  "promoted": 1485,
+  "false_rollbacks": 173,
+  "rate_per_promoted": 0.1164983164983165,
+  "min_issue_minus_promotion": 24
+ }
+]
