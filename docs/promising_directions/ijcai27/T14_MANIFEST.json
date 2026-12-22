@@ -1,0 +1,29 @@
+{
+ "approved": "user, in chat, 2026-12-22 (standing approval for downloads)",
+ "files": [
+  {
+   "family": "bank_uci222",
+   "source": "https://archive.ics.uci.edu/static/public/222/data.csv",
+   "path": "t14_bank_uci222/data.csv",
+   "bytes": 3542816,
+   "sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+   "licence": "not verified; derived loss caches only are committed, raw stays outside the repository"
+  },
+  {
+   "family": "onp_uci332",
+   "source": "https://archive.ics.uci.edu/static/public/332/data.csv",
+   "path": "t14_onp_uci332/data.csv",
+   "bytes": 24311769,
+   "sha256": "b66d9088632308cc27fa35af847650d174a5a50503987c4e511de94a99d1c218",
+   "licence": "not verified; derived loss caches only are committed, raw stays outside the repository"
+  },
+  {
+   "family": "intel_lab",
+   "source": "https://db.csail.mit.edu/labdata/data.txt.gz",
+   "path": "t14_intel_lab/data.txt.gz",
+   "bytes": 34422518,
+   "sha256": "d99288c8f406ca6604d359ceaa0d8adfffa79e7095061a1e27dc4399f48c7225",
+   "licence": "not verified; derived loss caches only are committed, raw stays outside the repository"
+  }
+ ]
+}

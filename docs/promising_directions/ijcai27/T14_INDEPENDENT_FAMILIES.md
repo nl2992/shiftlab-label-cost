@@ -1,6 +1,6 @@
 # T14 independent natural families: eligibility rules and candidate list (no download made)
 
-Status: BLOCKED on the user. No file was fetched. Any download needs the user's yes with filename, source and size stated first.
+Status: DONE 2026-12-22 after the user approved all downloads. Protocol `T14_PROTOCOL.md`, builder `t14_build.py`, results `T14_RESULTS.md`, manifest `T14_MANIFEST.json`. Candidates used: Bank marketing (UCI 222), Online News Popularity (UCI 332), Intel Berkeley lab sensors. The USP set already contained Electricity (elec2), Airlines, KDD99, NOAA and Powersupply, so those were not eligible.
 
 ## Why more families
 T11 and T12 put the evidence at 11 source families, of which Beijing stations (12 files), Insects (10) and electricity meters are single families; the natural-drift prevalence interval [2.1%, 17.0%] and every family-level break-even (T13) are limited by the number of independent families, not by episodes or seeds.
