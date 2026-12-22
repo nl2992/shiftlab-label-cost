@@ -38,3 +38,15 @@ def test_value_ordering():
     v = d.exact(m)["value"]
     assert v <= d.blind_best(m)[0] + 1e-12 <= d.stop_cost(m) + 1e-12
     assert d.exact(m, 2.0)["value"] >= v
+
+
+def test_belief_grid_solver_agrees_with_core_and_with_forward_simulation():
+    import dp_grid as g
+    for H, B in ((14, 3), (30, 3), (32, 0)):
+        m = d.Model(H=H, B=B, pi=0.5, q1=0.7, cq=0.1, cs=5.0)
+        assert abs(g.solve(m)[0] - d.zdp(m)) < 2e-3
+    m = d.Model(H=120, B=60, pi=0.5, q0=0.3, q1=0.9, cq=0.02, cs=5.0)
+    v, act, Z = g.solve(m, 0.0, 801)
+    s = g.summary(g.forward(m, act, Z, reps=20000, seed=3), m.H)
+    assert abs(s["cost"] - v) < 4 * s["se"] + 0.02, (v, s)
+    assert v < d.blind_best(m)[0] - 0.5 and s["labels"] > 1

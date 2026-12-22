@@ -52,7 +52,7 @@ def _rev_prob(w, s):  # P(reversed at step s)
     return float(w[: s + 1].sum())
 
 
-def exact(m: Model, mu: float = 0.0, want_policy: bool = False):
+def exact(m: Model, mu: float = 0.0, want_policy: bool = False, cert_alpha: float | None = None):
     """Optimal value and (optionally) the policy evaluation metrics. Returns dict."""
     H, D = m.H, m.D
 
@@ -67,6 +67,10 @@ def exact(m: Model, mu: float = 0.0, want_policy: bool = False):
         inc = sum((_rev_prob(w, s)) * (1 - m.q1) + (1 - _rev_prob(w, s)) * (1 - m.q0) for s in range(t, H))
         rb = m.cs + inc + mu * float(w[H])
         best, act = rb, "rollback"
+        if cert_alpha is not None:   # constant bet 1/2: wealth 1.5^(#loss) 0.5^(#win) over released labels; rollback only once it reaches 1/alpha
+            nl = sum(1 for (_, loss) in released if loss)
+            if nl * math.log(1.5) + (len(released) - nl) * math.log(0.5) < math.log(1.0 / cert_alpha) - 1e-12:
+                best, act = math.inf, "none"
         for buy in ((False, True) if r > 0 and t + D < H else (False,)):
             nt = t + 1
             npend = pending + ((t,) if buy else ())
