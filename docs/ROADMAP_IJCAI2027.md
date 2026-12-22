@@ -30,13 +30,13 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 - [x] T11 P3-18A. Reversal-prevalence audit: loose/primary/strict table with strength, duration, onset, per-family prevalence with clustered intervals (D4 included). `confirmation/T11_PREVALENCE.md`. Includes roadmap's remaining A1 to A4 items of `ROADMAP_PHASE3_REMAINING.md`.
 - [x] T12 P3-18B. Family-exclusion and leave-one-family-out with equal-dataset and equal-family weighting, medians, win rates; forest plot; decision tree applied. Extends `p3_17_family_diagnostics.py`.
 - [x] T13 P3-18D. Break-even prevalence per family with bootstrap CIs and sensitivity to label cost, switch cost, duration; compare with the corrected bound from T01.
-- [ ] T14 P3-18C. Independent natural families: BLOCKED unless the user approves downloads (filename, source, size). Write the eligibility rules and a candidate list only.
+- [x] T14 P3-18C. Independent natural families: BLOCKED unless the user approves downloads (filename, source, size). Write the eligibility rules and a candidate list only.
 
 ### Phase 6: P2, conditional
-- [ ] T15 P3-19. VE7 only if T07/T08 show an exploitable VE5b inefficiency reachable without onset knowledge; otherwise record "not built" with the reason in `T15_VE7_DECISION.md`.
+- [x] T15 P3-19. VE7 only if T07/T08 show an exploitable VE5b inefficiency reachable without onset knowledge; otherwise record "not built" with the reason in `T15_VE7_DECISION.md`.
 
 ### Phase 7-8: novelty and manuscript
-- [ ] T16 P3-20A. Prior-art matrix (DISCERN, DE-CuSum, e-detectors, SOLD, deployed-model risk monitoring, cost-sensitive sequential testing, budgeted active learning, optimal stopping and controlled sensing); mark standard results (Ville, Wald, union bound). Verify citations by search before adding. DISCERN reference stays BLOCKED until the user supplies it.
+- [x] T16 P3-20A. Prior-art matrix (DISCERN, DE-CuSum, e-detectors, SOLD, deployed-model risk monitoring, cost-sensitive sequential testing, budgeted active learning, optimal stopping and controlled sensing); mark standard results (Ville, Wald, union bound). Verify citations by search before adding. DISCERN reference stays BLOCKED until the user supplies it.
 - [ ] T17 P3-21A. Pick the narrative with the roadmap's tree, evidence in hand; write `NARRATIVE_DECISION.md`.
 - [ ] T18 P3-21B/C. Rewrite `paper/main.tex` to the seven-page allocation and five figures (schematic, economic feasibility map, DP benchmark, detection-label frontier, natural vs spliced). History of N-series to appendix. Every number checked against its file.
 - [ ] T19 Reviewer-style audit with the `pre-submission-reviewer` skill plus a Codex read-only audit; fold in or rebut each point in writing.
@@ -69,3 +69,5 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 2026-12-22 T10 done (frozen run 147000-147499, 11 scenarios x 12 arms x 500): gate MISSED 0/3; native DE-CuSum is cheaper than VE5b by 6-15% in strong-reversal scenarios but not alpha-valid (false-rollback share 0.04-0.14 on the final block against 0.00 on dev). Monitoring beats Stop by >= 8% in S03 (-23%) and S04 (-10%) only; VE5b loses to Stop in S02, S07, S08, S10. VE5b = illustrative heuristic; no retuning. T10_RESULTS.md.
 2026-12-22 T12 done: family-clustered effects over spliced (7 families), Insects (1), USP (8), UCI (2): VE5b advantage robust only on spliced (EQ -60.5 vs fr80_q05, halves without the largest family); USP +15.0 against VE5b (8 families); Insects and UCI null. Forest plot paper/figs/family_forest.pdf. T12_FAMILY_EXCLUSION.md.
 2026-12-22 T13 done: pooled break-even prevalence 0.20 [0.07, 0.85] vs observed 0.063 (0.17-0.48 over a price grid), VE5b does not pay on natural drift on average; per-family pi* are anecdotes (0-2 reversal episodes except Beijing 12, Rialto 6 where VE5b loses). Observed Delta 0.27 clears the T01 any-monitor bound for H >= 1000 only. T13_BREAKEVEN.md.
+2026-12-22 T14 done as far as allowed: eligibility rules and unverified candidate categories written; downloads BLOCKED on the user (see BLOCKED). T15 done: VE7 not built (T15_VE7_DECISION.md).
+2026-12-22 T16 done: prior-art matrix T16_PRIOR_ART.md; 5 new references opened on arXiv (2602.02229, 1208.3291, 2610.01592, 2412.20207, 2509.14186, plus 1105.1361 and 2203.03532 re-checked); none covers delayed labels with a hard budget; DISCERN citation BLOCKED.
