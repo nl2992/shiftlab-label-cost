@@ -64,7 +64,15 @@ def best_advantage(pi, H, q0, q1, alpha=0.05, grid=40, rounds=4, **kw):
     return best
 
 
-def min_delta(pi, H, q0=0.5, alpha=0.05, fixed_P=None, **kw):
+def label_free_value(pi, H, q1, alpha=0.05, rho=0.25, D=24, c_s=5.0, g0=0.0, ell=0.0, **_):
+    """Value over stop-at-verdict of the best level-alpha policy that buys no labels: a blind rollback with probability x <= alpha.
+    Linear in x, so the best is x = alpha when L > 0 and x = 0 otherwise."""
+    g1 = rho * (2 * q1 - 1)
+    L = pi * (g1 * max(H - D, 0) - c_s) - (1 - pi) * (c_s + g0 * ell)
+    return alpha * max(L, 0.0)
+
+
+def min_delta(pi, H, q0=0.5, alpha=0.05, fixed_P=None, info=False, **kw):
     """Smallest Delta = 2 q1 - 1 (with q1 > q0) at which the necessary condition can hold. fixed_P uses a = alpha, P = fixed_P."""
     def pos(delta):
         q1 = 0.5 + delta / 2
@@ -72,7 +80,10 @@ def min_delta(pi, H, q0=0.5, alpha=0.05, fixed_P=None, **kw):
             return False
         if fixed_P is not None:
             return advantage_ub(pi, fixed_P, alpha, H, q0, q1, **kw) > 0
-        return best_advantage(pi, H, q0, q1, alpha=alpha, **kw)[0] > 1e-12
+        v = best_advantage(pi, H, q0, q1, alpha=alpha, **kw)[0]
+        if info:   # value of the labels: beat the best label-free level-alpha policy
+            return v - label_free_value(pi, H, q1, alpha=alpha, **kw) > 1e-9
+        return v > 1e-12
     lo, hi = max(2 * q0 - 1, 0.0) + 1e-6, 1.0
     if not pos(hi):
         return math.nan
@@ -104,6 +115,7 @@ def tables():
             for H in (300, 1000, 3000):
                 rows.append(dict(pi=pi, H=H, q0=q0,
                                  new_any_P=min_delta(pi, H, q0=q0),
+                                 label_free=min(1.0, 5.0 / (pi * 0.25 * (H - 24))),
                                  new_P08=min_delta(pi, H, q0=q0, fixed_P=0.8),
                                  old_P08=old_min_delta(pi, H) if q0 == 0.5 else None))
         out[f"q0={q0}"] = rows
@@ -116,12 +128,12 @@ if __name__ == "__main__":
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "T01_BREAKEVEN.json").write_text(json.dumps(t, indent=1))
     lines = ["# T01 break-even tables (minimal Delta = 2 q1 - 1 for which the corrected necessary condition can hold)", "",
-             "Parameters: c_q 0.05, rho 0.25, D 24, c_s 5, alpha 0.05, g0 ell = 0 (valid for every detector). `any P`: maximum over a <= alpha and P; `P=0.8`: a = alpha, P = 0.8; `old`: superseded Proposition 5 at P = 0.8. NaN: no Delta <= 1 works.", ""]
+             "Parameters: c_q 0.05, rho 0.25, D 24, c_s 5, alpha 0.05, g0 ell = 0 (valid for every detector). `vs stop, any monitor`: maximum over a <= alpha and P of the advantage over stop-at-verdict; at high pi this is the break-even of a label-free blind rollback (g (H - D) > c_s / pi), where the labels play no role; `label-free break-even`: c_s / (pi rho (H - D)), the Delta at which a rollback that uses no labels breaks even; the first column falls below it only where the label-spend term binds (pi <= 0.5) and equals it up to rounding at pi >= 0.8, where the bound cannot exclude buying a small amount of information; `P=0.8`: a = alpha, P = 0.8; `old`: superseded Proposition 5 at P = 0.8. NaN: no Delta <= 1 works.", ""]
     for k, rows in t.items():
-        lines += [f"## stable world {k}", "", "| pi | H | new, any P | new, P=0.8 | old, P=0.8 |", "|---|---|---|---|---|"]
+        lines += [f"## stable world {k}", "", "| pi | H | vs stop, any monitor | label-free break-even | vs stop, P=0.8 | old, P=0.8 |", "|---|---|---|---|---|---|"]
         for r in rows:
             f = lambda x: "-" if x is None else f"{x:.3f}"
-            lines.append(f"| {r['pi']} | {r['H']} | {f(r['new_any_P'])} | {f(r['new_P08'])} | {f(r['old_P08'])} |")
+            lines.append(f"| {r['pi']} | {r['H']} | {f(r['new_any_P'])} | {f(r['label_free'])} | {f(r['new_P08'])} | {f(r['old_P08'])} |")
         lines.append("")
     (dest / "T01_BREAKEVEN.md").write_text("\n".join(lines))
     print("\n".join(lines))
