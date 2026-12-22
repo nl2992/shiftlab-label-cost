@@ -111,6 +111,6 @@ for pi, p1 in ((0.05, 0.15), (0.25, 0.15), (0.25, 0.30), (0.25, 0.40), (0.5, 0.1
     lo, hi = np.percentile(bs, [2.5, 97.5]); thr = max(2 * den.std(ddof=1) / np.sqrt(len(ids)), 5.0)
     share = f"{num.mean() / den.mean():.2f} [{lo:.2f}, {hi:.2f}]" if den.mean() >= thr else "n.r."
     t.append(f"{pi} & {p1} & {lf.mean():.1f} & {dp.mean():.1f} & {v5.mean():.1f} & {v4.mean():.1f} & {oo.mean():.1f} & {share}\\\\")
-t.append("\\bottomrule\\end{tabular}}\\caption{Stylised world ($H=500$ disagreements, $B=120$, $c_q=0.10$, $c_s=5$, $q_0=0.3$; 500 paired worlds): expected net cost of the best label-free policy, the zero-delay DP optimum, the delayed arms and the onset oracle. The last column is VE5b's share of the label-free-to-DP gap with a 95\\% bootstrap interval; n.r.\\ when the gap is below $\\max(2\\,\\mathrm{SE},c_s)$.}\\label{tab:dp}\\end{table}")
+t.append("\\bottomrule\\end{tabular}}\\caption{Stylised world ($H=500$ disagreements, $B=120$, $c_q=0.10$, $c_s=5$, $q_0=0.3$; 500 paired worlds): expected net cost of the best label-free policy, the zero-delay DP optimum, the delayed arms and the onset-informed certified monitor (oracle column). The last column is VE5b's share of the label-free-to-DP gap with a 95\\% bootstrap interval; n.r.\\ when the gap is below $\\max(2\\,\\mathrm{SE},c_s)$.}\\label{tab:dp}\\end{table}")
 open(Path(__file__).parent / "tables_t18_dp.tex", "w").write("\n".join(t) + "\n")
 print("ok")

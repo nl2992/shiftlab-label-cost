@@ -56,5 +56,5 @@ for ax, (pi, p1) in zip(axes, CELLS):
     first = [t for t in range(H) if not np.isnan(lab_lo[t]) and z_path[t] >= lab_lo[t]]
     out.append(f"- an agent with no labels has belief 1-(1-h)^t from the hazard h = {h:.5f}; it first enters the label band at step {first[0] if first else 'never'}; the DP is therefore idle for about that many steps and then buys labels until the budget or the band is exhausted.\n")
 axes[0].set_ylabel("belief $z$ (reversed now)", fontsize=8); axes[0].legend(fontsize=6, loc="upper left")
-plt.tight_layout(); fig.savefig(ROOT / "paper/figs/dp_policy_map.pdf"); 
+plt.rcParams.update({"pdf.fonttype": 42}); plt.tight_layout(); fig.savefig(ROOT / "paper/figs/dp_policy_map.pdf"); 
 (ROOT / "docs/promising_directions/ijcai27/T08_POLICY_MAPS.md").write_text("\n".join(out) + "\n"); print("\n".join(out))
