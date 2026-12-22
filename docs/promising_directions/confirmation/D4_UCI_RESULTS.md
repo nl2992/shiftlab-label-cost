@@ -65,3 +65,6 @@ Episodes with a late rollback by at least one arm (natural reversal): 26 of 151.
 - beijing_Tiantan: front reserve (448.3); VE5b 449.7
 - beijing_Wanliu: front reserve (383.2); VE5b 383.3
 - beijing_Wanshouxigong: DISCERN-literal (455.0); VE5b 469.9
+
+## Reading
+On natural drift VE5b is again dearer than the non-monitoring policies, and VE6 costs the same as VE3 (410.0 against 409.8). The 12 Beijing stations share one city, so 12 of the 13 files are one source family, not 12 confirmations; Appliances has a single eligible episode. Policy-independent prevalence on these files is 13 reversal episodes in 151 (8.6% under the main definition; see T11_PREVALENCE.md), in the range where stop-at-verdict or DISCERN-literal is cheapest.
