@@ -43,14 +43,15 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 
 ### Phase 9: submission (P0)
 - [x] T20 P3-22. Find the cause of the failing Online LLM Picker test and fix it; pin dependencies; clean-environment full test run; checksums of frozen models and loss caches; rebuild tables from committed outputs; regenerate headline results; README points to the rollback paper.
-- [ ] T21 Anonymous artifact: export without Git history, strip absolute paths and user metadata, PDF metadata, supplementary identifiers; check the IJCAI supplement limit and generative-AI policy by reading the call for papers (fetch the page; do not rely on memory); AI-assistance disclosure drafted for the user to approve.
+- [x] T21 Anonymous artifact: export without Git history, strip absolute paths and user metadata, PDF metadata, supplementary identifiers; check the IJCAI supplement limit and generative-AI policy by reading the call for papers (fetch the page; do not rely on memory); AI-assistance disclosure drafted for the user to approve.
 - [ ] T22 Final consistency: abstract, tables, figures and conclusion use identical definitions; page limit; every abstract claim traced to a file. Report to the user.
 
 ## BLOCKED (needs the user)
 - DISCERN reference text.
 - Downloads for independent natural families (T14).
 - Second human mathematical review.
-- Final AI-assistance disclosure wording and anything that submits or publishes.
+- Final AI-assistance disclosure wording and anything that submits or publishes. IJCAI 2027 says AI must not generate the initial text; this manuscript was AI-drafted, so decide whether it can be submitted (T21_SUBMISSION_CHECKS.md).
+- ORCIDs, reciprocal reviewer, reproducibility checklist, clean-environment install (T20).
 
 ## Log
 (one line per finished task: date, task, result, commit)
@@ -75,3 +76,4 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 2026-12-22 T18 done: paper/main.tex rewritten to narrative A (abstract, intro, related work with verified references, DP benchmark section with paired T07 table and policy map, frozen T10 confirmation with gate missed and exploratory addendum, natural-drift prevalence/break-even/spliced-vs-natural, limitations); five new figures and two tables built by paper/make_t18_assets.py from committed outputs; every number checked against T01/T03/T06/T07/T08/T10/T11/T12/T13 files (six corrections applied); 6 pages, 0 undefined references, 0 overfull boxes. Full test run pending at commit time.
 2026-12-22 T19 done: mechanical scan clean (Type 3 font in DP map fixed); Codex audit gave 22 findings, 16 fixed, 1 rebutted, 5 partly fixed or left OPEN (proposition conditional model, delay-theorem filtrations, ceiling burst assumption, interval on pooled natural cost difference, B5 oracle row) in T19_REVIEW_AUDIT.md; T03 md vacuity claim corrected.
 2026-12-22 T20 done except the clean-environment install (needs user's yes): Picker test passes (13) in venv, fails only under the system python without deps; lockfile, checksum verifier (20/20 caches, 28 result files) and test added; reports regenerate identically; README points to the rollback paper.
+2026-12-22 T21 done: CFP and submission pages read (7+2 pages, 50 MB supplement, AI-use rules); anonymous zip builder (149 files, 2.2 MB, 0 hits); PDF metadata clean; BLOCKED for the user: the AI policy forbids AI-generated initial text and requires a Use of AI statement (draft in T21_SUBMISSION_CHECKS.md), ORCIDs, reciprocal reviewer, reproducibility checklist.
