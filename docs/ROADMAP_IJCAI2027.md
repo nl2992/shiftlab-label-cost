@@ -29,7 +29,7 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 ### Phase 5: natural drift (P1)
 - [x] T11 P3-18A. Reversal-prevalence audit: loose/primary/strict table with strength, duration, onset, per-family prevalence with clustered intervals (D4 included). `confirmation/T11_PREVALENCE.md`. Includes roadmap's remaining A1 to A4 items of `ROADMAP_PHASE3_REMAINING.md`.
 - [x] T12 P3-18B. Family-exclusion and leave-one-family-out with equal-dataset and equal-family weighting, medians, win rates; forest plot; decision tree applied. Extends `p3_17_family_diagnostics.py`.
-- [ ] T13 P3-18D. Break-even prevalence per family with bootstrap CIs and sensitivity to label cost, switch cost, duration; compare with the corrected bound from T01.
+- [x] T13 P3-18D. Break-even prevalence per family with bootstrap CIs and sensitivity to label cost, switch cost, duration; compare with the corrected bound from T01.
 - [ ] T14 P3-18C. Independent natural families: BLOCKED unless the user approves downloads (filename, source, size). Write the eligibility rules and a candidate list only.
 
 ### Phase 6: P2, conditional
@@ -68,3 +68,4 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 2026-12-22 T09 done: native DE-CuSum detector built (native_decusum.py), threshold h = 6 set on dev seeds 140000-140099 as the smallest h with stable-world false rollback <= 0.05 (h=5: 0.07; h=6: 0.00); frozen for T10 with all other arms at P3-12/P3-13 settings.
 2026-12-22 T10 done (frozen run 147000-147499, 11 scenarios x 12 arms x 500): gate MISSED 0/3; native DE-CuSum is cheaper than VE5b by 6-15% in strong-reversal scenarios but not alpha-valid (false-rollback share 0.04-0.14 on the final block against 0.00 on dev). Monitoring beats Stop by >= 8% in S03 (-23%) and S04 (-10%) only; VE5b loses to Stop in S02, S07, S08, S10. VE5b = illustrative heuristic; no retuning. T10_RESULTS.md.
 2026-12-22 T12 done: family-clustered effects over spliced (7 families), Insects (1), USP (8), UCI (2): VE5b advantage robust only on spliced (EQ -60.5 vs fr80_q05, halves without the largest family); USP +15.0 against VE5b (8 families); Insects and UCI null. Forest plot paper/figs/family_forest.pdf. T12_FAMILY_EXCLUSION.md.
+2026-12-22 T13 done: pooled break-even prevalence 0.20 [0.07, 0.85] vs observed 0.063 (0.17-0.48 over a price grid), VE5b does not pay on natural drift on average; per-family pi* are anecdotes (0-2 reversal episodes except Beijing 12, Rialto 6 where VE5b loses). Observed Delta 0.27 clears the T01 any-monitor bound for H >= 1000 only. T13_BREAKEVEN.md.
