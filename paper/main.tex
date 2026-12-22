@@ -118,7 +118,7 @@ Rollback monitoring is valid under any predictable acquisition rule when the nul
 \STATE $s\leftarrow\mathrm{clip}\big(\log(R/R_0)/\log(R_1/R_0),\,0,\,1\big)$ (0 if $R\le R_0$)
 \STATE $q_t\leftarrow$ floor $+\,s\,(1-$ floor$)$; if $T-t<h_{\min}$ set $q_t\leftarrow$ floor; if the budget is spent set $q_t\leftarrow0$
 \STATE query the label with probability $q_t$
-\STATE \textbf{when a label $d$ is released:} $R\leftarrow(1+R)\cdot\mathrm{LR}(d)$ with $\mathrm{LR}(+1)=p_1^{\mathrm{ref}}/p_{\mathrm{good}}$, $\mathrm{LR}(-1)=(1-p_1^{\mathrm{ref}})/(1-p_{\mathrm{good}})$; update $W$ with an adaptive bet
+\STATE \textbf{when a label $d\neq0$ is released} (agreement events carry $d=0$ and leave $R$ unchanged): $R\leftarrow\min\{(1+R)\cdot\mathrm{LR}(d),10^6\}$ with $\mathrm{LR}(+1)=p_1^{\mathrm{ref}}/p_{\mathrm{good}}$, $\mathrm{LR}(-1)=(1-p_1^{\mathrm{ref}})/(1-p_{\mathrm{good}})$; update $W$ with an adaptive bet
 \IF{$W\ge1/\alpha$} \STATE roll back to the incumbent \ENDIF
 \ENDFOR
 \end{algorithmic}\end{algorithm}

@@ -50,7 +50,7 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 - DISCERN reference text.
 - Second human mathematical review.
 - Final AI-assistance disclosure wording and anything that submits or publishes. IJCAI 2027 says AI must not generate the initial text; this manuscript was AI-drafted, so decide whether it can be submitted (T21_SUBMISSION_CHECKS.md).
-- ORCIDs, reciprocal reviewer, reproducibility checklist, clean-environment install (T20; downloads are now approved, see log).
+- ORCIDs, reciprocal reviewer, reproducibility checklist, (clean install done).
 
 ## Log
 (one line per finished task: date, task, result, commit)
@@ -78,3 +78,4 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 2026-12-22 T21 done: CFP and submission pages read (7+2 pages, 50 MB supplement, AI-use rules); anonymous zip builder (149 files, 2.2 MB, 0 hits); PDF metadata clean; BLOCKED for the user: the AI policy forbids AI-generated initial text and requires a Use of AI statement (draft in T21_SUBMISSION_CHECKS.md), ORCIDs, reciprocal reviewer, reproducibility checklist.
 2026-12-22 T22 done: abstract claims traced to files (T22_CLAIM_TRACE.md); advisor fixes applied (native cost direction, schematic label, abstract wording, pooled VE5b-Stop +5.67 per episode [1.05, 24.58] family bootstrap, anonymous zip runs from a fresh unzip); full AI policy read and recorded. OPEN: Algorithm 1 agreement-event release and SR cap, proposition/delay/ceiling proof rewrites, B5 oracle row.
 2026-12-22 T14 re-opened and done after the user approved all downloads: Bank marketing, Online News Popularity and Intel lab sensors downloaded (raw outside repo, sha256 in T14_MANIFEST.json), protocol written before any loss, D4 recipe unchanged; 44 eligible episodes, 0 reversals in any definition; VE5b - Stop -6.9/+12.4/-23.3 per episode, from promotion timing, not rollback; expectation 'VE5b dearer than Stop' failed in 2 of 3 and is reported. Paper text updated (7 pages).
+2026-12-22 T20 clean-environment run done: fresh venv + pip install -e .[dev], full tests 364 passed, 32 skipped. Algorithm 1 box now shows agreement events (d=0) and the 1e6 cap.
