@@ -56,6 +56,7 @@ def boot(v, reps=4000):
 def decide(m_ds, m_eq, ci_eq, loo_signs, n_fam):
     """Fixed decision rule: 'robust' if the equal-family estimate and every leave-one-family-out estimate keep the sign and the family-bootstrap interval excludes 0; 'concentrated' if the sign holds
     under every leave-one-family-out but the interval includes 0; 'driven by one family' if any leave-one-family-out flips the sign; 'null' if the equal-family estimate is within +-1 cost unit."""
+    if n_fam < 3: return "not assessable (< 3 families)"
     if abs(m_eq) <= 1.0: return "null (|equal-family mean| <= 1)"
     if any(s != np.sign(m_eq) for s in loo_signs): return "driven by one family (sign flips under leave-one-family-out)"
     if ci_eq[0] > 0 or ci_eq[1] < 0: return "robust (sign stable, family interval excludes 0)"

@@ -37,7 +37,7 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 
 ### Phase 7-8: novelty and manuscript
 - [x] T16 P3-20A. Prior-art matrix (DISCERN, DE-CuSum, e-detectors, SOLD, deployed-model risk monitoring, cost-sensitive sequential testing, budgeted active learning, optimal stopping and controlled sensing); mark standard results (Ville, Wald, union bound). Verify citations by search before adding. DISCERN reference stays BLOCKED until the user supplies it.
-- [ ] T17 P3-21A. Pick the narrative with the roadmap's tree, evidence in hand; write `NARRATIVE_DECISION.md`.
+- [x] T17 P3-21A. Pick the narrative with the roadmap's tree, evidence in hand; write `NARRATIVE_DECISION.md`.
 - [ ] T18 P3-21B/C. Rewrite `paper/main.tex` to the seven-page allocation and five figures (schematic, economic feasibility map, DP benchmark, detection-label frontier, natural vs spliced). History of N-series to appendix. Every number checked against its file.
 - [ ] T19 Reviewer-style audit with the `pre-submission-reviewer` skill plus a Codex read-only audit; fold in or rebut each point in writing.
 
@@ -71,3 +71,4 @@ Each wakeup: read this file, take the first unchecked task whose dependencies ar
 2026-12-22 T13 done: pooled break-even prevalence 0.20 [0.07, 0.85] vs observed 0.063 (0.17-0.48 over a price grid), VE5b does not pay on natural drift on average; per-family pi* are anecdotes (0-2 reversal episodes except Beijing 12, Rialto 6 where VE5b loses). Observed Delta 0.27 clears the T01 any-monitor bound for H >= 1000 only. T13_BREAKEVEN.md.
 2026-12-22 T14 done as far as allowed: eligibility rules and unverified candidate categories written; downloads BLOCKED on the user (see BLOCKED). T15 done: VE7 not built (T15_VE7_DECISION.md).
 2026-12-22 T16 done: prior-art matrix T16_PRIOR_ART.md; 5 new references opened on arXiv (2602.02229, 1208.3291, 2610.01592, 2412.20207, 2509.14186, plus 1105.1361 and 2203.03532 re-checked); none covers delayed labels with a hard budget; DISCERN citation BLOCKED.
+2026-12-22 T17 done: narrative A (limits and economics; VE5b illustrative). Advisor corrections applied: native DE-CuSum calibration did not transfer between world generators (dev 0.00 vs 0.10 vs final 0.14), exploratory level-alpha gate met 2/3, T12 rows with <3 families not assessable, T15/T10/T11/T17 factual fixes, T16 verification status and Podkopaev-Ramdas, WATCH added. NARRATIVE_DECISION.md.

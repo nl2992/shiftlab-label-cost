@@ -23,3 +23,5 @@ Modifications for the hard budget: sampling stops at budget exhaustion in every 
 - Operating-point grid for the common-certificate DECuSum (barrier, recovery, on-rate): not run; the P3-12 point is kept frozen and is not claimed optimal. Recorded here, not tuned.
 - A sanity benchmark of the observation-control behaviour: on a stationary stream the statistic should spend near the floor rate and on a change should switch to the on-rate; covered informally by P3-12 (stable cell 162.8 labels against 128.0 for VE5b), not by a dedicated test.
 - DISCERN citation: BLOCKED on the user.
+
+Note added after T10: the h = 6 calibration used the T07 world generator and did not transfer to the T10 generator (dev-seed false-rollback share 0.10 there, 0.14 on the final block). See T10_RESULTS.md.
