@@ -8,6 +8,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["pdf.fonttype"] = 42
 
 ROOT = Path(__file__).resolve().parents[3]
 D = ROOT / "docs/promising_directions/"
