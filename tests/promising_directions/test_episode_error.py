@@ -16,8 +16,8 @@ def segment_false_rollback(rng, n=600, p_neg=0.5):
     return False
 
 
-def feasible(H, floor, front, B):
-    return floor * H + front <= B
+def feasible(H, floor, front, B, rho=0.25):
+    return floor * rho * H + front <= B
 
 
 def test_union_bound_over_segments():
@@ -28,4 +28,4 @@ def test_union_bound_over_segments():
 
 
 def test_feasibility():
-    assert feasible(2000, 0.05, 80, 200) and not feasible(10000, 0.05, 80, 200)
+    assert feasible(2000, 0.05, 80, 200) and feasible(9600, 0.05, 80, 200) and not feasible(10000, 0.05, 80, 200)
