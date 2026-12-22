@@ -17,9 +17,9 @@ Modifications for the hard budget: sampling stops at budget exhaustion in every 
 
 ## Two comparison families (decided now, executed in T10)
 1. Common-certificate family (isolates the acquisition rule): all arms above share the e-process certificate. This is what P3-12, P3-13 and D3/D4 report.
-2. Native-detector family (end-to-end method comparison): a native DE-CuSum monitor that rolls back when its own statistic crosses a threshold h, with the threshold set on development worlds to match the common certificate's stable-world false-rollback frequency, plus a native CUSUM with fixed floor sampling. Not built yet; to be implemented, tuned on development seeds only (block 140000-140099) and frozen in the T10 preregistration. If it is not built before the freeze, the paper says the native detector was not compared and states the common-certificate comparison only.
+2. Native-detector family (end-to-end method comparison): `ijcai27/native_decusum.py`, the DECuSum statistic z with rollback when z >= h and no e-process. h is calibrated on development seeds 140000-140099 to the nominal level, not to the certificate's observed rate (which is 0.000 and would push h to infinity): the smallest h on {1, 2, 3, 4, 5, 6, 8, 10, 12, 15} whose stable-world false-rollback frequency is at most 0.05. Result: h = 6 (h = 5 gives 0.07, h = 6 gives 0.00; `T09_NATIVE_CALIBRATION.json`). The native detector therefore spends error that the certificate leaves unused, and its false-rollback guarantee is only the calibration-world one. Frozen at h = 6 for T10.
 
 ## Checks still owed
-- Operating-point grid for DECuSum on development seeds (barrier, recovery, on-rate) before the T10 freeze; the P3-12 point is not claimed optimal.
+- Operating-point grid for the common-certificate DECuSum (barrier, recovery, on-rate): not run; the P3-12 point is kept frozen and is not claimed optimal. Recorded here, not tuned.
 - A sanity benchmark of the observation-control behaviour: on a stationary stream the statistic should spend near the floor rate and on a change should switch to the on-rate; covered informally by P3-12 (stable cell 162.8 labels against 128.0 for VE5b), not by a dedicated test.
 - DISCERN citation: BLOCKED on the user.

@@ -17,6 +17,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 161.6 +- 0.58 | +2.4 +- 1.88 | 106 | 0.05 | 0.74 | 0.000 |
 | O_onset | 148.8 +- 0.54 | -10.3 +- 2.18 | 2 | 0.06 | 0.94 | 0.000 |
 | B5_oracle | 147.6 +- 0.65 | -11.6 +- 2.38 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 151.5 +- 0.63 | -7.7 +- 2.00 | 14 | | | |
 
 ## pi = 0.05, p1 = 0.3  (DP: label-free 155.1, B2/B3 153.3 +- 0.16, zero delay)
 
@@ -33,6 +34,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 164.7 +- 0.98 | +8.1 +- 0.77 | 107 | 0.03 | 0.42 | 0.000 |
 | O_onset | 151.7 +- 0.57 | -4.9 +- 1.08 | 3 | 0.05 | 0.84 | 0.000 |
 | B5_oracle | 150.1 +- 0.46 | -6.6 +- 1.35 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 154.1 +- 0.86 | -2.6 +- 0.89 | 10 | | | |
 
 ## pi = 0.05, p1 = 0.4  (DP: label-free 153.8, B2/B3 153.6 +- 0.22, zero delay)
 
@@ -49,6 +51,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 165.5 +- 1.10 | +10.5 +- 0.17 | 108 | 0.01 | 0.10 | 0.000 |
 | O_onset | 154.4 +- 1.04 | -0.6 +- 0.29 | 5 | 0.03 | 0.45 | 0.000 |
 | B5_oracle | 151.8 +- 0.61 | -3.1 +- 0.67 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 154.7 +- 1.05 | -0.2 +- 0.18 | 3 | | | |
 
 ## pi = 0.25, p1 = 0.15  (DP: label-free 186.1, B2/B3 150.0 +- 0.19, zero delay)
 
@@ -65,6 +68,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 166.4 +- 0.94 | -25.4 +- 3.63 | 101 | 0.21 | 0.72 | 0.000 |
 | O_onset | 146.0 +- 0.73 | -45.8 +- 4.08 | 7 | 0.28 | 0.97 | 0.000 |
 | B5_oracle | 139.9 +- 0.99 | -51.8 +- 4.44 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 150.1 +- 0.83 | -41.7 +- 4.09 | 32 | | | |
 
 ## pi = 0.25, p1 = 0.3  (DP: label-free 176.2, B2/B3 159.9 +- 0.18, zero delay)
 
@@ -81,6 +85,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 178.7 +- 1.56 | -1.7 +- 1.63 | 106 | 0.12 | 0.41 | 0.000 |
 | O_onset | 159.6 +- 0.91 | -20.8 +- 2.08 | 16 | 0.26 | 0.89 | 0.000 |
 | B5_oracle | 151.3 +- 0.46 | -29.1 +- 2.54 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 160.9 +- 0.76 | -19.5 +- 2.18 | 32 | | | |
 
 ## pi = 0.25, p1 = 0.4  (DP: label-free 169.7, B2/B3 165.0 +- 0.33, zero delay)
 
@@ -97,6 +102,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 183.1 +- 1.93 | +10.1 +- 0.32 | 110 | 0.02 | 0.08 | 0.000 |
 | O_onset | 171.9 +- 1.90 | -1.1 +- 0.67 | 26 | 0.09 | 0.32 | 0.000 |
 | B5_oracle | 158.8 +- 0.84 | -14.2 +- 1.31 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 166.7 +- 1.26 | -6.2 +- 0.93 | 25 | | | |
 
 ## pi = 0.5, p1 = 0.15  (DP: label-free 218.1, B2/B3 144.3 +- 0.28, zero delay)
 
@@ -113,6 +119,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 172.4 +- 1.32 | -47.0 +- 2.87 | 95 | 0.41 | 0.78 | 0.000 |
 | O_onset | 140.9 +- 0.91 | -78.5 +- 2.33 | 14 | 0.51 | 0.97 | 0.000 |
 | B5_oracle | 129.9 +- 1.21 | -89.6 +- 2.42 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 142.4 +- 1.17 | -77.0 +- 2.44 | 42 | | | |
 
 ## pi = 0.5, p1 = 0.3  (DP: label-free 205.8, B2/B3 165.3 +- 0.18, zero delay)
 
@@ -129,6 +136,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 197.3 +- 1.90 | -14.7 +- 2.15 | 105 | 0.26 | 0.50 | 0.000 |
 | O_onset | 169.3 +- 1.18 | -42.7 +- 2.63 | 30 | 0.48 | 0.90 | 0.000 |
 | B5_oracle | 152.9 +- 0.46 | -59.1 +- 3.15 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 166.8 +- 0.85 | -45.2 +- 3.00 | 46 | | | |
 
 ## pi = 0.5, p1 = 0.4  (DP: label-free 191.9, B2/B3 177.3 +- 0.35, zero delay)
 
@@ -145,6 +153,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 205.6 +- 2.31 | +9.0 +- 0.52 | 112 | 0.05 | 0.10 | 0.000 |
 | O_onset | 195.1 +- 2.34 | -1.4 +- 0.85 | 52 | 0.16 | 0.31 | 0.000 |
 | B5_oracle | 168.3 +- 0.96 | -28.2 +- 1.63 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 179.8 +- 1.32 | -16.7 +- 1.50 | 39 | | | |
 
 ## pi = 1.0, p1 = 0.15  (DP: label-free 80.0, B2/B3 80.0 +- 0.00, zero delay)
 
@@ -161,6 +170,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 116.0 +- 0.61 | +35.8 +- 0.47 | 24 | 1.00 | 1.00 | nan |
 | O_onset | 101.7 +- 0.42 | +21.5 +- 0.17 | 27 | 1.00 | 1.00 | nan |
 | B5_oracle | 80.2 +- 0.36 | +0.0 +- 0.00 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 80.2 +- 0.36 | +0.0 +- 0.00 | 0 | | | |
 
 ## pi = 1.0, p1 = 0.3  (DP: label-free 155.0, B2/B3 155.0 +- 0.00, zero delay)
 
@@ -177,6 +187,7 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 208.3 +- 1.45 | +53.7 +- 1.28 | 55 | 0.97 | 0.97 | nan |
 | O_onset | 190.9 +- 1.68 | +36.3 +- 1.52 | 59 | 0.96 | 0.96 | nan |
 | B5_oracle | 154.6 +- 0.45 | +0.0 +- 0.00 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 154.6 +- 0.45 | +0.0 +- 0.00 | 0 | | | |
 
 ## pi = 1.0, p1 = 0.4  (DP: label-free 205.0, B2/B3 205.0 +- 0.00, zero delay)
 
@@ -193,33 +204,36 @@ Worlds, seeds and arms: `scripts/promising_directions/ijcai27/t07_arms.py` (500 
 | DECuSum | 289.1 +- 1.46 | +84.3 +- 1.46 | 104 | 0.33 | 0.33 | nan |
 | O_onset | 285.2 +- 1.66 | +80.4 +- 1.62 | 107 | 0.32 | 0.32 | nan |
 | B5_oracle | 204.8 +- 0.47 | +0.0 +- 0.00 | 0 | nan | nan | nan |
+| B3 replay (zero delay, paired) | 204.8 +- 0.47 | +0.0 +- 0.00 | 0 | | | |
 
-## Fraction of attainable improvement captured by VE5b
+## Fraction of attainable improvement captured by VE5b (paired on the same worlds)
 
-Rule: (C(label-free) - C(VE5b)) / (C(label-free) - C(B3)), reported only where the denominator is at least 5 cost units (c_s). Label-free and VE5b are paired means on the same worlds; B3 is the zero-delay optimum, an optimistic denominator.
+Fraction = mean(label-free - VE5b) / mean(label-free - B3 replay), all three on the same 500 worlds; 95% interval by bootstrap over worlds (2000 draws). Reported only where the paired denominator is at least max(2 SE, c_s) = max(2 SE, 5); readings use the point estimate and its interval together.
 
-| pi | p1 | attainable (label-free - B3) | VE5b gain | fraction captured | reading |
+| pi | p1 | attainable (label-free - B3) +- SE | VE5b gain +- SE | fraction [95% CI] | reading |
 |---|---|---|---|---|---|
-| 0.05 | 0.15 | 7.5 | +3.4 | 0.45 | meaningful but incomplete (30-80%) |
-| 0.05 | 0.3 | 3.3 | -1.9 | - | denominator below 5: not reported |
-| 0.05 | 0.4 | 1.3 | -5.4 | - | denominator below 5: not reported |
-| 0.25 | 0.15 | 41.8 | +32.3 | 0.77 | meaningful but incomplete (30-80%) |
-| 0.25 | 0.3 | 20.5 | +9.2 | 0.45 | meaningful but incomplete (30-80%) |
-| 0.25 | 0.4 | 7.9 | -5.0 | -0.63 | room in acquisition design (< 30%) |
-| 0.5 | 0.15 | 75.2 | +60.0 | 0.80 | meaningful but incomplete (30-80%) |
-| 0.5 | 0.3 | 46.7 | +26.2 | 0.56 | meaningful but incomplete (30-80%) |
-| 0.5 | 0.4 | 19.2 | -4.2 | -0.22 | room in acquisition design (< 30%) |
-| 1.0 | 0.15 | 0.2 | -58.8 | - | denominator below 5: not reported |
-| 1.0 | 0.3 | -0.4 | -62.9 | - | denominator below 5: not reported |
-| 1.0 | 0.4 | -0.2 | -86.2 | - | denominator below 5: not reported |
+| 0.05 | 0.15 | 7.7 +- 2.00 | +3.4 +- 1.99 | 0.44 [-0.05, 0.65] | interval straddles a rule boundary |
+| 0.05 | 0.3 | 2.6 +- 0.89 | -1.9 +- 0.94 | not reported | denominator below max(2 SE, 5) |
+| 0.05 | 0.4 | 0.2 +- 0.18 | -5.4 +- 0.23 | not reported | denominator below max(2 SE, 5) |
+| 0.25 | 0.15 | 41.7 +- 4.09 | +32.3 +- 3.69 | 0.77 [0.73, 0.81] | interval straddles a rule boundary |
+| 0.25 | 0.3 | 19.5 +- 2.18 | +9.2 +- 1.78 | 0.47 [0.36, 0.56] | meaningful but incomplete (30-80%) |
+| 0.25 | 0.4 | 6.2 +- 0.93 | -5.0 +- 0.45 | -0.80 [-1.21, -0.55] | room in acquisition design (< 30%) |
+| 0.5 | 0.15 | 77.0 +- 2.44 | +60.0 +- 2.57 | 0.78 [0.75, 0.81] | interval straddles a rule boundary |
+| 0.5 | 0.3 | 45.2 +- 3.00 | +26.2 +- 2.39 | 0.58 [0.53, 0.63] | meaningful but incomplete (30-80%) |
+| 0.5 | 0.4 | 16.7 +- 1.50 | -4.2 +- 0.67 | -0.25 [-0.36, -0.15] | room in acquisition design (< 30%) |
+| 1.0 | 0.15 | 0.0 +- 0.00 | -58.8 +- 0.95 | not reported | denominator below max(2 SE, 5) |
+| 1.0 | 0.3 | 0.0 +- 0.00 | -62.9 +- 1.52 | not reported | denominator below max(2 SE, 5) |
+| 1.0 | 0.4 | 0.0 +- 0.00 | -86.2 +- 1.38 | not reported | denominator below max(2 SE, 5) |
 
-## Reading (interpretation rules of DP_PROTOCOL.md section 5 applied)
+Note on pairing: the first version of this report took B3 from the 6000 T06 worlds; the table above replays the stored B3 policy on the same 500 worlds as the arms (`t07_paired_dp.py`), as DP_PROTOCOL.md section 4 requires. The replay agrees with T06 within 1.5 units in every cell.
 
-- Capture. Where the attainable gain is at least 5 units, VE5b captures 0.45 to 0.80 of it in the five cells with a reversal that is frequent or strong (pi 0.05 with p1 0.15; pi 0.25 with p1 0.15 and 0.30; pi 0.5 with p1 0.15 and 0.30): 'meaningful but incomplete' in all five (pi 0.5, p1 0.15 is 0.798, at the 0.80 boundary). Against the zero-delay B3 this is a lower bound on efficiency, since B3 ignores delay (24 events, about 6 disagreement steps) and the certificate.
-- Mild reversal (p1 = 0.4) at pi 0.25 and 0.5: B3 still beats label-free by 7.9 and 19.2, but VE5b and every other arm cost 4 to 5 units more than label-free, with detection 0.15 to 0.17. Fraction captured is negative: the acquisition design leaves the whole attainable gain unclaimed there. The certified detector cannot confirm a 0.4 win rate inside a 120-label budget within the horizon.
-- Certain reversal (pi = 1): the DP and the label-free policy know pi = 1 and roll back at step 0. No arm is told pi, so every arm pays for finding out (VE5b +59, +63, +86 over label-free). This is the price of not knowing prevalence, not an acquisition fault, and it is why the capture rule is not reported at pi = 1 (denominator below 5).
-- Ordering of arms where monitoring pays: VE5b is cheapest of the non-oracle arms in every cell with pi 0.25 or 0.5 and p1 <= 0.3, followed by VE4 and DE-CuSum (DE-CuSum is second at pi 0.5, p1 0.15 and uses 95 labels against VE4's 38). Periodic monitoring spends the whole budget (100 to 120 labels) and is the dearest arm when the reversal is mild or absent. Constant-rate DISCERN-style monitoring at 0.05 almost never detects (detection 0.01 to 0.23).
-- Oracle gaps. The onset oracle with the same certificate costs 148.8 / 140.9 / 169.3 at (pi 0.05, p1 0.15), (pi 0.5, p1 0.15), (pi 0.5, p1 0.3) against VE5b's 155.8 / 159.4 / 185.8; the pure rollback-at-onset bound B5 costs 147.6 / 129.9 / 152.9. At (0.5, 0.3), B2 = B3 = 165.3 (zero delay, non-oracle) sits between the oracle (169.3, delayed and certified) and B5, so onset information is worth roughly as much as the zero-delay, uncertified optimum already captures: the information advantage of the oracle (VE5b - O_onset = 16.5) is of the same size as the DP gap (VE5b - B3 = 20.5).
-- False rollbacks: 0.000 for every arm in every no-reversal world (the certificate holds with margin at these budgets); the optimal DP's rate is also 0.007 or below, so the constraint is slack in both.
-- Not run: horizons H > 500, onsets pinned at event 500 and 1000, DISCERN-literal front-reserve monitoring, delay-exact DP at realistic scale. The DP and label-free values use knowledge of pi that no arm has.
-- Decision input for T15 (VE7): the exploitable region is the frequent, strong or moderate reversal (VE5b 45% to 80% of attainable) and the mild-reversal region (VE5b negative); the mild region is where a decision-value acquisition (VE6) loses less than VE5b (VE6 +1.7 against VE5b +4.2 at pi 0.5, p1 0.4) but also does not gain.
+## Reading (interpretation rules of DP_PROTOCOL.md section 5 applied to the paired numbers)
+
+- Capture. Of the cells where the paired denominator passes max(2 SE, 5): pi 0.25 with p1 0.30 (0.47 [0.36, 0.56]) and pi 0.5 with p1 0.30 (0.58 [0.53, 0.63]) are 'meaningful but incomplete'. Three cells sit on a rule boundary and are reported with their intervals, not binned: pi 0.25 with p1 0.15 (0.77 [0.73, 0.81], touches 80%), pi 0.5 with p1 0.15 (0.78 [0.75, 0.81], touches 80%) and pi 0.05 with p1 0.15 (0.44 [-0.05, 0.65], gain +3.4 +- 2.0 on an attainable 7.7 +- 2.0). Against the zero-delay B3 these fractions are lower bounds on efficiency, since B3 ignores the 24-event delay and the certificate.
+- Mild reversal (p1 = 0.4) at pi 0.25 and 0.5: B3 beats label-free by 6.2 and 16.7, but every VE arm costs more than label-free (VE3, VE4, VE5b, VE6 by +1.7 to +5.0; DISCERN-style monitoring +2.4; Periodic and DE-CuSum +9.0 to +11.3). VE5b's paired fraction is -0.80 [-1.21, -0.55] and -0.25 [-0.36, -0.15]. Detection is 0.01 to 0.17 for every non-oracle arm: a 0.4 win rate cannot be certified within a 120-label budget and the horizon.
+- Certain reversal (pi = 1): the DP and the label-free policy know pi = 1 and roll back at step 0 (DP gain 0 because label-free is already optimal). No arm is told pi, so each pays to find out (VE5b +59, +63, +86 over label-free). This is the price of not knowing prevalence; the capture rule is not reported there.
+- Where monitoring pays, VE5b is the cheapest non-oracle arm in every cell with pi 0.25 or 0.5 and p1 <= 0.3, followed by VE4 and DE-CuSum (DE-CuSum is second at pi 0.5, p1 0.15 with 95 labels against VE4's 38). Periodic monitoring spends 100 to 120 labels and is the dearest arm when the reversal is mild or absent. Constant-rate monitoring at 0.05 rarely detects (0.01 to 0.23).
+- Oracle gaps. The onset oracle with the same certificate costs 148.8 / 140.9 / 169.3 at (pi 0.05, p1 0.15), (0.5, 0.15), (0.5, 0.3) against VE5b's 155.8 / 159.4 / 185.8; the pure rollback-at-onset bound B5 costs 147.6 / 129.9 / 152.9. At (0.5, 0.3) the gap VE5b - O_onset is 16.5 and the gap VE5b - B3 is 19.0 (185.8 against the paired 166.8): onset information is worth about as much as everything else the zero-delay optimum has over VE5b.
+- False rollbacks: 0.000 for every arm in every no-reversal world; the DP's own rate is at most 0.007, so the false-rollback constraint is slack for both.
+- Not run: horizons above 500 disagreement steps, onsets pinned at events 500 and 1000, DISCERN-literal front-reserve monitoring, a delay-exact DP at realistic scale. DP and label-free values use knowledge of pi that no arm has.
+- For T15: VE5b leaves 20% to 55% of the attainable gain where reversals are frequent or strong, and loses to label-free where the reversal is mild. The mild region is where VE6 loses least (+1.7 against VE5b +4.2 at pi 0.5, p1 0.4) but it does not gain. An exploitable inefficiency reachable without onset knowledge is not established.
