@@ -35,4 +35,4 @@ Preregistration committed before any run (T26_PREREGISTRATION.md, commit 67f58c1
 - D: budget-paced floor (post-confirmation): S10 cost -29.1 [-39.2, -19.2] against VE5b, 18.9 below Stop; S01, S03, S04 unchanged (within +-0.2).
 - E: regime-map figure paper/figures/fig_regime.pdf (paper/make_t26_regime.py).
 - Class-count sweep: already in T05_BLOCKWISE.md (b = 1..24); now cited in Section 4.
-Still not done from the review: demote Theorem 1 to a lemma; adaptive-sampling and conformal-martingale related work; DISCERN reference; supplement.
+Decision (user, 2026-12-22): Theorem 1 and the ceiling theorem keep theorem status; the reviewer's demotion suggestion is not applied. Still not done from the review: adaptive-sampling and conformal-martingale related work; DISCERN reference; supplement.
