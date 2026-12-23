@@ -49,7 +49,7 @@ def det(scn, arm):
     return float(np.mean([x["detected"] for x in d]))
 
 # ---- F4 frontier
-fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.1), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.1), sharey=False)
 for ax, (scn, ttl) in zip(axes, (("S03_strong_early", "early onset 500"), ("S04_strong_middle", "onset 1000"), ("S05_strong_late", "late onset 1500"))):
     for a in ("Stop", "DECuSum", "NativeDECuSum", "Periodic", "VE4", "VE5b", "VE6", "O_onset"):
         if a == "Stop": continue
@@ -70,7 +70,7 @@ def eq_rows(ref):
             mm = re.match(r"([+-][\d.]+) \[([+-][\d.]+|\+?nan), ([+-][\d.]+|\+?nan)\]", c[4])
             if mm: out[src] = (float(mm.group(1)), mm.group(2), mm.group(3), int(c[2]))
     return out
-fig, axes = plt.subplots(1, 2, figsize=(3.3, 1.9), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(3.3, 1.9), sharey=False)
 for ax, ref in zip(axes, ("fr80_q05", "P7s_stop")):
     rr = eq_rows(ref); names = [s for s in ("spliced", "usp", "insects", "uci") if s in rr]
     for i, s in enumerate(names):
@@ -78,7 +78,7 @@ for ax, ref in zip(axes, ("fr80_q05", "P7s_stop")):
         ok = nf >= 3
         ax.errorbar(v, i, xerr=[[v - float(lo)], [float(hi) - v]] if ok else None, fmt="o" if ok else "o", mfc="#c0392b" if ok else "white", mec="#c0392b", color="#c0392b", ms=4, lw=0.8)
     ax.axvline(0, color="k", lw=0.5); ax.set_ylim(-0.6, len(names) - 0.4); ax.set_yticks(range(len(names))); ax.set_yticklabels([f"{n} ({rr[n][3]})" for n in names], fontsize=6)
-    ax.set_title(f"vs {'front reserve' if ref == 'fr80_q05' else 'stop'}", fontsize=6.5); ax.tick_params(labelsize=6); ax.set_xlabel("VE5b $-$ ref. (cost)", fontsize=6)
+    ax.set_title("vs front reserve" if ref == "fr80_q05" else "vs stop (end to end)", fontsize=6.5); ax.tick_params(labelsize=6); ax.set_xlabel("VE5b $-$ ref. (cost)", fontsize=6)
 plt.tight_layout(); fig.savefig(OUT / "fig_natural.pdf"); plt.close(fig)
 
 # ---- tables
@@ -111,6 +111,6 @@ for pi, p1 in ((0.05, 0.15), (0.25, 0.15), (0.25, 0.30), (0.25, 0.40), (0.5, 0.1
     lo, hi = np.percentile(bs, [2.5, 97.5]); thr = max(2 * den.std(ddof=1) / np.sqrt(len(ids)), 5.0)
     share = f"{num.mean() / den.mean():.2f} [{lo:.2f}, {hi:.2f}]" if den.mean() >= thr else "n.r."
     t.append(f"{pi} & {p1} & {lf.mean():.1f} & {dp.mean():.1f} & {v5.mean():.1f} & {v4.mean():.1f} & {oo.mean():.1f} & {share}\\\\")
-t.append("\\bottomrule\\end{tabular}}\\caption{Stylised world ($H=500$ disagreements, $B=120$, $c_q=0.10$, $c_s=5$, $q_0=0.3$; 500 paired worlds): expected net cost of the best label-free policy, the zero-delay DP optimum, the delayed arms and the onset-informed certified monitor (oracle column). The last column is VE5b's share of the label-free-to-DP gap with a 95\\% bootstrap interval; n.r.\\ when the gap is below $\\max(2\\,\\mathrm{SE},c_s)$.}\\label{tab:dp}\\end{table}")
+t.append("\\bottomrule\\end{tabular}}\\caption{Stylised world ($H=500$ disagreements, $B=120$, $c_q=0.10$, $c_s=5$, $q_0=0.3$; 500 paired worlds): expected net cost of the best label-free policy, the zero-delay DP optimum, the delayed arms and the onset-informed certified monitor (onset-monitor column; not an optimum). The last column is VE5b's share of the label-free-to-DP gap with a 95\\% bootstrap interval; the cells of the nine-cell grid whose gap is below $\\max(2\\,\\mathrm{SE},c_s)$ are omitted.}\\label{tab:dp}\\end{table}")
 open(Path(__file__).parent / "tables_t18_dp.tex", "w").write("\n".join(t) + "\n")
 print("ok")
