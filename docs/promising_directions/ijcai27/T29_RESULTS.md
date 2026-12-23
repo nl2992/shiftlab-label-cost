@@ -25,3 +25,10 @@ Entries are mean cost saving over Stop (positive = cheaper than Stop) with paire
 Preregistered check at pi = 0.063: delay-24 optimum beats Stop by more than 2 SE: H=700 False, H=850 False.
 Optimal-policy (delay-24) break-even prevalence, Delta 0.27: smallest pi in the sweep with z > 2: H=700 0.1, H=850 0.1.
 Reading: delete that sentence; report the optimal-policy break-even prevalence
+
+## Caveats found by the round 5 review (read from t29_run.py)
+- H counts disagreement steps and T = 4H events, so H = 700 / 850 means 2,800-3,400 events; the audit's measured span (T30-C) is about 730 events, about 180-210 disagreements at rho 0.25. The horizon is therefore about four times the audit's, which favours the optimum (conservative for the conclusion that it gains little).
+- The "DP" arms are the unconstrained optimum (no false-rollback constraint); replay_delay rolls back whenever the policy says so, with no requirement of a released label. The delay-24 optimum equals label-free rollback to within 0.1 in nearly every cell because it is a blind rollback at a fixed step, not a level-alpha monitor.
+- q0 = 0.5 (stable challenger exactly as good as the incumbent) favours blind rollback.
+- z > 2 means more than two standard errors, not two cost units.
+A constrained, released-label, audit-horizon rerun is an open to-do.

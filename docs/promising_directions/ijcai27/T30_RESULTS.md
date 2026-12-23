@@ -2,8 +2,8 @@
 
 ## A. Paired family bootstrap of pi* - prevalence (matched promotion, 11 families, 4000 resamples)
 
-Discarded resamples (no reversal or no stable episode): 3. Resamples with no saving (g <= 0, break-even below any prevalence): 138.
-5th percentile of pi* - prevalence: 0.011; median 0.214; share of resamples with pi* > prevalence: 0.960.
+Discarded resamples (no reversal or no stable episode): 3. Resamples with no saving (g <= 0, e > 0: VE5b never pays; counted as break-even above prevalence): 138.
+5th percentile of pi* - prevalence: 0.028; median 0.231; share of resamples with pi* > prevalence: 0.995.
 Reading (preregistered): the directional claim stays
 
 ## B. Rollback timing on window-stable ForestCoverType and Electricity episodes (VE5b rerun, seeds 10000-10049)
@@ -36,3 +36,8 @@ Reading (preregistered): responses to underperformance; the word 'unnecessary' i
 Episodes 24. Span (onset to the maximum of the cumulative excess): mean 727, median 776 events. Remaining span 1000 - onset: mean 848.
 Proposition 5 threshold at pi 0.063, c_q 0.05, q0 0.5: at the mean measured span 0.211; at the median span 0.204; at the mean remaining span 0.195; observed Delta 0.27.
 Reading (preregistered): the observed strength clears the any-monitor bound at the measured span
+
+## Post hoc additions (round 5 review; descriptive)
+
+- Challenger loss share on disagreements from promotion to rollback: median 0.476 (n 257), share above 0.5: 0.41; median promotion-to-rollback 185 events.
+- Measured disagreement rate of the 24 reversal episodes (window 1000-1999): median 0.253, mean 0.310, range 0.10-1.00; the t01 threshold at the median is 0.209.

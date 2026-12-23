@@ -21,13 +21,13 @@ for _ in range(4000):
     rev = [-diff[k] for k in kk if gt[k]["main"]]; non = [diff[k] for k in kk if not gt[k]["main"]]
     if not rev or not non: drop += 1; continue
     g, e = np.mean(rev), np.mean(non)
-    if g <= 0: out.append(-np.inf if e > 0 else np.nan); continue          # no saving: break-even is below any prevalence
+    if g <= 0: out.append(np.inf if e > 0 else np.nan); continue            # no saving and a positive cost: VE5b never pays, so break-even exceeds any prevalence
     out.append(e / (g + e) - np.mean([gt[k]["main"] for k in kk]))
 out = np.array(out, dtype=float); out = out[~np.isnan(out)]
 fin = out[np.isfinite(out)]
 p5 = np.percentile(out, 5); sh = float((out > 0).mean())
 L += ["## A. Paired family bootstrap of pi* - prevalence (matched promotion, 11 families, 4000 resamples)", "",
-      f"Discarded resamples (no reversal or no stable episode): {drop}. Resamples with no saving (g <= 0, break-even below any prevalence): {int((out == -np.inf).sum())}.",
+      f"Discarded resamples (no reversal or no stable episode): {drop}. Resamples with no saving (g <= 0, e > 0: VE5b never pays; counted as break-even above prevalence): {int((out == np.inf).sum())}.",
       f"5th percentile of pi* - prevalence: {p5:.3f}; median {np.median(out):.3f}; share of resamples with pi* > prevalence: {sh:.3f}.",
       "Reading (preregistered): " + ("the directional claim stays" if p5 > 0 else "the abstract drops the directional claim; the body reports the share above"), ""]
 # B
@@ -59,3 +59,17 @@ L += ["## C. Measured reversal span (main-definition reversal episodes, events 1
       f"Proposition 5 threshold at pi 0.063, c_q 0.05, q0 0.5: at the mean measured span {thr(spans.mean()):.3f}; at the median span {thr(np.median(spans)):.3f}; at the mean remaining span {thr(rem.mean()):.3f}; observed Delta 0.27.",
       "Reading (preregistered): " + ("the observed strength clears the any-monitor bound at the measured span" if 0.27 > thr(spans.mean()) else "the bound is NOT cleared at the measured span")]
 (D_ / "T30_RESULTS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
+
+M = ["", "## Post hoc additions (round 5 review; descriptive)", ""]
+pre, rho = [], []
+for r in prom:
+    z = np.load(P.R / f"{r['stream']}.npz"); a_, b_ = z["l0"][r["episode"]].astype(int), z["l1"][r["episode"]].astype(int)
+    for t in r["rollbacks"]:
+        x, y = a_[r["t_prom"]:t], b_[r["t_prom"]:t]; dis = x != y
+        if dis.sum(): pre.append(float((y > x).sum() / dis.sum()))
+M.append(f"- Challenger loss share on disagreements from promotion to rollback: median {np.median(pre):.3f} (n {len(pre)}), share above 0.5: {np.mean(np.array(pre) > 0.5):.2f}; median promotion-to-rollback {np.median([t - r['t_prom'] for r in prom for t in r['rollbacks']]):.0f} events.")
+for k in gt:
+    if gt[k]["main"]:
+        z = np.load(P.R / f"{k[0]}.npz"); a_, b_ = z["l0"][k[1]][1000:2000].astype(int), z["l1"][k[1]][1000:2000].astype(int); rho.append(float((a_ != b_).mean()))
+M.append(f"- Measured disagreement rate of the 24 reversal episodes (window 1000-1999): median {np.median(rho):.3f}, mean {np.mean(rho):.3f}, range {min(rho):.2f}-{max(rho):.2f}; the t01 threshold at the median is {E.min_delta(0.063, 730, q0=0.5, c_q=0.05, rho=float(np.median(rho))):.3f}.")
+open(D_ / "T30_RESULTS.md", "a").write("\n".join(M) + "\n"); print("\n".join(M))
