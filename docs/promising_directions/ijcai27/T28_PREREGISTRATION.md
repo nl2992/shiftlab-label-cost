@@ -1,0 +1,8 @@
+# T28 preregistration (ARIS round 2), written 2026-12-23 before any T28 run
+
+Question: does the natural-drift break-even survive when the stop baseline uses exactly VE5b's promotion?
+Arm Stop-matched: VE5b's own pre-promotion behaviour and promotion rule (same code, same policy_rng seed as VE5b), then no label requests and no rollback after promotion (acquisition propensity zero, rollback check disabled).
+Episodes and seeds: the 379 episodes of the 11 registered families (D2 Insects seeds 9000-9099, D3 USP seeds 10000-10049, D4 UCI/Beijing/Appliances seeds 11000-11049), the same seeds as the stored VE5b runs; no tuning.
+Checks before analysis: (1) VE5b rerun reproduces the stored cost exactly (assert); (2) promotion indicator and promotion event identical between VE5b and Stop-matched in 100% of runs.
+Analysis: reuse the T13 estimator with Stop-matched in place of P7s_stop: g = mean cost saving per reversal episode, e = mean extra cost per non-reversal episode, pi* = e/(g+e); family bootstrap; equal-family weighting; leave-one-family-out; c_q 0.05, c_s 5 (the prices of the runs).
+Reading fixed now: the sentence "the audited prevalence lies below the break-even" stays in the paper only if the matched pi* point estimate exceeds the registered prevalence 0.063 and it stays above the prevalence in at least 10 of 11 leave-one-family-out folds; otherwise the paper reports the matched reading (including a reversed one) and the end-to-end number is labelled as a mixture of promotion and monitoring. The paper also reports the matched g and e per family where defined (Rialto included).

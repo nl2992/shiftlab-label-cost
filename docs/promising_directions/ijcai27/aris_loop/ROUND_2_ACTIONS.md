@@ -1,0 +1,4 @@
+# Round 2 triage
+Accepted: todo 1 (matched-promotion break-even, T28), 2, 4 if it completes in the round (otherwise the claim is withdrawn from "never" to the observed count), 6, the abstract class-wise sentence, Rialto reporting, 74 vs 77 single headline, duration-based Delta check, notation fixes, file-path removal (paths replaced by "supplement" references; the anonymous export of the repo is T21).
+Rejected: demoting Theorem 2(a) and the detection ceiling to remarks (user decision 2026-12-22: no demotions; the paper already says Theorem 2(a) binds only for acquisition coins correlated with the current event and that the ceiling is an upper bound, not a power calculation). Abstract and contribution wording will say so.
+Deferred: todo 3 (onset-aware condition): it changes the proposition and needs a derivation; considered for round 3 only if the matched break-even does not move the score. Certificate-constrained DP (round 1 deferral) still deferred.
