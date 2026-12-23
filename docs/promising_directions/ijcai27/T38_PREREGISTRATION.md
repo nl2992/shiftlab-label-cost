@@ -1,0 +1,6 @@
+# T38 preregistration (round 8 todo 2): diagnosis of the rollbacks on window-stable ForestCoverType and Electricity episodes, written before any T38 run
+
+Population: the window-stable episodes of usp_ForestCoverType and usp_Electricity used in T30-B, seeds 10000-10049 (T30-B reproduced VE5b; no new seeds are needed because T38 changes only the arm).
+(1) Serial dependence: for each such episode, lag-k autocorrelation (k = 1..24) of the sign d_t = loss(challenger) - loss(incumbent) over disagreement events, within the first 1000 events (before the window), pooled over episodes by the mean of per-episode values.
+(2) Class-wise certificate: rerun the same runs with VE5b_CW (class-wise certificate, delay 24, same constants as VE5b) and record the rollback rate among promoted runs.
+Reading fixed now: if the class-wise rollback rate among promoted runs is at most 0.05 on each dataset AND the mean autocorrelation exceeds 0.1 at some lag <= 24 on that dataset, the paper says the full-past null (or the coin-independence assumption) fails on these streams through serial dependence and the rollbacks carry no level guarantee for that reason. If the class-wise rollbacks persist (rate above 0.05), the paper says they survive the weaker null and the window label, not the monitor, is the likely mismatch. Mixed results are reported as such.
