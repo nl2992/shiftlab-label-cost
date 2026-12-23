@@ -23,7 +23,7 @@ def box(x, w, t, fc):
     ax.add_patch(FancyBboxPatch((x, 1.9), w, 1.3, boxstyle="round,pad=0.04", fc=fc, ec="#333", lw=0.6)); ax.text(x + w / 2, 2.55, t, ha="center", va="center", fontsize=6.2)
 box(0.1, 2.3, "certified\npromotion", "#dfe6e9"); box(3.0, 3.6, "monitoring reserve:\nbuy labels, delay $D$", "#fadbd8"); box(7.2, 2.6, "roll back\n(cost $c_s$)", "#d5f5e3")
 for a, b in ((2.5, 3.0), (6.7, 7.2)): ax.add_patch(FancyArrowPatch((a, 2.55), (b, 2.55), arrowstyle="-|>", mutation_scale=7, lw=0.6))
-ax.text(4.8, 1.2, "e-process $W_t\\geq1/\\alpha$ (level $\\alpha$ for any predictable query rule)", ha="center", fontsize=5.8)
+ax.text(4.8, 1.2, "e-process $W_t\\geq1/\\alpha$ (level $\\alpha$ under the full-past null)", ha="center", fontsize=5.8)
 ax.text(4.8, 0.45, "labels cost $c_q$; budget $B$; economic bound: Sec. 5, DP benchmark: Sec. 7", ha="center", fontsize=5.8)
 fig.savefig(OUT / "fig_schematic.pdf"); plt.close(fig)
 
@@ -36,7 +36,7 @@ for H, c in ((300, "#c0392b"), (1000, "#e67e22"), (3000, "#2980b9")):
     ax.plot(pis, [min(x["label_free"], 1) for x in r], "--", color=c, lw=0.7)
 ax.set_xlabel("reversal prevalence $\\pi$"); ax.set_ylabel("smallest reversal strength $\\Delta=2q_1-1$"); ax.set_xscale("log"); ax.set_ylim(0, 0.6)
 ax.plot([], [], "k--", lw=0.7, label="label-free break-even"); ax.legend(fontsize=5.5, frameon=False, loc="upper right")
-ax.axvspan(0.021, 0.17, color="#f5b7b1", alpha=0.35, lw=0); ax.text(0.06, 0.02, "natural drift\n(T11, 95% CI)", fontsize=5.3, ha="center")
+ax.axvspan(0.021, 0.17, color="#f5b7b1", alpha=0.35, lw=0); ax.text(0.06, 0.02, "natural drift\n(11 families, 95% CI)", fontsize=5.3, ha="center")
 fig.savefig(OUT / "fig_econ.pdf"); plt.close(fig)
 
 # ---- T10 data
@@ -113,6 +113,6 @@ for pi, p1 in ((0.05, 0.15), (0.25, 0.15), (0.25, 0.30), (0.25, 0.40), (0.5, 0.1
     lo, hi = np.percentile(bs, [2.5, 97.5]); thr = max(2 * den.std(ddof=1) / np.sqrt(len(ids)), 5.0)
     share = f"{num.mean() / den.mean():.2f} [{lo:.2f}, {hi:.2f}]" if den.mean() >= thr else "n.r."
     t.append(f"{pi} & {p1} & {lf.mean():.1f} & {dp.mean():.1f} & {v5.mean():.1f} & {v4.mean():.1f} & {oo.mean():.1f} & {share}\\\\")
-t.append("\\bottomrule\\end{tabular}}\\caption{Stylised world ($H=500$ disagreements, $B=120$, $c_q=0.10$, $c_s=5$, $q_0=0.3$; 500 paired worlds): expected net cost of the best label-free policy, the zero-delay DP optimum, the delayed arms and the onset-informed certified monitor (onset-monitor column; not an optimum). The last column is VE5b's share of the label-free-to-DP gap with a 95\\% bootstrap interval; the cells of the nine-cell grid whose gap is below $\\max(2\\,\\mathrm{SE},c_s)$ are omitted.}\\label{tab:dp}\\end{table}")
+t.append("\\bottomrule\\end{tabular}}\\caption{Stylised world ($H=500$ disagreements, $B=120$, $c_q=0.10$, $c_s=5$, $q_0=0.3$; 500 paired worlds): expected net cost of the best label-free policy, the zero-delay DP optimum, the delayed arms and the onset-informed certified monitor (onset-monitor column; not an optimum). The last column is VE5b's share of the label-free-to-DP gap with a 95\\% bootstrap interval; the two cells with $\\pi=0.05$ and $p_1\\in\\{0.3,0.4\\}$, whose gap is below $\\max(2\\,\\mathrm{SE},c_s)$, are omitted.}\\label{tab:dp}\\end{table}")
 open(Path(__file__).parent / "tables_t18_dp.tex", "w").write("\n".join(t) + "\n")
 print("ok")

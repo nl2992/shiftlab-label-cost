@@ -1,0 +1,7 @@
+# T32 preregistration (round 5 M4: tightness of Proposition 5 where its assumption holds), written before any T32 run
+
+Proposition 5 assumes the reversal is in force from the promotion. T27-A compared the bound with the optimum in geometric-onset worlds, where that assumption fails. Here the world is built to satisfy it: with probability pi the reversal holds from the promotion (belief starts at pi and there is no later onset), otherwise the challenger is stable. Same nine cells as T26-B (pi in {0.05, 0.25, 0.5}, p1 in {0.15, 0.30, 0.40}), q0 = 0.3, c_q 0.10, c_s 5, B = 120, H = 500 disagreement steps (2000 events at rho 0.25).
+Optimum: exact backward induction on an 801-point belief grid (the T06 solver with the hazard set to zero and the start belief pi), zero delay and no false-rollback constraint, so it is an optimistic reference for any level-alpha delayed monitor.
+Bound: T26-B's value (t01 best_advantage at H = 2000 events, D = 24, alpha 0.05).
+Metric: ratio = bound / (Stop cost - optimum cost), reported for cells with a saving above 0.5.
+Reading fixed now: if the ratio is at most 2 in at least 6 of the 9 cells the paper states that Proposition 5 is within a factor 2 of the optimum where its assumption holds; otherwise it states the observed range and median and calls it loose there too. Either result is reported next to the T27-A geometric-onset ratios (1.8-3.4, median 2.3).
