@@ -73,12 +73,14 @@ def eq_rows(ref):
 fig, axes = plt.subplots(1, 2, figsize=(3.3, 1.9), sharey=False)
 for ax, ref in zip(axes, ("fr80_q05", "P7s_stop")):
     rr = eq_rows(ref); names = [s for s in ("spliced", "usp", "insects", "uci") if s in rr]
+    if ref == "P7s_stop":
+        mm = json.load(open(D / "T28_FIG.json")); rr = {k: (v[0], f"{v[1]:+.1f}", f"{v[2]:+.1f}", v[3]) for k, v in mm.items()}; names = [s for s in ("usp", "insects", "uci") if s in rr]
     for i, s in enumerate(names):
         v, lo, hi, nf = rr[s]
         ok = nf >= 3
         ax.errorbar(v, i, xerr=[[v - float(lo)], [float(hi) - v]] if ok else None, fmt="o" if ok else "o", mfc="#c0392b" if ok else "white", mec="#c0392b", color="#c0392b", ms=4, lw=0.8)
     ax.axvline(0, color="k", lw=0.5); ax.set_ylim(-0.6, len(names) - 0.4); ax.set_yticks(range(len(names))); ax.set_yticklabels([f"{n} ({rr[n][3]})" for n in names], fontsize=6)
-    ax.set_title("vs front reserve" if ref == "fr80_q05" else "vs stop (end to end)", fontsize=6.5); ax.tick_params(labelsize=6); ax.set_xlabel("VE5b $-$ ref. (cost)", fontsize=6)
+    ax.set_title("vs front reserve" if ref == "fr80_q05" else "vs stop, same promotion", fontsize=6.5); ax.tick_params(labelsize=6); ax.set_xlabel("VE5b $-$ ref. (cost)", fontsize=6)
 plt.tight_layout(); fig.savefig(OUT / "fig_natural.pdf"); plt.close(fig)
 
 # ---- tables

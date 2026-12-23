@@ -65,3 +65,28 @@ ps, nok, folds = matched
 keep = ps > 0.063 and nok >= 10
 L += [f"Reading (preregistered): matched pi* {ps:.3f}; leave-one-out folds with prevalence below pi*: {nok} of 11. The sentence 'prevalence lies below break-even' " + ("stays." if keep else "does NOT stay; report the matched reading.")]
 (D_ / "T28_RESULTS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
+
+# Post hoc diagnostics requested by the round 3 review (descriptive, not registered)
+M = ["", "## Post hoc diagnostics (round 3; descriptive, not preregistered)", ""]
+fl = [x[2] for x in matched[2]]
+M.append(f"- Matched leave-one-family-out pi* range: {min(fl):.2f} to {max(fl):.2f}.")
+revk = [k for k in keys if gt[k]["main"]]; tot = sum(-mdiff[k] for k in revk)
+top = sorted(revk, key=lambda k: -mdiff[k] * -1)[:0]
+sv = sorted(((-mdiff[k], k) for k in revk), reverse=True)
+M.append(f"- Reversal episodes with a positive matched saving: {sum(1 for v, _ in sv if v > 0)} of {len(sv)}; the two largest savings ({sv[0][0]:.1f}, {sv[1][0]:.1f}; {sv[0][1][0]}, {sv[1][1][0]}) are {(sv[0][0] + sv[1][0]) / (len(sv) * np.mean([v for v, _ in sv])) :.0%} of the total saving.")
+rb = collections.defaultdict(lambda: [0, 0])
+for k in keys:
+    if gt[k]["main"]: continue
+    for r in new[(*k, "VE5b")].values():
+        if r["promoted"]: rb[T13.fam(k[0])][0] += 1; rb[T13.fam(k[0])][1] += r["n_rb"] > 0
+M.append("- Share of promoted VE5b runs with a rollback on window-stable episodes, by family: " + "; ".join(f"{f} {v[1] / v[0]:.2f} ({v[0]} runs)" for f, v in sorted(rb.items())) + f"; overall {sum(v[1] for v in rb.values()) / sum(v[0] for v in rb.values()):.3f}.")
+# source-level matched panel for the paper figure
+src = {"usp": [k for k in keys if k[0].startswith("usp")], "insects": [k for k in keys if k[0].startswith("insects")], "uci": [k for k in keys if k[0].startswith("uci")]}
+fig = {}
+for s_, ks in src.items():
+    ff = sorted({T13.fam(k[0]) for k in ks}); vals = [np.mean([mdiff[k] for k in ks if T13.fam(k[0]) == f]) for f in ff]
+    bs = [np.mean(rng.choice(vals, len(vals))) for _ in range(2000)]
+    fig[s_] = [float(np.mean(vals)), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)), len(ff)]
+json.dump(fig, open(D_ / "T28_FIG.json", "w"))
+M.append("- Source-level matched VE5b minus Stop-matched, equal-family mean [family bootstrap] (fig_natural right panel): " + "; ".join(f"{k} {v[0]:+.1f} [{v[1]:+.1f}, {v[2]:+.1f}] ({v[3]} families)" for k, v in fig.items()))
+open(D_ / "T28_RESULTS.md", "a").write("\n".join(M) + "\n"); print("\n".join(M))

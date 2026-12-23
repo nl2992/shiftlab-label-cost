@@ -43,3 +43,10 @@ Checks: 26500 paired runs; VE5b reproduction mismatches 0; promotion differences
 | usp_SensorStream | 8 | 0 | n/a | -5.7 |
 
 Reading (preregistered): matched pi* 0.278; leave-one-out folds with prevalence below pi*: 11 of 11. The sentence 'prevalence lies below break-even' stays.
+
+## Post hoc diagnostics (round 3; descriptive, not preregistered)
+
+- Matched leave-one-family-out pi* range: 0.19 to 0.79.
+- Reversal episodes with a positive matched saving: 8 of 24; the two largest savings (208.0, 77.3; insects_incremental_abrupt_balanced, insects_incremental_abrupt_balanced) are 86% of the total saving.
+- Share of promoted VE5b runs with a rollback on window-stable episodes, by family: beijing 0.04 (5800 runs); insects 0.01 (10200 runs); usp_Airlines 0.00 (100 runs); usp_Electricity 0.30 (350 runs); usp_ForestCoverType 0.43 (350 runs); usp_PokerHand 0.11 (450 runs); usp_Powersupply 0.00 (300 runs); usp_Rialto 0.01 (200 runs); usp_SensorStream 0.00 (250 runs); overall 0.035.
+- Source-level matched VE5b minus Stop-matched, equal-family mean [family bootstrap] (fig_natural right panel): usp +16.0 [+1.6, +35.0] (8 families); insects -0.2 [-0.2, -0.2] (1 families); uci +1.5 [+0.0, +2.9] (2 families)
