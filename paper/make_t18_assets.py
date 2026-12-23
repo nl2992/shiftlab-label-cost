@@ -53,7 +53,7 @@ fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.1), sharey=False)
 for ax, (scn, ttl) in zip(axes, (("S03_strong_early", "early onset 500"), ("S04_strong_middle", "onset 1000"), ("S05_strong_late", "late onset 1500"))):
     for a in ("Stop", "DECuSum", "NativeDECuSum", "Periodic", "VE4", "VE5b", "VE6", "O_onset"):
         if a == "Stop": continue
-        ax.plot(mean(scn, a, "labels"), det(scn, a), "o", color=C[a], ms=4); ax.annotate(a.replace("NativeDECuSum", "Native").replace("DECuSum", "DE-CuSum"), (mean(scn, a, "labels"), det(scn, a)), fontsize=5, xytext=(2, 2), textcoords="offset points")
+        ax.plot(mean(scn, a, "labels"), det(scn, a), "o", color=C[a], ms=4); ax.annotate(a.replace("NativeDECuSum", "Native (no guarantee)").replace("DECuSum", "DE-CuSum"), (mean(scn, a, "labels"), det(scn, a)), fontsize=5, xytext=(2, 2), textcoords="offset points")
     ax.set_title(ttl, fontsize=7); ax.set_xlabel("labels used")
 axes[0].set_ylabel("detection (promoted reversal worlds)")
 plt.tight_layout(); fig.savefig(OUT / "fig_frontier.pdf"); plt.close(fig)
@@ -104,7 +104,7 @@ PAIR = {(r["pi"], r["p1"]): np.array(r["cost"]) for r in json.load(open(D / "T07
 byc = defaultdict(dict)
 for r in rows: byc[(r["pi"], r["p1"], r["arm"])][r["i"]] = r["cost"]
 rng = np.random.default_rng(0)
-t = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{2.5pt}\\resizebox{\\columnwidth}{!}{\\begin{tabular}{llrrrrrl}\\toprule", "$\\pi$ & $p_1$ & label-free & DP & VE5b & VE4 & oracle & VE5b share of gain\\\\\\midrule"]
+t = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{2.5pt}\\resizebox{\\columnwidth}{!}{\\begin{tabular}{llrrrrrl}\\toprule", "$\\pi$ & $p_1$ & label-free & DP & VE5b & VE4 & onset monitor & VE5b share of gain\\\\\\midrule"]
 for pi, p1 in ((0.05, 0.15), (0.25, 0.15), (0.25, 0.30), (0.25, 0.40), (0.5, 0.15), (0.5, 0.30), (0.5, 0.40)):
     ids = sorted(byc[(pi, p1, "labelfree")]); lf = np.array([byc[(pi, p1, "labelfree")][i] for i in ids]); v5 = np.array([byc[(pi, p1, "VE5b")][i] for i in ids]); v4 = np.array([byc[(pi, p1, "VE4")][i] for i in ids]); oo = np.array([byc[(pi, p1, "O_onset")][i] for i in ids]); dp = PAIR[(pi, p1)][ids]
     num, den = lf - v5, lf - dp; bs = []
