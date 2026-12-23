@@ -1,0 +1,5 @@
+# T36 preregistration (round 7 todo 2): tightness where Proposition 5 binds, written before any T36 run
+
+Cells: q0 = 0.5, c_q 0.05, c_s 5, rho 0.25, pi = 0.05, H in {1000, 3000} events (250 and 750 steps), delay 24 events = 6 steps (fixed-step approximation, declared), B = 100. Threshold Delta*(H) = t01 min_delta(0.05, H, q0 = 0.5, c_q = 0.05). Reversal strength Delta = m * Delta*(H) for m in {1.0, 1.25, 1.5, 2, 3} (q1 = (1+Delta)/2); the reversal holds from the promotion.
+Policy: T33 construction on a 401-point grid with mu in {0,1,2,4,8,16,32,64,128}, smallest mu with false-rollback frequency at most 0.05 on 4000 selection worlds (seeds 172000+); savings over Stop on 4000 report worlds (seeds 173000+), with SE.
+Reading fixed now: the thresholds are called near-tight only if, for each H, the smallest multiplier m at which the saving exceeds 2 SE is at most 1.5. Otherwise the paper reports the smallest m found and calls the threshold loose by that factor for feasible monitors; the policy is a feasible bracket only (it knows the model), so a larger m does not bound the optimum.
