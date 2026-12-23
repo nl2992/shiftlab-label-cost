@@ -36,3 +36,5 @@ Preregistration committed before any run (T26_PREREGISTRATION.md, commit 67f58c1
 - E: regime-map figure paper/figures/fig_regime.pdf (paper/make_t26_regime.py).
 - Class-count sweep: already in T05_BLOCKWISE.md (b = 1..24); now cited in Section 4.
 Decision (user, 2026-12-22): Theorem 1 and the ceiling theorem keep theorem status; the reviewer's demotion suggestion is not applied. Still not done from the review: adaptive-sampling and conformal-martingale related work; DISCERN reference; supplement.
+
+Related work added 2026-12-22 (three references verified by search before adding: Volkhonskiy et al. COPA 2017 PMLR 60; Zrnic and Candes ICML 2024 PMLR 235; Waudby-Smith and Ramdas JRSSB 2024, doi 10.1093/jrsssb/qkad009; volume and pages of the last not checked). Remaining from the review: supplement for the assumptions.
