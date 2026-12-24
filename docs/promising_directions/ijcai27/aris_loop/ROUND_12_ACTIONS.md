@@ -1,0 +1,3 @@
+# Round 12 actions
+Done (text): abstract scoped to 'when the reversal starts at the promotion (not under geometric onset)' and 'moderate or strong' added; Section 5 rewritten (achievability measured only from the promotion; T44 preregistered wording; T45 range -0.07 to 0.43; benchmark approximate and below the Section 7 stale-belief program; bound for reversal at the promotion; abstract revision after the missed 0.8 declared).
+Not done (open): todo 1 (VE5b and the T26-A DP in the T45 simulator, which tests whether the T45 benchmark is too weak and could give the positive achievability result), todo 5 (false rollbacks before onset in reversing worlds), Section 3 onset convention, audit reframing, figures.
