@@ -95,7 +95,7 @@ for s, nm in scn_rows:
     cells = [("\\textbf{%.0f}" % cs[a]) if (cs[a] == best and a not in ("O_onset", "NativeDECuSum")) else "%.0f" % cs[a] for a in arms_main]
     fr = float(np.mean([x["unnecessary_rb"] > 0 for x in by[(s, "NativeDECuSum")].values()]))
     t.append(nm + " & " + " & ".join(cells) + f" & {fr:.2f}\\\\")
-t.append("\\bottomrule\\end{tabular}}\\caption{Frozen confirmation (seeds 147000--147499, 500 worlds per cell, fixed promotion): mean net cost. Bold: cheapest of the level-$\\alpha$ arms shown (oracle and native detector excluded). The last column is the share of worlds in which the native detector rolls back at an event without a reversal (after a recovery included); every level-$\\alpha$ arm has 0.00 in the stable world.}\\label{tab:final}\\end{table}")
+t.append("\\bottomrule\\end{tabular}}\\caption{Frozen confirmation (seeds 147000--147499, 500 worlds per cell, fixed promotion): mean net cost. Bold: cheapest of the level-$\\alpha$ arms shown (oracle and native detector excluded); oracle: the onset-informed certified monitor. The last column is the share of worlds in which the native detector rolls back at an event without a reversal (after a recovery included); every level-$\\alpha$ arm has 0.00 in the stable world.}\\label{tab:final}\\end{table}")
 open(Path(__file__).parent / "tables_t18_final.tex", "w").write("\n".join(t) + "\n")
 
 # DP table (T07 paired)
