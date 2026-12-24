@@ -33,3 +33,6 @@ Selected on dev: burst m = 120, bet = mix (min ratio 0.75).
 
 Four frequent cells saving / S_lo: 0.91, 0.74, 0.95, 0.84; max false-rollback frequency 0.001.
 Reading (preregistered): ratios reported; abstract keeps its current achievability wording
+
+## Addendum (round 11)
+Declared deviation: the preregistration said the abstract would keep its achievability wording if the 0.8 reading failed. After the T43 run I replaced that clause by the T43 ratios; after the round-11 review the clause was rewritten again to state the scope (reversal from the promotion; the selected policy labels the first B disagreements and then stops, m = B, the largest burst of the grid). T44 (T44_RESULTS.md) measures the family in geometric-onset worlds: no policy is onset-robust.
