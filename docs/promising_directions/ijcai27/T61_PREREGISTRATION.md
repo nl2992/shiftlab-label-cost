@@ -1,0 +1,4 @@
+# T61 preregistration (V2 item 6.4): sensitivity of VE5b to its one reversal-strength parameter, written before the run
+
+VE5b's ramp trigger uses a reference reversal strength p1_ref = 0.30 (frozen). Parameter uncertainty is studied by running the same code with p1_ref in {0.15, 0.20, 0.40, 0.50} against the frozen 0.30, in four worlds (immediate; T 2000; q0 0.3; delay 24; budget 200; c_q 0.05; c_s 5; alpha 0.05): (pi, true p1) in {(0.5, 0.15), (0.5, 0.35), (0.1, 0.15), (0.1, 0.35)}.
+800 paired worlds per cell, seeds 1900000 + 1000 k + i. Reported: paired saving versus Stop, difference from the frozen VE5b with paired bootstrap interval, false rollback in the non-reversed worlds, detection, labels. Adaptive reservation is not implemented: the reserve ablation of T57 (0 and 100 within noise) is the only evidence reported for it, and it is stated as not studied. No frozen constant is changed.

@@ -182,6 +182,7 @@ def build_arm(arm: str, spec: Spec, rng, mu0: float, native_h: float | None = No
         elif kind.startswith("floor_"): kw["floor"] = float(kind.split("_")[1]); ab = ""
         elif kind == "reserve_0": kw["reserve"] = 0; ab = ""
         elif kind == "reserve_100": kw["reserve"] = 100; ab = ""
+        elif kind.startswith("pref_"): kw["p1_ref"] = float(kind.split("_")[1]); ab = ""
         elif kind == "hmin_0": kw["h_min"] = 0; ab = ""
         elif kind == "hmin_400": kw["h_min"] = 400; ab = ""
         p = _Ablated(T, B, A, rng=rng, ablate=ab, **kw)
