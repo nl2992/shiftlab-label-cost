@@ -46,4 +46,14 @@ With free labels, no false rollback and perfect detection, Proposition~5 reduces
 
 \section{Natural drift: more families and a temporal hold-out}
 Four further UCI families (Metro interstate traffic 492, Tetouan power 849, steel industry 851, bike sharing 275; protocol, hashes and target rules in \texttt{T51\_PROTOCOL.md}, fixed before any loss was computed) add 44 episodes. With the registered 11 families (15 in all) the matched break-even exceeds prevalence in 15 of 15 leave-one-family-out folds (main definition, episode weighting: break-even 0.283, prevalence 0.066), and the 5th percentile of the family-bootstrap difference is 0.036. On the new families alone prevalence is 0.091 against a break-even of 0.303. In a temporal split within each family (earlier half development, later half hold-out) prevalence is 0.069 and 0.064; the break-even is not stable across halves (0.487 on the earlier half, 0.189 on the later, because the mean gain on reversal episodes rises from 6.0 to 20.4), so the margin on the hold-out is smaller than on the pooled data but still positive; one family of 15 has hold-out prevalence above the frozen threshold.
+\section{Assumptions and limitations}
+\begin{center}\small\begin{tabular}{p{0.28\linewidth}p{0.30\linewidth}p{0.34\linewidth}}\toprule
+result & assumption it needs & what happens without it\\\midrule
+Theorem~1 (validity) & full-past null; predictable bets in $[0,\tfrac12]$; query coin independent on a disagreement & level not claimed; hidden regimes under only a marginal null give false rollback up to 0.29 (VE5b) and 0.90 (native) in the worst cells\\
+Theorem~2 (delay) & constant delay, or in-order release (Prop.~\ref{th:fifo}) & out-of-order, label-dependent release: crossing 0.109 against 0.05\\
+Class-wise certificate & weak null; budget of order $D\log(D/\alpha)/G$ & no power when the budget is below that order (0.00 at $D=24$, $B=120$)\\
+Theorem~3 (ceiling), Theorem~4 (label bound) & bets capped at $\lambda_{\max}$; i.i.d.\ labels under both hypotheses & bound not applicable; VE5b uses about 6 times the bound\\
+Proposition~5 (necessary condition) & common non-label law in both worlds; geometric or immediate onset; fixed prices & necessary only; boundary elasticities in the supplement\\
+Proposition~6 (burst policy) & reversal at the promotion; certificate with bets up to 0.9 & vacuous or negative in mild cells\\
+Natural-drift audit & promotion by VE5b; loss caches; episodes of 2000 events & 15 families with matched runs; break-even above prevalence, but not stable across a temporal split\\\bottomrule\end{tabular}\end{center}
 \end{document}

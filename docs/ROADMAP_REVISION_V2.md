@@ -50,7 +50,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [ ] 7.1 Reorganise around the three research questions
 - [~] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
 - [ ] 7.3 Rewrite abstract, introduction, conclusion
-- [ ] 7.4 Assumptions and limitations tables
+- [x] 7.4 Assumptions and limitations tables -- supplement section (body has no space)
 - [ ] 7.5 Claim-by-claim consistency and reproducibility audit
 
 ## Loop log
