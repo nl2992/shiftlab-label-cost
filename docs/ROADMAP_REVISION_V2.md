@@ -29,7 +29,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 ## Phase 4: real-data validation
 - [x] 4.1 Audit of the current 14-family protocol -- docs/V2_NATURAL_AUDIT_PROTOCOL.md: steps 1,3,5,8 met; 2 not met; 4,6,7 partly
 - [x] 4.2 Promotion-matched episodes -- T50 kinds of underperformance done (17 persistent, 7 temporary, 66 fluctuation of 379; persistent episodes save 23.5 on average, temporary and fluctuation episodes cost 9.6 and 5.0); still open: prevalence restricted to promoted episodes, time-resolved plots
-- [~] 4.3 More independent source families (target 20) -- T51: four new UCI families (traffic, city power, steel plant, bike share; 44 episodes), 15 families with the registered 11; matched break-even above prevalence in 15 of 15 leave-one-out folds, 5th percentile of the family-bootstrap difference 0.036; new families alone: prevalence 0.091, pi* 0.303; T14 families still lack matched runs and 5 more families would be needed for 20
+- [~] 4.3 More independent source families (target 20) -- T51: four new UCI families (traffic, city power, steel plant, bike share; 44 episodes), 15 families with the registered 11; matched break-even above prevalence in 15 of 15 leave-one-out folds, 5th percentile of the family-bootstrap difference 0.036; new families alone: prevalence 0.091, pi* 0.303; T14 families still lack matched runs and 5 more families would be needed for 20 -- T62: two more (household power, occupancy), 17 matched families; margin holds in 17 of 17 folds, bootstrap 5th percentile 0.025
 - [x] 4.4 Leave-family-out and influence analysis -- T50: 3586 specifications, break-even above prevalence in 99.0 percent; without Electricity and ForestCoverType under family weighting it fails in 9 of 18 main-definition specifications
 - [x] 4.5 Temporally held-out evaluation
 
@@ -72,3 +72,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 15: T60 promoted-episode prevalence (4.2); rollback-event time resolution not available from stored runs.
 - Iteration 16: remaining items are blocked or optional: 7.1/7.3 (body has no spare page; owner declined restructuring around one claim; wording of body claims already matches results), 6.4 (optional stretch), 4.3 reached 15 matched families of the 20 targeted (more families need further downloads and a new protocol). Loop stopped.
 - Iteration 17 (user: continue, all permissions given): T61 sensitivity to p1_ref (6.4 partly).
+- Iteration 18: T62 (4.3): 17 matched families.
