@@ -1,0 +1,7 @@
+# T56 preregistration (V2 item 5.2): dependence-aware validity, written before the run
+
+Theory (docs/V2_THEORY_NOTES.md, Proposition 8, written before the run).
+(i) The certificate is valid whenever the conditional null E[d_s | F_s, A_s] >= 0 holds, where F_s contains every earlier outcome; hidden regimes are allowed as long as the null holds given them. (ii) When it holds only marginally (a hidden regime that makes the challenger worse than the incumbent in some regimes and better in others) the certificate's level is not controlled. (iii) A level-alpha guarantee under such dependence for any single pre-specified bet needs a threshold of the form (1/alpha) times the largest ratio of the wealth under the regime path to the wealth under the marginal null; this is not computable without a model of the regime, so no general construction is claimed.
+Empirical question: how much does a smaller nominal alpha buy under violation? Regimes (stable process, marginal loss 0.3, as T49 Part D2): swing 0.35 with persistence 0.95 and 0.99, and swing 0.25 with persistence 0.99 (the three cells where VE5b's false rollback exceeded 0.02 in D2).
+Arms: VE5b at nominal alpha in {0.05, 0.01, 0.002, 0.0004}. 1000 stable worlds per cell and alpha, seeds 1500000 + 1000 k + i; and 500 reversal worlds (immediate, pi 1, p1 0.15) per alpha for power, seeds 1600000 + i.
+Reported: false-rollback frequency with Wilson interval, power, saving. No target value; the table shows whether the guarantee degrades gracefully or not.
