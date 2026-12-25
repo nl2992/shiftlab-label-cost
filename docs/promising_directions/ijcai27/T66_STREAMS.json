@@ -1,0 +1,73 @@
+{
+ "t66_gas_uci270": {
+  "delay": 24,
+  "rows": 13910,
+  "episodes": 5,
+  "starts": [
+   3000,
+   5000,
+   7000,
+   9000,
+   11000
+  ],
+  "eligible_episodes": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "sha256": "1e8a02bd031a8b9c35056ce74f86e3f1c1120aaba72df3d2385766cdd1757b3c",
+  "mean_err_f0": 0.4854,
+  "mean_err_f1": 0.1948,
+  "pos_rate": 0.487275341480949,
+  "disagreement_rate_eligible": 0.4085,
+  "valid": true
+ },
+ "t66_dodgers_uci157": {
+  "delay": 24,
+  "rows": 47497,
+  "episodes": 20,
+  "starts": [
+   3000,
+   5000,
+   7000,
+   9000,
+   11000,
+   13000,
+   15000,
+   17000,
+   19000,
+   23000,
+   25000,
+   27000,
+   29000,
+   31000,
+   33000,
+   35000,
+   37000,
+   41000,
+   43000,
+   45000
+  ],
+  "eligible_episodes": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   18,
+   19
+  ],
+  "sha256": "67a6afcee1a647d43fae95e647a3a322f12d6ee95f943bd3cf33010a4dcac96e",
+  "mean_err_f0": 0.45755,
+  "mean_err_f1": 0.4026,
+  "pos_rate": 0.3457692064761985,
+  "disagreement_rate_eligible": 0.49075,
+  "valid": true
+ }
+}
