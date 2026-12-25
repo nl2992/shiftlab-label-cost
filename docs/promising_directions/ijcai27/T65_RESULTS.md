@@ -12,3 +12,5 @@ Preregistration: T65_PREREGISTRATION.md.
 | multiple | 1.00 | 0 | 0 | 0 | 0 of 52 |
 | markov | 9.99 | 21 | 0 | 51 | 51 of 104 |
 | bursty | 1.00 | 0 | 0 | 7 | 7 of 52 |
+
+Note: under Markov onset the simulated reversal-world probability exceeds 0.95 in 103 of 128 cells (median ratio to the nominal pi 9.99), so the zero exceedances there are a weak check of Proposition 5'.
