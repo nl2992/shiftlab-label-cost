@@ -7,10 +7,10 @@ Framing rule carried from earlier feedback: a negative result is reported and ex
 Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Phase 1: research positioning
-- [ ] 1.1 Rewrite the central question and three pillars (validity, feasibility, planning)
-- [ ] 1.2 Theorem / assumption / contribution map (docs/V2_POSITIONING.md)
-- [ ] 1.3 Audit every claim in the abstract and introduction
-- [ ] 1.4 Define the primary empirical claims the paper must establish
+- [x] 1.1 Rewrite the central question and three pillars (validity, feasibility, planning)
+- [x] 1.2 Theorem / assumption / contribution map (docs/V2_POSITIONING.md)
+- [x] 1.3 Audit every claim in the abstract and introduction
+- [x] 1.4 Define the primary empirical claims the paper must establish
 
 ## Phase 2: experimental infrastructure
 - [ ] 2.1 Unified synthetic benchmark runner
@@ -54,3 +54,5 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [ ] 7.5 Claim-by-claim consistency and reproducibility audit
 
 ## Loop log
+
+- Iteration 1: tracker created; Phase 1 documents written in docs/V2_POSITIONING.md (items 1.1 to 1.4; paper text deliberately unchanged until experiments finish, per the roadmap).
