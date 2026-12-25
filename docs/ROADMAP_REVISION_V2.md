@@ -20,11 +20,11 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [x] 2.5 Paired statistical uncertainty estimates
 
 ## Phase 3: core experiments
-- [ ] 3.1 Prevalence x strength x delay benchmark
-- [ ] 3.2 Alternative onset and recovery processes
-- [ ] 3.3 Dependence stress tests (fixed marginals, vary temporal dependence)
-- [ ] 3.4 Matched-false-rollback baseline comparisons
-- [ ] 3.5 Economic feasibility map and validity-cost plots
+- [x] 3.1 Prevalence x strength x delay benchmark -- T48 Part A: 128-cell Sobol design, zero violations of Proposition 5 (9 cells with bound <= 0, none pays); VE5b pays in 60 of 119 bound-positive cells, harmful in 32, concentrated where the bound is below 5
+- [x] 3.2 Alternative onset and recovery processes -- T49 Part C: ten processes; monitoring (VE5b and native) loses on temporary, multiple, bursty and late reversals, even the onset oracle loses on temporary and multiple
+- [x] 3.3 Dependence stress tests (fixed marginals, vary temporal dependence) -- T49 Parts D and D2: certified arm keeps level while regimes stay below one half; fails when regimes exceed one half with persistence (0.054 at swing 0.35 persistence 0.95, 0.314 at 0.99); native detector fails earlier
+- [x] 3.4 Matched-false-rollback baseline comparisons -- T48 Part B: 24 cells x 4 alphas; median price of validity within 0.5 cost units of zero, IQR roughly -3 to +10, native saves more in 9 to 14 of 24 cells; VE5b realised false rollback 0
+- [~] 3.5 Economic feasibility map and validity-cost plots -- data in T48_cells.json; the plots are made in item 7.2
 
 ## Phase 4: real-data validation
 - [ ] 4.1 Audit of the current 14-family protocol
@@ -57,3 +57,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 - Iteration 1: tracker created; Phase 1 documents written in docs/V2_POSITIONING.md (items 1.1 to 1.4; paper text deliberately unchanged until experiments finish, per the roadmap).
 - Iteration 2: Phase 2 infrastructure built and unit tested (tests/promising_directions/test_bench_core.py, 6 tests). Smoke run reproduces the known pattern (VE5b saves 74 at pi 0.5, p1 0.15; uncalibrated native h=3 rolls back falsely in 38 percent of stable worlds, so calibration is required). Phase 3 experiments each need a preregistration first.
+- Iteration 3: T48 and T49 preregistered, run and reported (T48_RESULTS.md, T49_RESULTS.md, T49B_RESULTS.md). Items 3.1 to 3.4 done, 3.5 data ready.
