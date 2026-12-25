@@ -31,7 +31,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [~] 4.2 Promotion-matched episodes -- T50 kinds of underperformance done (17 persistent, 7 temporary, 66 fluctuation of 379; persistent episodes save 23.5 on average, temporary and fluctuation episodes cost 9.6 and 5.0); still open: prevalence restricted to promoted episodes, time-resolved plots
 - [~] 4.3 More independent source families (target 20) -- T51: four new UCI families (traffic, city power, steel plant, bike share; 44 episodes), 15 families with the registered 11; matched break-even above prevalence in 15 of 15 leave-one-out folds, 5th percentile of the family-bootstrap difference 0.036; new families alone: prevalence 0.091, pi* 0.303; T14 families still lack matched runs and 5 more families would be needed for 20
 - [x] 4.4 Leave-family-out and influence analysis -- T50: 3586 specifications, break-even above prevalence in 99.0 percent; without Electricity and ForestCoverType under family weighting it fails in 9 of 18 main-definition specifications
-- [ ] 4.5 Temporally held-out evaluation
+- [x] 4.5 Temporally held-out evaluation
 
 ## Phase 5: theory
 - [x] 5.1 Variable and out-of-order feedback -- T55 + Proposition 7 (docs/V2_THEORY_NOTES.md): level alpha under any FIFO release; fails without FIFO if delays depend on labels (0.109 vs 0.05); paper text still to be written in 7.3 (validity construction or precise limitation)
@@ -65,3 +65,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 8: T56 (dependence, 5.2) done; Phase 5 theory items all done. Pushed through T55 (remote tip updated). Next: Phase 6 (6.1 delayed DP, 6.2 ablations and optimality-gap table, 6.3, 6.4), then 4.2/4.5, then Phase 7.
 - Iteration 9: T57 ablations (2.4, part of 6.2) done.
 - Iteration 10: T58 (6.1 to 6.3). Remaining: 6.4 (stretch), 4.2/4.3/4.5, Phase 7.
+- Iteration 11: T59 temporal hold-out (4.5): prevalence 0.064 vs frozen pi* 0.487 and own pi* 0.189; g unstable across halves.
