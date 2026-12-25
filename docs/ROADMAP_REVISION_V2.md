@@ -29,7 +29,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 ## Phase 4: real-data validation
 - [x] 4.1 Audit of the current 14-family protocol -- docs/V2_NATURAL_AUDIT_PROTOCOL.md: steps 1,3,5,8 met; 2 not met; 4,6,7 partly
 - [~] 4.2 Promotion-matched episodes -- T50 kinds of underperformance done (17 persistent, 7 temporary, 66 fluctuation of 379; persistent episodes save 23.5 on average, temporary and fluctuation episodes cost 9.6 and 5.0); still open: prevalence restricted to promoted episodes, time-resolved plots
-- [ ] 4.3 More independent source families (target 20)
+- [~] 4.3 More independent source families (target 20) -- T51: four new UCI families (traffic, city power, steel plant, bike share; 44 episodes), 15 families with the registered 11; matched break-even above prevalence in 15 of 15 leave-one-out folds, 5th percentile of the family-bootstrap difference 0.036; new families alone: prevalence 0.091, pi* 0.303; T14 families still lack matched runs and 5 more families would be needed for 20
 - [x] 4.4 Leave-family-out and influence analysis -- T50: 3586 specifications, break-even above prevalence in 99.0 percent; without Electricity and ForestCoverType under family weighting it fails in 9 of 18 main-definition specifications
 - [ ] 4.5 Temporally held-out evaluation
 
@@ -59,3 +59,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 2: Phase 2 infrastructure built and unit tested (tests/promising_directions/test_bench_core.py, 6 tests). Smoke run reproduces the known pattern (VE5b saves 74 at pi 0.5, p1 0.15; uncalibrated native h=3 rolls back falsely in 38 percent of stable worlds, so calibration is required). Phase 3 experiments each need a preregistration first.
 - Iteration 3: T48 and T49 preregistered, run and reported (T48_RESULTS.md, T49_RESULTS.md, T49B_RESULTS.md). Items 3.1 to 3.4 done, 3.5 data ready.
 - Iteration 4: T50 preregistered and run (T50_RESULTS.md); protocol audit written. Items 4.1, 4.4 done, 4.2 partly. 4.3 (more families) and 4.5 (held-out) need new data.
+- Iteration 5: T51 protocol written before any loss, four families downloaded (sha256 in the protocol), built, run and analysed (T51_RESULTS.md). 4.3 partly done. Next: Phase 5 theory items and 4.5 temporal split.
