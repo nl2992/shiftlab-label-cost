@@ -35,7 +35,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Phase 5: theory
 - [x] 5.1 Variable and out-of-order feedback -- T55 + Proposition 7 (docs/V2_THEORY_NOTES.md): level alpha under any FIFO release; fails without FIFO if delays depend on labels (0.109 vs 0.05); paper text still to be written in 7.3 (validity construction or precise limitation)
-- [ ] 5.2 Dependence-aware validity (finite memory, Markov, blockwise)
+- [x] 5.2 Dependence-aware validity (finite memory, Markov, blockwise) -- Proposition 8 notes + T56: valid under conditional null; without it a smaller nominal alpha buys back level (0.287 to 0.047 at alpha 5e-2 to 4e-4 in the worst cell) at no measured power cost; no general blockwise construction claimed
 - [x] 5.3 Stronger class-wise construction (overlapping blocks, delay-adaptive) -- T54: no better construction found (cap 0.9 gains a few points where the budget is tight); the characterisation is a budget requirement B* = D log(D/alpha)/G, 1.5 to 2 times conservative; power at D 24 is 0.92 at budget 400
 - [x] 5.4 Simplified and plotted economic necessary condition -- T53: closed forms in four special cases (verified numerically), elasticities (horizon, prevalence, excess loss about -0.6; switch cost 0.39; label price 0.20; delay and alpha near zero); plots in 7.2
 - [x] 5.5 Label lower bound against VE5b efficiency -- T52: VE5b buys 5.8 to 6.3 times the Wald bound at strong reversals, 9.1 at p1 0.35 and 17.3 at p1 0.40; native detector 2.2 to 3.8 times
@@ -62,3 +62,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 5: T51 protocol written before any loss, four families downloaded (sha256 in the protocol), built, run and analysed (T51_RESULTS.md). 4.3 partly done. Next: Phase 5 theory items and 4.5 temporal split.
 - Iteration 6: T52 (label efficiency, item 5.5) and T53 (necessary-condition special cases and sensitivities, item 5.4) done.
 - Iteration 7: T54 (class-wise, 5.3) and T55 / Proposition 7 (variable delay, 5.1) done. Next: 5.2 dependence-aware validity, Phase 6, Phase 4 remainder, Phase 7.
+- Iteration 8: T56 (dependence, 5.2) done; Phase 5 theory items all done. Pushed through T55 (remote tip updated). Next: Phase 6 (6.1 delayed DP, 6.2 ablations and optimality-gap table, 6.3, 6.4), then 4.2/4.5, then Phase 7.
