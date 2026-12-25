@@ -70,6 +70,21 @@ Four further UCI families (Metro interstate traffic 492, Tetouan power 849, stee
 \paragraph{Price pairs.} Across the 23 of 25 price pairs where it is defined the matched break-even $\pi^\ast$ runs from 0.16 to 0.95.
 \paragraph{Relabelling.} Relabelling every episode over its own post-promotion span (median promotion to episode end, same thresholds; the 14 changed labels all go from reversal to stable, a stricter definition) gives prevalence 0.026 against break-even 0.15 (5th percentile $+0.02$), and without the two datasets 0.022 against 0.066 ($-0.001$). Under both labellings the interval-qualified ordering depends on those two datasets.
 \paragraph{Looseness.} At $q_0=\tfrac12$, $\pi=0.05$ and $B=200$, a feasible penalised policy (false-rollback frequency at most 0.05 on selection and report seeds) saves less than the bound by a factor of 1.76, 1.44 and 1.18 at 1.5, 2 and 3 times the threshold for $H=1000$ events, so the thresholds are loose by about that factor for feasible monitors (supplement). 
+\section{Proposition 9: the timing-aware bound}
+\begin{proposition}\label{th:timing}
+Under the assumptions of Proposition~\ref{th:econ2}, let the reversal world draw a path $R$ (onset, duration, strength, repetition) from a law $\Lambda$, which is an input like $\pi$. Let $e_R(s)$ be the expected excess loss of keeping the challenger at event $s$ given $R$, and $M(R)=\max\{0,\max_{t\ge D}\sum_{s>t}e_R(s)\}$. For a label-driven monitor with false-rollback probability $a\le\alpha$ that makes one irrevocable rollback and rolls back with probability $P$ in a reversal world, the net benefit over stop-at-verdict is at most
+\[\pi\,\bar M_P-(1-\pi)\,a\,c_s-c_q[\ldots],\qquad \bar M_P=\sup_{0\le p\le1,\ \mathbb E_\Lambda p=P}\mathbb E_\Lambda[(M(R)-c_s)\,p(R)],\]
+with the bracket of Proposition~5, and $\bar M_P$ is $P$ times the mean of $M-c_s$ over its top-$P$ quantile. It equals the bound of Proposition~5 when $M\equiv g(H-D)$ and never exceeds it.
+\end{proposition}
+\begin{proof}
+Fix $R$. A rollback at event $t\ge D$ avoids at most $\sum_{s>t}e_R(s)\le M(R)$ of expected excess loss, since future losses are conditionally independent of the monitor's actions given $R$ and the served model, and it costs $c_s$. If $p(R)$ is the probability that the monitor ever rolls back given $R$, its gross benefit in world $R$ is at most $(M(R)-c_s)p(R)$, and $\mathbb E_\Lambda p=P$; the supremum over such $p$ is the top-quantile mean (bathtub principle). False rollbacks cost at least $c_s$ each, and the spend bracket is the one of Proposition~\ref{th:econ2}, which does not depend on timing. \end{proof}
+\emph{Check (T67).} Fresh seeds, nine onset processes, 128 configurations each, 300 worlds, VE5b: no interval above the timing-aware bound in any process; pooled area 0.953 against 0.856 for $V^\ast$ (0.953 for the timing-aware first term alone, so the spend term's role is exclusion, not ranking); by process 0.947 (immediate), 0.935, 0.945, 0.934, 0.915, 0.983 (Markov, against 0.886), 0.971 (bursty, against 0.949); no payer among the 195 configurations with a non-positive bound (77 for $V^\ast$); bands $\le0$, $(0,5]$, $(5,20]$, $(20,80]$, $>80$: 195, 506, 204, 151 and 96 configurations with 0, 12, 62, 105 and 92 paying and 195, 445, 107, 23 and 4 harmful. With the onset law misestimated as uniform, the areas for late, bursty and geometric fall from 0.934, 0.971, 0.935 to 0.929, 0.952, 0.929. Against a label-free comparator at immediate onset, blind rollback pays in 22 of the 49 configurations above 20 and VE5b's point saving is higher in 38.
+
+\paragraph{Policy shape and constraint (moved from the body).} In the three cells examined the optimal policy rolls back above a belief threshold near 0.98 early (about 0.9 near the end), buys labels in a band whose lower edge (about 0.03 to 0.05 once budget is not scarce) falls as the budget grows, and otherwise waits (Figure~\ref{fig:dpmap}).
+
+The false-rollback constraint is slack at $q_0=0.3$ (rate at most 0.007). With a stable challenger as good as the incumbent ($q_0=0.5$) blind rollback is optimal at $\pi\ge0.25$, and a 0.05 constraint costs 7.6 to 18.4 units over label-free rollback in the five feasible cells.
+
+
 \section{Screen by onset process and bound band}
 VE5b verdicts (paying / harmful out of the number of configurations) by band of the bound, 128 configurations per process; the immediate row is the registered T48 run (300 worlds per configuration) and the others the T64 runs (120 worlds).
 \begin{center}\small\begin{tabular}{lccccc}\toprule process & $\le0$ & $(0,5]$ & $(5,20]$ & $(20,80]$ & $>80$\\
@@ -93,8 +108,8 @@ result & assumption it needs & what happens without it\\\midrule
 Theorem~1 (validity) & full-past null; predictable bets in $[0,\tfrac12]$; query coin independent on a disagreement & level not claimed; hidden regimes under only a marginal null give false rollback up to 0.29 (VE5b) and 0.90 (native) in the worst cells\\
 Theorem~2 (delay) & constant delay, or in-order release (Prop.~\ref{th:fifo}) & out-of-order, label-dependent release: crossing 0.109 against 0.05\\
 Class-wise certificate & weak null; budget of order $D\log(D/\alpha)/G$ & no power when the budget is below that order (0.00 at $D=24$, $B=120$)\\
-Theorem~3 (ceiling), Theorem~4 (label bound) & bets capped at $\lambda_{\max}$; i.i.d.\ labels under both hypotheses & bound not applicable; VE5b uses about 6 times the bound\\
+Theorem~3 (ceiling), Theorem~4 (label bound) & bets capped at $\lambda_{\max}$; i.i.d.\ labels under both hypotheses & bound not applicable; VE5b uses 6 to 17 times the bound (T52)\\
 Proposition~5 (necessary condition) & common non-label law in both worlds; any reversal timing (Proposition~\ref{th:econ2}); fixed prices & necessary only; boundary elasticities in the supplement\\
 Proposition~6 (burst policy) & reversal at the promotion; certificate with bets up to 0.9 & vacuous or negative in mild cells\\
-Natural-drift audit & promotion by VE5b; loss caches; episodes of 2000 events & 15 families with matched runs; break-even above prevalence, but not stable across a temporal split\\\bottomrule\end{tabular}\end{center}
+Natural-drift audit & promotion by VE5b; loss caches; episodes of 2000 events & 19 families with matched runs; break-even above prevalence, but not stable across a temporal split\\\bottomrule\end{tabular}\end{center}
 \end{document}
