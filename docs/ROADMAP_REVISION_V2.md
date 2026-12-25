@@ -41,9 +41,9 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [x] 5.5 Label lower bound against VE5b efficiency -- T52: VE5b buys 5.8 to 6.3 times the Wald bound at strong reversals, 9.1 at p1 0.35 and 17.3 at p1 0.40; native detector 2.2 to 3.8 times
 
 ## Phase 6: optimisation
-- [ ] 6.1 Delayed DP on tractable instances
-- [~] 6.2 Systematic VE5b optimality-gap table -- T57 ablations done (floor and SR ramp carry the saving; others change it by a few units either way); gap to DP optimum across eight regimes still to do
-- [ ] 6.3 Structural properties of optimal policies
+- [~] 6.1 Delayed DP on tractable instances -- exact delayed DP only on tiny verified instances (dp_core.exact); stale-belief delayed policy (T26-A) used as degraded benchmark; stated as limitation
+- [x] 6.2 Systematic VE5b optimality-gap table -- T57 ablations plus T58 consolidation of T26-A/T07/T26-B (nine regimes; VE5b positive share in 6 of 9)
+- [x] 6.3 Structural properties of optimal policies -- T58: monotone in belief and interval query region (98-100 percent), labels never hurt; threshold-in-reserve is a tendency (85-100 percent); late-rollback monotonicity not supported (38-97 percent)
 - [ ] 6.4 Parameter uncertainty and adaptive reservation (stretch)
 
 ## Phase 7: final paper
@@ -64,3 +64,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 7: T54 (class-wise, 5.3) and T55 / Proposition 7 (variable delay, 5.1) done. Next: 5.2 dependence-aware validity, Phase 6, Phase 4 remainder, Phase 7.
 - Iteration 8: T56 (dependence, 5.2) done; Phase 5 theory items all done. Pushed through T55 (remote tip updated). Next: Phase 6 (6.1 delayed DP, 6.2 ablations and optimality-gap table, 6.3, 6.4), then 4.2/4.5, then Phase 7.
 - Iteration 9: T57 ablations (2.4, part of 6.2) done.
+- Iteration 10: T58 (6.1 to 6.3). Remaining: 6.4 (stretch), 4.2/4.3/4.5, Phase 7.
