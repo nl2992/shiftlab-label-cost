@@ -36,7 +36,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 ## Phase 5: theory
 - [ ] 5.1 Variable and out-of-order feedback (validity construction or precise limitation)
 - [ ] 5.2 Dependence-aware validity (finite memory, Markov, blockwise)
-- [ ] 5.3 Stronger class-wise construction (overlapping blocks, delay-adaptive)
+- [x] 5.3 Stronger class-wise construction (overlapping blocks, delay-adaptive) -- T54: no better construction found (cap 0.9 gains a few points where the budget is tight); the characterisation is a budget requirement B* = D log(D/alpha)/G, 1.5 to 2 times conservative; power at D 24 is 0.92 at budget 400
 - [x] 5.4 Simplified and plotted economic necessary condition -- T53: closed forms in four special cases (verified numerically), elasticities (horizon, prevalence, excess loss about -0.6; switch cost 0.39; label price 0.20; delay and alpha near zero); plots in 7.2
 - [x] 5.5 Label lower bound against VE5b efficiency -- T52: VE5b buys 5.8 to 6.3 times the Wald bound at strong reversals, 9.1 at p1 0.35 and 17.3 at p1 0.40; native detector 2.2 to 3.8 times
 
