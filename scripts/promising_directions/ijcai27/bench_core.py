@@ -29,6 +29,7 @@ import qcd_baselines as Q  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_decusum import NativeDECuSum  # noqa: E402
+from ve5_cw import VE5CW  # noqa: E402
 
 PROCESSES = ("stable", "immediate", "geometric", "uniform", "late", "gradual", "temporary", "multiple", "markov", "bursty")
 
@@ -188,6 +189,10 @@ def build_arm(arm: str, spec: Spec, rng, mu0: float, native_h: float | None = No
         p = _Ablated(T, B, A, rng=rng, ablate="no_sr", start=3.0, full=30.0, name=arm)
     elif arm == "BudgetPaced":           # as above, rate that spends the budget evenly over the expected disagreements
         p = _Ablated(T, B, A, rng=rng, ablate="no_sr", start=3.0, full=30.0, floor=min(1.0, B / max(spec.H, 1)), name=arm)
+    elif arm in ("VE5cw", "VE5cw-lam0.9"):      # class-wise certificate (Theorem 2b), optionally with a larger bet cap
+        p = VE5CW(T, B, A, rng=rng, delay=spec.delay, start=3.0, full=30.0, name=arm)
+        if arm.endswith("0.9"):
+            p._lam_max = 0.9
     elif arm == "Periodic":
         p = Q.periodic(T, B, A, rng=rng)
     elif arm == "DECuSum":
