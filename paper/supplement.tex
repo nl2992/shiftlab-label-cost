@@ -5,9 +5,10 @@
 \newtheorem{proposition}{Proposition}[section]
 \title{Supplement: Extended Theory and Experiments\\for ``Paying for Labels After a Settled Decision''}
 \author{Anonymous submission}
-\begin{document}\maketitle
-\noindent All experiments below were preregistered in the repository (\texttt{docs/promising\_directions/ijcai27/T*\_PREREGISTRATION.md}) before they were run, on seeds not used earlier. Numbers are copied from the corresponding \texttt{T*\_RESULTS.md}.
+\begin{document}\date{}\maketitle
+\noindent All experiments below were preregistered in the repository (the \texttt{T*\_PREREGISTRATION} files of the repository) before they were run, on seeds not used earlier. Numbers are copied from the corresponding \texttt{T*\_RESULTS} file.
 
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{figures/supp_feasibility.pdf}\caption{(a) Smallest reversal strength $\Delta=2q_1-1$ at which the economic condition can hold ($q_0=\tfrac12$, $\rho=0.25$, $D=24$, $c_q=0.05$, $c_s=5$, $\alpha=0.05$). (b) Power of the class-wise certificate against delay at four budgets ($q_1=0.85$, $T=10^4$). (c) Labels purchased over the Wald bound at the measured power.}\end{figure}
 \section{Variable and out-of-order label release}
 \begin{proposition}[FIFO release]\label{th:fifo}
 Let queried labels be released in issue order, each at an arbitrary time that may depend on anything, including the label itself, and let each bet be a function of earlier-issued labels and issue-time information. Under the full-past null the rollback certificate has level $\alpha$.

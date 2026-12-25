@@ -48,7 +48,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Phase 7: final paper
 - [ ] 7.1 Reorganise around the three research questions
-- [ ] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
+- [~] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
 - [ ] 7.3 Rewrite abstract, introduction, conclusion
 - [ ] 7.4 Assumptions and limitations tables
 - [ ] 7.5 Claim-by-claim consistency and reproducibility audit
@@ -67,3 +67,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 10: T58 (6.1 to 6.3). Remaining: 6.4 (stretch), 4.2/4.3/4.5, Phase 7.
 - Iteration 11: T59 temporal hold-out (4.5): prevalence 0.064 vs frozen pi* 0.487 and own pi* 0.189; g unstable across halves.
 - Iteration 12: paper/supplement.tex written (Propositions 7 and 8, T48-T59 summaries; 3 pages, separate from the 7+2 page paper); two body sentences updated for variable delay (page fit unchanged: references on page 8). Body rewrite items 7.1-7.5 remain: the body has no spare space, so any restructure must trade existing text.
+- Iteration 13: supplement figure (feasibility map, class-wise power, label efficiency) via paper/make_supp_figs.py; 7.2 partly (price-of-validity plot and body Figure 1 unchanged).
