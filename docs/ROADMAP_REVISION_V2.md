@@ -13,11 +13,11 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [x] 1.4 Define the primary empirical claims the paper must establish
 
 ## Phase 2: experimental infrastructure
-- [ ] 2.1 Unified synthetic benchmark runner
-- [ ] 2.2 Matched-risk calibration with independent test seeds
-- [ ] 2.3 Standardised cost, power, delay and label metrics
-- [ ] 2.4 Baseline suite and VE5b ablations
-- [ ] 2.5 Paired statistical uncertainty estimates
+- [x] 2.1 Unified synthetic benchmark runner
+- [x] 2.2 Matched-risk calibration with independent test seeds
+- [x] 2.3 Standardised cost, power, delay and label metrics
+- [x] 2.4 Baseline suite and VE5b ablations
+- [x] 2.5 Paired statistical uncertainty estimates
 
 ## Phase 3: core experiments
 - [ ] 3.1 Prevalence x strength x delay benchmark
@@ -56,3 +56,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 ## Loop log
 
 - Iteration 1: tracker created; Phase 1 documents written in docs/V2_POSITIONING.md (items 1.1 to 1.4; paper text deliberately unchanged until experiments finish, per the roadmap).
+- Iteration 2: Phase 2 infrastructure built and unit tested (tests/promising_directions/test_bench_core.py, 6 tests). Smoke run reproduces the known pattern (VE5b saves 74 at pi 0.5, p1 0.15; uncalibrated native h=3 rolls back falsely in 38 percent of stable worlds, so calibration is required). Phase 3 experiments each need a preregistration first.
