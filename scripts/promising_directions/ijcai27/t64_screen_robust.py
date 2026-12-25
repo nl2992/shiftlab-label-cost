@@ -34,6 +34,13 @@ def job(a):
     s = bc.summarise(rows, "VE5b"); return dict(saving=s["saving"], ci=s["saving_ci"], verdict=verdict(s))
 
 
+def job2(a):
+    d, seed0 = a
+    sp = bc.Spec(T=d["T"], rho=d["rho"], q0=0.3, p1=d["p1"], pi=d["pi"], process="immediate", delay=d["delay"], budget=d["budget"], cq=d["cq"], cs=float(d["cs"]), alpha=0.05)
+    rows = [r for i in range(300) for r in bc.run_world_arms((sp, seed0 + i, ("VE5b",), sp.H, None))]
+    s = bc.summarise(rows, "VE5b"); return dict(saving=s["saving"], ci=s["saving_ci"], verdict=verdict(s))
+
+
 def auc(vals, pay):
     pos = [v for v, p in zip(vals, pay) if p]; neg = [v for v, p in zip(vals, pay) if not p]
     return float(sum((a > b) + 0.5 * (a == b) for a in pos for b in neg) / max(len(pos) * len(neg), 1)) if pos and neg else float("nan")
@@ -69,11 +76,6 @@ if __name__ == "__main__":
         LEV2 = dict(pi=[0.01, 0.025, 0.05, 0.10], p1=[0.25, 0.35, 0.40], budget=T.LEV["budget"], delay=T.LEV["delay"], rho=T.LEV["rho"], cq=[0.10, 0.25, 0.50], cs=T.LEV["cs"], T=[500, 1000])
         u = qmc.Sobol(d=len(LEV2), scramble=True, seed=186002).random(64)
         cells2 = [{k: LEV2[k][min(int(x * len(LEV2[k])), len(LEV2[k]) - 1)] for k, x in zip(LEV2, row)} for row in u]
-        def job2(a):
-            d, seed0 = a
-            sp = bc.Spec(T=d["T"], rho=d["rho"], q0=0.3, p1=d["p1"], pi=d["pi"], process="immediate", delay=d["delay"], budget=d["budget"], cq=d["cq"], cs=float(d["cs"]), alpha=0.05)
-            rows = [r for i in range(300) for r in bc.run_world_arms((sp, seed0 + i, ("VE5b",), sp.H, None))]
-            s = bc.summarise(rows, "VE5b"); return dict(saving=s["saving"], ci=s["saving_ci"], verdict=verdict(s))
         res2 = pool.map(job2, [(d, 2500000 + 1000 * c) for c, d in enumerate(cells2)], chunksize=2)
     V2 = [V_of(d) for d in cells2]; pay2 = [r["verdict"] == "pays" for r in res2]; G2 = [gross(d) for d in cells2]
     spend_share = [(g - v) / g if g > 0 else float("nan") for g, v in zip(G2, V2)]
