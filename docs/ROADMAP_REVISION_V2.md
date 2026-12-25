@@ -34,7 +34,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [ ] 4.5 Temporally held-out evaluation
 
 ## Phase 5: theory
-- [ ] 5.1 Variable and out-of-order feedback (validity construction or precise limitation)
+- [x] 5.1 Variable and out-of-order feedback -- T55 + Proposition 7 (docs/V2_THEORY_NOTES.md): level alpha under any FIFO release; fails without FIFO if delays depend on labels (0.109 vs 0.05); paper text still to be written in 7.3 (validity construction or precise limitation)
 - [ ] 5.2 Dependence-aware validity (finite memory, Markov, blockwise)
 - [x] 5.3 Stronger class-wise construction (overlapping blocks, delay-adaptive) -- T54: no better construction found (cap 0.9 gains a few points where the budget is tight); the characterisation is a budget requirement B* = D log(D/alpha)/G, 1.5 to 2 times conservative; power at D 24 is 0.92 at budget 400
 - [x] 5.4 Simplified and plotted economic necessary condition -- T53: closed forms in four special cases (verified numerically), elasticities (horizon, prevalence, excess loss about -0.6; switch cost 0.39; label price 0.20; delay and alpha near zero); plots in 7.2
@@ -61,3 +61,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 4: T50 preregistered and run (T50_RESULTS.md); protocol audit written. Items 4.1, 4.4 done, 4.2 partly. 4.3 (more families) and 4.5 (held-out) need new data.
 - Iteration 5: T51 protocol written before any loss, four families downloaded (sha256 in the protocol), built, run and analysed (T51_RESULTS.md). 4.3 partly done. Next: Phase 5 theory items and 4.5 temporal split.
 - Iteration 6: T52 (label efficiency, item 5.5) and T53 (necessary-condition special cases and sensitivities, item 5.4) done.
+- Iteration 7: T54 (class-wise, 5.3) and T55 / Proposition 7 (variable delay, 5.1) done. Next: 5.2 dependence-aware validity, Phase 6, Phase 4 remainder, Phase 7.
