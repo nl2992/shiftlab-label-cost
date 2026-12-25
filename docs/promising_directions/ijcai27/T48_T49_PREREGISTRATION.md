@@ -41,3 +41,9 @@ Process stable and geometric, (pi, p1) = (0.25, 0.15), persistence of the hidden
 loss probability is preserved by a symmetric swing; verified in tests). 1000 worlds per setting, seeds 800000 + 1000 k + i. Report the false-rollback frequency
 of certified and native arms in stable worlds, detection and saving in geometric worlds. Statement under test: with marginals fixed, dependence changes
 the false-rollback frequency of the certified arm (the weaker-null failure of Theorem 2) and the economics; reported with intervals whatever the direction.
+
+## T49 Part D2 (addendum written after Part D results and before any D2 run)
+Part D kept every hidden regime below one half (swing 0.15 around q0 = 0.3), so the full-past null of Theorem 1 still held and the certified arm kept its level.
+D2 raises the swing so the high regime exceeds one half while the marginal loss probability stays 0.3: swing in {0.25, 0.35} (high regime 0.55 and 0.65),
+persistence in {0.95, 0.99}, stable process only, 1000 worlds per setting, seeds 900000 + 1000 k + i (k = 0..3), native threshold h from Part C (alpha 0.05, independent steps).
+Statement under test: when regimes violate the conditional null the certified arm's false-rollback frequency exceeds alpha as the native detector's did in Part D; reported with Wilson intervals whatever the outcome.
