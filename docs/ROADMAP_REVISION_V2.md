@@ -47,9 +47,9 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [~] 6.4 Parameter uncertainty and adaptive reservation (stretch) -- T61 p1_ref sensitivity done (level unaffected, saving within 1.5 for low values, loses up to 9 for high); adaptive reservation not implemented; the reserve ablation (T57: reserve 0/100 within noise) is the only evidence; the roadmap marks it optional
 
 ## Phase 7: final paper
-- [b] 7.1 Reorganise around the three research questions
+- [~] 7.1 Reorganise around the three research questions
 - [~] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
-- [b] 7.3 Rewrite abstract, introduction, conclusion
+- [x] 7.3 Rewrite abstract, introduction, conclusion
 - [x] 7.4 Assumptions and limitations tables -- supplement section (body has no space)
 - [~] 7.5 Claim-by-claim consistency and reproducibility audit -- docs/V2_CLAIM_AUDIT.md covers all V2 results; older body claims audited in earlier rounds
 
@@ -73,3 +73,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 16: remaining items are blocked or optional: 7.1/7.3 (body has no spare page; owner declined restructuring around one claim; wording of body claims already matches results), 6.4 (optional stretch), 4.3 reached 15 matched families of the 20 targeted (more families need further downloads and a new protocol). Loop stopped.
 - Iteration 17 (user: continue, all permissions given): T61 sensitivity to p1_ref (6.4 partly).
 - Iteration 18: T62 (4.3): 17 matched families.
+- Iteration 19 (owner now allows restructuring around one positive claim): abstract, introduction claim paragraph, a screen paragraph in Section 5 (T48), and conclusion rewritten around the claim 'whether a monitoring reserve pays can be settled in advance'; spliced-versus-natural and audit policy-benchmark paragraphs moved to the supplement to keep 7+2 pages. Section order unchanged (7.1 partly).
