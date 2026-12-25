@@ -136,7 +136,7 @@ grad_arrow(ax, 45.6, 48.4, 24.3, "#d97f78", "#9fc3e8", h=1.2, hl=1.2)
 tiles = [
     (GREEN, GREEN_D, "Validity", r"level $\alpha$ under delay;" "\n" r"class-wise, weaker null"),
     (BLUE, BLUE_D, "Necessary condition", "when no monitor can pay (Wald);" "\n" "burst-policy lower bound"),
-    (PURP, PURP_D, "Optimal benchmark", "dynamic program; VE5b gets" "\n" "0.47 to 0.78 of its gain"),
+    (PURP, PURP_D, "Optimal benchmark", "dynamic program; VE5b keeps" "\n" "a share of its gain"),
     (AMB, AMB_D, "Audit", r"reversals in 6.3% of 379" "\n" r"episodes, below $\pi^*=0.28$"),
 ]
 y = 31.8
