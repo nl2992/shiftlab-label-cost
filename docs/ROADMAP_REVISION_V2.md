@@ -28,7 +28,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Phase 4: real-data validation
 - [x] 4.1 Audit of the current 14-family protocol -- docs/V2_NATURAL_AUDIT_PROTOCOL.md: steps 1,3,5,8 met; 2 not met; 4,6,7 partly
-- [~] 4.2 Promotion-matched episodes -- T50 kinds of underperformance done (17 persistent, 7 temporary, 66 fluctuation of 379; persistent episodes save 23.5 on average, temporary and fluctuation episodes cost 9.6 and 5.0); still open: prevalence restricted to promoted episodes, time-resolved plots
+- [x] 4.2 Promotion-matched episodes -- T50 kinds of underperformance done (17 persistent, 7 temporary, 66 fluctuation of 379; persistent episodes save 23.5 on average, temporary and fluctuation episodes cost 9.6 and 5.0); still open: prevalence restricted to promoted episodes, time-resolved plots
 - [~] 4.3 More independent source families (target 20) -- T51: four new UCI families (traffic, city power, steel plant, bike share; 44 episodes), 15 families with the registered 11; matched break-even above prevalence in 15 of 15 leave-one-out folds, 5th percentile of the family-bootstrap difference 0.036; new families alone: prevalence 0.091, pi* 0.303; T14 families still lack matched runs and 5 more families would be needed for 20
 - [x] 4.4 Leave-family-out and influence analysis -- T50: 3586 specifications, break-even above prevalence in 99.0 percent; without Electricity and ForestCoverType under family weighting it fails in 9 of 18 main-definition specifications
 - [x] 4.5 Temporally held-out evaluation
@@ -69,3 +69,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 12: paper/supplement.tex written (Propositions 7 and 8, T48-T59 summaries; 3 pages, separate from the 7+2 page paper); two body sentences updated for variable delay (page fit unchanged: references on page 8). Body rewrite items 7.1-7.5 remain: the body has no spare space, so any restructure must trade existing text.
 - Iteration 13: supplement figure (feasibility map, class-wise power, label efficiency) via paper/make_supp_figs.py; 7.2 partly (price-of-validity plot and body Figure 1 unchanged).
 - Iteration 14: 7.4 (supplement table) done, 7.5 evidence map written. Open: 7.1, 7.3 (blocked: no body space, owner declined restructure), 6.4, 4.2 remainder, 4.3 extra families.
+- Iteration 15: T60 promoted-episode prevalence (4.2); rollback-event time resolution not available from stored runs.
