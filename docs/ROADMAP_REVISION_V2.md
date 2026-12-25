@@ -1,0 +1,56 @@
+# IJCAI revision roadmap V2 (33 items)
+
+Source: the user's revision roadmap (six workstreams, seven phases). Working rules for every item: preregister before running (fresh seeds from 186000), never tune on confirmation data, report every result faithfully, change paper text only after results, keep 7 body pages with References from page 8, commit as the repo owner with no Claude trailer, push only through the tmp-branch route, never submit.
+
+Framing rule carried from earlier feedback: a negative result is reported and explained but is never itself presented as a contribution. The feasibility boundary (Proposition 5) is presented as a computable condition that tells a deployer when to monitor.
+
+Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
+
+## Phase 1: research positioning
+- [ ] 1.1 Rewrite the central question and three pillars (validity, feasibility, planning)
+- [ ] 1.2 Theorem / assumption / contribution map (docs/V2_POSITIONING.md)
+- [ ] 1.3 Audit every claim in the abstract and introduction
+- [ ] 1.4 Define the primary empirical claims the paper must establish
+
+## Phase 2: experimental infrastructure
+- [ ] 2.1 Unified synthetic benchmark runner
+- [ ] 2.2 Matched-risk calibration with independent test seeds
+- [ ] 2.3 Standardised cost, power, delay and label metrics
+- [ ] 2.4 Baseline suite and VE5b ablations
+- [ ] 2.5 Paired statistical uncertainty estimates
+
+## Phase 3: core experiments
+- [ ] 3.1 Prevalence x strength x delay benchmark
+- [ ] 3.2 Alternative onset and recovery processes
+- [ ] 3.3 Dependence stress tests (fixed marginals, vary temporal dependence)
+- [ ] 3.4 Matched-false-rollback baseline comparisons
+- [ ] 3.5 Economic feasibility map and validity-cost plots
+
+## Phase 4: real-data validation
+- [ ] 4.1 Audit of the current 14-family protocol
+- [ ] 4.2 Promotion-matched episodes
+- [ ] 4.3 More independent source families (target 20)
+- [ ] 4.4 Leave-family-out and influence analysis
+- [ ] 4.5 Temporally held-out evaluation
+
+## Phase 5: theory
+- [ ] 5.1 Variable and out-of-order feedback (validity construction or precise limitation)
+- [ ] 5.2 Dependence-aware validity (finite memory, Markov, blockwise)
+- [ ] 5.3 Stronger class-wise construction (overlapping blocks, delay-adaptive)
+- [ ] 5.4 Simplified and plotted economic necessary condition
+- [ ] 5.5 Label lower bound against VE5b efficiency
+
+## Phase 6: optimisation
+- [ ] 6.1 Delayed DP on tractable instances
+- [ ] 6.2 Systematic VE5b optimality-gap table
+- [ ] 6.3 Structural properties of optimal policies
+- [ ] 6.4 Parameter uncertainty and adaptive reservation (stretch)
+
+## Phase 7: final paper
+- [ ] 7.1 Reorganise around the three research questions
+- [ ] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
+- [ ] 7.3 Rewrite abstract, introduction, conclusion
+- [ ] 7.4 Assumptions and limitations tables
+- [ ] 7.5 Claim-by-claim consistency and reproducibility audit
+
+## Loop log
