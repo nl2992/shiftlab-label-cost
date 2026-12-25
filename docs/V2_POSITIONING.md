@@ -25,13 +25,13 @@ Each claim with its evidence file.
 | Claim | Evidence | Status |
 |---|---|---|
 | level alpha for predictable acquisition under delay, full-past null | Theorems 1, 2(a); tests | proved |
-| class-wise variant useful only to D about 2 | T14/T15 class-wise power 0.76/0.66/0.25/0.02/0.00 | supported, one setting |
+| class-wise variant useful only to D about 2 | T27 class-wise power 0.76/0.66/0.25/0.02/0.00 | supported, one setting |
 | necessary condition bounds any level-alpha monitor | Proposition 5 | proved under stated assumptions |
-| within 1.03 to 1.74 of a delayed model-knowing policy | T23/T26 | supported, reversal from promotion only |
+| within 1.03 to 1.74 of a delayed model-knowing policy | paper Section 5, source file to be pinned in item 7.5 | supported, reversal from promotion only |
 | Proposition 6 within 1.2 to 1.4 in strong frequent cells | T47 | proved; informative in 2 of 9 cells |
-| VE5b captures 0.47 to 0.78 of the DP gain where frequent and moderate or strong | T26-A, T06/T07 | supported in four cells; interval wide at pi=0.05 |
-| 6.3 percent of 379 episodes reversed; break-even 0.28 | T28, audit files | rests on window-defined underperformance, not promotion-matched (item 4.2) |
-| ordering rests on two serially dependent datasets | T35 to T37 | stated |
+| VE5b captures 0.47 to 0.78 of the DP gain where frequent and moderate or strong | T26, T06/T07 (source file to be pinned in item 7.5) | supported in four cells; interval wide at pi=0.05 |
+| 6.3 percent of 379 episodes reversed; break-even 0.28 | T28 and audit files (to be pinned in item 7.5) | rests on window-defined underperformance, not promotion-matched (item 4.2) |
+| ordering rests on two serially dependent datasets | paper Section 9 (source to be pinned in item 7.5) | stated |
 
 Open claim risks found: the audit's reversal is window-defined rather than conditional on a certified promotion; the break-even uses the matched arm only; DP delayed solution is exact on a 12-step horizon only. These are addressed by items 4.2, 6.1.
 
