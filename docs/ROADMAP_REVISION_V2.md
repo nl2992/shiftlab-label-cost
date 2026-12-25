@@ -66,3 +66,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 9: T57 ablations (2.4, part of 6.2) done.
 - Iteration 10: T58 (6.1 to 6.3). Remaining: 6.4 (stretch), 4.2/4.3/4.5, Phase 7.
 - Iteration 11: T59 temporal hold-out (4.5): prevalence 0.064 vs frozen pi* 0.487 and own pi* 0.189; g unstable across halves.
+- Iteration 12: paper/supplement.tex written (Propositions 7 and 8, T48-T59 summaries; 3 pages, separate from the 7+2 page paper); two body sentences updated for variable delay (page fit unchanged: references on page 8). Body rewrite items 7.1-7.5 remain: the body has no spare space, so any restructure must trade existing text.

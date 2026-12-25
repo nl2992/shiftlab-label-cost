@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\title{Supplement: Extended Theory and Experiments\\for ``Paying for Labels After a Settled Decision''}
+\author{Anonymous submission}
+\begin{document}\maketitle
+\noindent All experiments below were preregistered in the repository (\texttt{docs/promising\_directions/ijcai27/T*\_PREREGISTRATION.md}) before they were run, on seeds not used earlier. Numbers are copied from the corresponding \texttt{T*\_RESULTS.md}.
+
+\section{Variable and out-of-order label release}
+\begin{proposition}[FIFO release]\label{th:fifo}
+Let queried labels be released in issue order, each at an arbitrary time that may depend on anything, including the label itself, and let each bet be a function of earlier-issued labels and issue-time information. Under the full-past null the rollback certificate has level $\alpha$.
+\end{proposition}
+\emph{Proof sketch.} The product $W_s=\prod_{u\le s,C_u=1}(1-\lambda_ud_u)$ in issue order is a nonnegative supermartingale in the issue-order filtration (Theorem~1's computation), so Ville's inequality bounds $\sup_sW_s$. Any release schedule shows a prefix of this product, so the supremum over visible prefixes does not exceed $\sup_sW_s$. \qed
+
+Without in-order release the level can fail: if labels with $d=-1$ are released after one step and those with $d=+1$ after the horizon, the visible factors are all $1+\lambda$ and the certificate crosses $1/\alpha$ under a null with $E[d]=0$. Simulation (500 disagreement steps, query probability 0.3, $q_0=0.5$, 4000 worlds per regime):
+\begin{center}\small\begin{tabular}{llc}\toprule regime & release & crossing frequency [95\% CI]\\\midrule
+A & constant delay 6, in order & 0.018 [0.015, 0.023]\\ B & uniform 1--30, label-independent, in order & 0.010 [0.007, 0.014]\\
+C & 1 or 40 depending on the label, in order & 0.018 [0.015, 0.023]\\ D & as C, not in order & 0.109 [0.100, 0.119]\\
+E & uniform 1--30, label-independent, not in order & 0.010 [0.008, 0.014]\\\bottomrule\end{tabular}\end{center}
+Regime E is outside the proposition and was within level in this i.i.d.\ setting; nothing is claimed for dependent labels.
+
+\section{Dependence}
+\begin{proposition}[conditional null]\label{th:dep}
+If $E[d_s\mid\mathcal F_s,A_s]\ge0$ with $\mathcal F_s$ the full past of outcomes, serial dependence is allowed and Theorem~1 applies. If only the marginal null holds and a slow hidden regime makes the challenger worse than the incumbent in some regimes, no level guarantee holds in general.
+\end{proposition}
+In the stable process (marginal loss 0.3, regime swing 0.35, persistence 0.99) VE5b's false-rollback frequency is 0.287 at nominal $\alpha=0.05$ and falls to 0.175, 0.070 and 0.047 at $\alpha=0.01,0.002,0.0004$; at swing 0.35 and persistence 0.95 it is 0.049, 0.018, 0.006, 0.002; at swing 0.25 and persistence 0.99 it is 0.022, 0.007, 0, 0. Detection in the reversal world (immediate, $p_1=0.15$) stays at 1.00 and the saving falls from 286.2 to 268.8. A stricter $\alpha$ is therefore a practical remedy where slow hidden regimes are plausible; it was tested on one reversal strength and is not a guarantee. Native detectors under the same regimes reach 0.435 to 0.904 false rollback (swing 0.25 to 0.35, persistence 0.95 to 0.99).
+
+\section{Class-wise certificate: required budget}
+At $q_0=0.3$, $q_1=0.85$, $T=10{,}000$, 300 worlds per cell, the class-wise certificate (bet cap 0.5) has power 1.00 at $D\le4$ at every budget, 0.67/1.00 at $D=8$, 0.00/1.00 at $D=16$ and 0.00/0.92/1.00 at $D=24$ for budgets 120/400/1000; a bet cap of 0.9 adds a few points only where the budget is tight (0.73 at $D=8$, $B=120$; 0.96 at $D=24$, $B=400$). The rule $B^*=D\log(D/\alpha)/G$, with $G=0.241$ the expected log-growth per label at the bet cap, overstates the budget at which power first exceeds one half by a factor 1.5 to 2 (616 against a power of 0.92 at 400 for $D=24$). False rollback was 0 of 300 stable worlds in the cells examined ($D=8,24$, $B=400$), upper 95\% bound 0.013.
+
+\section{Label efficiency against the Wald bound}
+Immediate reversal, $q_0=0.3$, delay 24, budget 400, $\alpha=0.05$, 500 worlds per strength. Labels purchased in rolled-back reversal worlds over the bound $N^*=\mathrm{kl}(P,\alpha)/\mathrm{KL}(q_1\|q_0)$ at the measured power $P$:
+\begin{center}\small\begin{tabular}{lcccccc}\toprule $p_1$ & 0.05 & 0.10 & 0.15 & 0.25 & 0.35 & 0.40\\\midrule
+VE5b power & 1.00 & 1.00 & 1.00 & 1.00 & 0.99 & 0.80\\ VE5b labels / $N^*$ & 6.3 & 6.0 & 5.8 & 6.2 & 9.1 & 17.3\\
+native detector labels / $N^*$ & 3.8 & 3.4 & 3.1 & 2.6 & 2.2 & 2.2\\\bottomrule\end{tabular}\end{center}
+Labels in flight at the rollback are counted, so the ratio is conservative for VE5b by at most the delay times the query rate. FixedRate ratios are not informative where its power is low.
+
+\section{The economic condition in special cases}
+With free labels, no false rollback and perfect detection, Proposition~5 reduces to $H>D+c_s/(\rho\Delta)$ (checked numerically at nine points). At $q_0=\tfrac12$, $\pi=0.05$, $H=2000$ the smallest reversal strength $\Delta=2q_1-1$ at which the condition can hold is 0.137; elasticities of this boundary are $-0.56$ in $\pi$, $-0.60$ in $H$, $-0.59$ in $\rho$, $0.39$ in $c_s$, $0.20$ in $c_q$ and about 0 in $D$ and $\alpha$.
+
+\section{Benchmark, ablations and optimal-policy structure}
+\textbf{Frozen 128-cell benchmark} (Sobol design, immediate reversal, 300 confirmation worlds): the bound is at most zero in 9 cells with no certified arm paying there; among the 119 other cells VE5b pays in 60, is marginal in 27 and harmful in 32 (harmful in 27 of 44 where the bound is at most 5, in none where it exceeds 20); no measured saving exceeded the bound. \textbf{Ten reversal processes:} monitoring pays on immediate, geometric, uniform, gradual and Markov processes and loses on late, temporary, multiple and bursty ones; the onset oracle itself is negative on temporary and multiple reversals. \textbf{Ablations} (800 worlds in each of four worlds): without the label floor the saving is 0; without the Shiryaev--Roberts ramp it falls by 71\% in the strong-common world; no other component moves the saving by more than a few units in a consistent direction, the ramp's full-rate level (30) trades labels for speed (+12.5 strong-common, $-9.3$ and $-10.7$ in the rare worlds) and a strong prior costs in three of four worlds. No VE5b constant was changed; false rollback is 0.000 for every arm. \textbf{Optimal policy} (zero delay, belief grid): actions are monotone in belief in 98.5--100\% of slices and the query region is an interval in 98--100\%; labels never hurt; a query threshold falling with remaining labels holds in 85--100\% of comparisons, and a rollback threshold rising late in the horizon in only 38--97\%, so it is not claimed.
+
+\section{Natural drift: more families and a temporal hold-out}
+Four further UCI families (Metro interstate traffic 492, Tetouan power 849, steel industry 851, bike sharing 275; protocol, hashes and target rules in \texttt{T51\_PROTOCOL.md}, fixed before any loss was computed) add 44 episodes. With the registered 11 families (15 in all) the matched break-even exceeds prevalence in 15 of 15 leave-one-family-out folds (main definition, episode weighting: break-even 0.283, prevalence 0.066), and the 5th percentile of the family-bootstrap difference is 0.036. On the new families alone prevalence is 0.091 against a break-even of 0.303. In a temporal split within each family (earlier half development, later half hold-out) prevalence is 0.069 and 0.064; the break-even is not stable across halves (0.487 on the earlier half, 0.189 on the later, because the mean gain on reversal episodes rises from 6.0 to 20.4), so the margin on the hold-out is smaller than on the pooled data but still positive; one family of 15 has hold-out prevalence above the frozen threshold.
+\end{document}
