@@ -42,7 +42,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Phase 6: optimisation
 - [~] 6.1 Delayed DP on tractable instances -- exact delayed DP only on tiny verified instances (dp_core.exact); stale-belief delayed policy (T26-A) used as degraded benchmark; stated as limitation
-- [x] 6.2 Systematic VE5b optimality-gap table -- T57 ablations plus T58 consolidation of T26-A/T07/T26-B (nine regimes; VE5b positive share in 6 of 9)
+- [x] 6.2 Systematic VE5b optimality-gap table -- T57 ablations plus T58 consolidation of T26-A/T07/T26-B (nine regimes; VE5b positive share in 5 of 9)
 - [x] 6.3 Structural properties of optimal policies -- T58: monotone in belief and interval query region (98-100 percent), labels never hurt; threshold-in-reserve is a tendency (85-100 percent); late-rollback monotonicity not supported (38-97 percent)
 - [ ] 6.4 Parameter uncertainty and adaptive reservation (stretch)
 
