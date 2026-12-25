@@ -42,7 +42,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Phase 6: optimisation
 - [ ] 6.1 Delayed DP on tractable instances
-- [ ] 6.2 Systematic VE5b optimality-gap table
+- [~] 6.2 Systematic VE5b optimality-gap table -- T57 ablations done (floor and SR ramp carry the saving; others change it by a few units either way); gap to DP optimum across eight regimes still to do
 - [ ] 6.3 Structural properties of optimal policies
 - [ ] 6.4 Parameter uncertainty and adaptive reservation (stretch)
 
@@ -63,3 +63,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 6: T52 (label efficiency, item 5.5) and T53 (necessary-condition special cases and sensitivities, item 5.4) done.
 - Iteration 7: T54 (class-wise, 5.3) and T55 / Proposition 7 (variable delay, 5.1) done. Next: 5.2 dependence-aware validity, Phase 6, Phase 4 remainder, Phase 7.
 - Iteration 8: T56 (dependence, 5.2) done; Phase 5 theory items all done. Pushed through T55 (remote tip updated). Next: Phase 6 (6.1 delayed DP, 6.2 ablations and optimality-gap table, 6.3, 6.4), then 4.2/4.5, then Phase 7.
+- Iteration 9: T57 ablations (2.4, part of 6.2) done.
