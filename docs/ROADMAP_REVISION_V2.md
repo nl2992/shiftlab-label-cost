@@ -37,8 +37,8 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [ ] 5.1 Variable and out-of-order feedback (validity construction or precise limitation)
 - [ ] 5.2 Dependence-aware validity (finite memory, Markov, blockwise)
 - [ ] 5.3 Stronger class-wise construction (overlapping blocks, delay-adaptive)
-- [ ] 5.4 Simplified and plotted economic necessary condition
-- [ ] 5.5 Label lower bound against VE5b efficiency
+- [x] 5.4 Simplified and plotted economic necessary condition -- T53: closed forms in four special cases (verified numerically), elasticities (horizon, prevalence, excess loss about -0.6; switch cost 0.39; label price 0.20; delay and alpha near zero); plots in 7.2
+- [x] 5.5 Label lower bound against VE5b efficiency -- T52: VE5b buys 5.8 to 6.3 times the Wald bound at strong reversals, 9.1 at p1 0.35 and 17.3 at p1 0.40; native detector 2.2 to 3.8 times
 
 ## Phase 6: optimisation
 - [ ] 6.1 Delayed DP on tractable instances
@@ -60,3 +60,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 3: T48 and T49 preregistered, run and reported (T48_RESULTS.md, T49_RESULTS.md, T49B_RESULTS.md). Items 3.1 to 3.4 done, 3.5 data ready.
 - Iteration 4: T50 preregistered and run (T50_RESULTS.md); protocol audit written. Items 4.1, 4.4 done, 4.2 partly. 4.3 (more families) and 4.5 (held-out) need new data.
 - Iteration 5: T51 protocol written before any loss, four families downloaded (sha256 in the protocol), built, run and analysed (T51_RESULTS.md). 4.3 partly done. Next: Phase 5 theory items and 4.5 temporal split.
+- Iteration 6: T52 (label efficiency, item 5.5) and T53 (necessary-condition special cases and sensitivities, item 5.4) done.
