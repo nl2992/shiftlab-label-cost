@@ -44,12 +44,12 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [~] 6.1 Delayed DP on tractable instances -- exact delayed DP only on tiny verified instances (dp_core.exact); stale-belief delayed policy (T26-A) used as degraded benchmark; stated as limitation
 - [x] 6.2 Systematic VE5b optimality-gap table -- T57 ablations plus T58 consolidation of T26-A/T07/T26-B (nine regimes; VE5b positive share in 5 of 9)
 - [x] 6.3 Structural properties of optimal policies -- T58: monotone in belief and interval query region (98-100 percent), labels never hurt; threshold-in-reserve is a tendency (85-100 percent); late-rollback monotonicity not supported (38-97 percent)
-- [ ] 6.4 Parameter uncertainty and adaptive reservation (stretch)
+- [b] 6.4 Parameter uncertainty and adaptive reservation (stretch) -- not run; the reserve ablation (T57: reserve 0/100 within noise) is the only evidence; the roadmap marks it optional
 
 ## Phase 7: final paper
-- [ ] 7.1 Reorganise around the three research questions
+- [b] 7.1 Reorganise around the three research questions
 - [~] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
-- [ ] 7.3 Rewrite abstract, introduction, conclusion
+- [b] 7.3 Rewrite abstract, introduction, conclusion
 - [x] 7.4 Assumptions and limitations tables -- supplement section (body has no space)
 - [~] 7.5 Claim-by-claim consistency and reproducibility audit -- docs/V2_CLAIM_AUDIT.md covers all V2 results; older body claims audited in earlier rounds
 
@@ -70,3 +70,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 13: supplement figure (feasibility map, class-wise power, label efficiency) via paper/make_supp_figs.py; 7.2 partly (price-of-validity plot and body Figure 1 unchanged).
 - Iteration 14: 7.4 (supplement table) done, 7.5 evidence map written. Open: 7.1, 7.3 (blocked: no body space, owner declined restructure), 6.4, 4.2 remainder, 4.3 extra families.
 - Iteration 15: T60 promoted-episode prevalence (4.2); rollback-event time resolution not available from stored runs.
+- Iteration 16: remaining items are blocked or optional: 7.1/7.3 (body has no spare page; owner declined restructuring around one claim; wording of body claims already matches results), 6.4 (optional stretch), 4.3 reached 15 matched families of the 20 targeted (more families need further downloads and a new protocol). Loop stopped.
