@@ -51,7 +51,7 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - [~] 7.2 Redesign main figures (decision framework overview, feasibility map, price of validity, delay-dependence frontier)
 - [ ] 7.3 Rewrite abstract, introduction, conclusion
 - [x] 7.4 Assumptions and limitations tables -- supplement section (body has no space)
-- [ ] 7.5 Claim-by-claim consistency and reproducibility audit
+- [~] 7.5 Claim-by-claim consistency and reproducibility audit -- docs/V2_CLAIM_AUDIT.md covers all V2 results; older body claims audited in earlier rounds
 
 ## Loop log
 
@@ -68,3 +68,4 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 11: T59 temporal hold-out (4.5): prevalence 0.064 vs frozen pi* 0.487 and own pi* 0.189; g unstable across halves.
 - Iteration 12: paper/supplement.tex written (Propositions 7 and 8, T48-T59 summaries; 3 pages, separate from the 7+2 page paper); two body sentences updated for variable delay (page fit unchanged: references on page 8). Body rewrite items 7.1-7.5 remain: the body has no spare space, so any restructure must trade existing text.
 - Iteration 13: supplement figure (feasibility map, class-wise power, label efficiency) via paper/make_supp_figs.py; 7.2 partly (price-of-validity plot and body Figure 1 unchanged).
+- Iteration 14: 7.4 (supplement table) done, 7.5 evidence map written. Open: 7.1, 7.3 (blocked: no body space, owner declined restructure), 6.4, 4.2 remainder, 4.3 extra families.
