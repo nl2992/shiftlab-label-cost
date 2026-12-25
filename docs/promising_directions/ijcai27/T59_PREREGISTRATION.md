@@ -1,0 +1,5 @@
+# T59 preregistration (V2 item 4.5): temporal hold-out of the natural-drift audit, written before the analysis
+
+Stored runs only (T28 for the registered 11 families, T51 for the four new ones); no new simulation. Within each family, episodes are ordered by their start row. The earlier half (floor of n/2 episodes) is the development part, the later half the hold-out part.
+Frozen on the development part only: the matched break-even pi* = e/(g+e) (main definition, episode weighting, g and e as in T51_RESULTS.md). The hold-out part supplies prevalence, g and e again, with no refitting of anything.
+Reported: development pi* and prevalence; hold-out pi*, prevalence, and whether hold-out prevalence is below the development pi* (the pre-frozen threshold) and below its own pi*. Also the family-level count (families where hold-out prevalence is below the frozen pi*). A family bootstrap interval over the difference (frozen pi* minus hold-out prevalence) is reported. No pass criterion; a hold-out in which prevalence exceeds the frozen threshold is reported as such.
