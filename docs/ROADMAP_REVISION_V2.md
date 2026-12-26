@@ -113,3 +113,6 @@ Text: closed form "does slightly better", bound adds cap on every label-driven m
 
 ## Iteration 46 (Opus round 17 = 7.3)
 Fig 2 moved to supplement, Fig 3 enlarged, abstract wording on what is estimated, onset-only mismatch and post hoc labels in body, screen sentence in intro and conclusion, decision-rule counts in prose (table in supplement).
+
+## Iteration 47 (Opus round 18 = 7.4)
+Exclusion inequality printed in body, regime-map figure regenerated (larger text) at 0.85 column width, closed-form interval, input qualifiers in intro/conclusion, audit caption cleaned, C1-C4 detail moved to supplement.
