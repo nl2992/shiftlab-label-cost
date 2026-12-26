@@ -34,3 +34,8 @@ L.append(line("plug-in minus simple", dv("plugin", "simple"))); L.append(line("s
 L += ["", "Cut sweep, plug-in minus blind (estimated prevalence):"]
 for cut in (10, 20, 30, 40, 60, 80): L.append(line(f"cut {cut}", dv("plugin", "blind_hat", cut)))
 (OUT / "T78B_RESULTS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
+harm = np.array([r["verdict"] == "harmful" for r in res])
+L2 = ["", "Counts at cut 20 (reserved / paying / harmful; mean saving):"]
+for k in ("blind_hat", "plugin", "simple"): m = V[k] > 20; L2.append(f"- {k}: {int(m.sum())} / {int((pay & m).sum())} / {int((harm & m).sum())}; {float((sv * m).mean()):.2f}")
+L2.append(f"- always: {len(res)} / {int(pay.sum())} / {int(harm.sum())}; {float(sv.mean()):.2f}")
+open(OUT / "T78B_RESULTS.md", "a").write("\n".join(L2) + "\n"); print("\n".join(L2))

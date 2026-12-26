@@ -110,3 +110,6 @@ Post hoc on saved T78 cells: gain concentrated in late onset (+5.96; without lat
 
 ## Iteration 45 (Opus round 16 = 7.2)
 Text: closed form "does slightly better", bound adds cap on every label-driven monitor with known law, cut sweep sentence, endpoint marked preregistered, VE5b-specific ranking wording, abstract ends with the screen gain (T78) and drops the 1.03-1.74 range, VE4 description cut for space.
+
+## Iteration 46 (Opus round 17 = 7.3)
+Fig 2 moved to supplement, Fig 3 enlarged, abstract wording on what is estimated, onset-only mismatch and post hoc labels in body, screen sentence in intro and conclusion, decision-rule counts in prose (table in supplement).

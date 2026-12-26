@@ -20,3 +20,9 @@ Cut sweep, plug-in minus blind (estimated prevalence):
 - cut 40: +1.11 [+0.33, +2.11]
 - cut 60: +0.01 [-1.30, +1.37]
 - cut 80: -0.18 [-0.76, +0.44]
+
+Counts at cut 20 (reserved / paying / harmful; mean saving):
+- blind_hat: 140 / 58 / 54; 8.43
+- plugin: 91 / 57 / 15; 10.69
+- simple: 85 / 58 / 11; 11.12
+- always: 256 / 62 / 139; 4.19
