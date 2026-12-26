@@ -122,3 +122,6 @@ Supplement support for pointers: T04 weak-null runs and shared-sign counterexamp
 
 ## Iteration 49 (Opus round 20 = 7.0)
 Abstract rewritten around the ceiling with fewer numbers; pilot described as reversal paths from the deployment law; unsupported burst pointer removed; variable-delay wording 'can fail'; VE3 named for T04.
+
+## Iteration 50 (Opus round 21 = 7.0)
+Abstract cut to the main numbers with the non-label-signal assumption and late-onset attribution; closed form presented as the bound's gross term with mean onset, spend term's role (199 vs 135 exclusions).
