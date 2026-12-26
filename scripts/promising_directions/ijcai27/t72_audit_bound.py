@@ -35,4 +35,10 @@ if __name__ == "__main__":
     M0 = np.array(M0)
     for p in (0.021, len(rev) / len(keys), 0.17):
         L.append(f"| {p:.4f} | {p * np.maximum(M - CS, 0).mean():.2f} | {p * np.maximum(M0 - CS, 0).mean():.2f} |")
+    Ma, Ma0, pos = [], [], 0
+    for k in keys:
+        z = np.load(P.R / f"{k[0]}.npz"); d = (z["l1"][k[1]][1000:2000].astype(int) - z["l0"][k[1]][1000:2000].astype(int))
+        s_ = np.append(np.cumsum(d[::-1])[::-1], 0.0); Ma.append(max(0.0, s_[D:].max())); Ma0.append(max(0.0, s_.max())); pos += int(d.sum() > 0)
+    Ma, Ma0 = np.array(Ma), np.array(Ma0)
+    L += ["", "T74 (all eligible episodes' realised paths, no envelope):", "", f"Episodes {len(keys)}; with positive net excess loss {pos}; mean (M - c_s)^+ at offset 24: {np.maximum(Ma - CS, 0).mean():.2f}; at offset 0: {np.maximum(Ma0 - CS, 0).mean():.2f}."]
     (HERE.parents[2] / "docs/promising_directions/ijcai27/T72_RESULTS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
