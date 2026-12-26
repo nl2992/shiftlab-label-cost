@@ -27,4 +27,12 @@ if __name__ == "__main__":
     for p in (0.021, pi, 0.17):
         for q0 in (0.27, 0.5):
             L.append(f"| {p:.3f} | {q0} | {bound(p, M, q0, 0.635):.2f} | {E.best_advantage(p, 730, q0, 0.635, alpha=0.05, rho=0.25, D=24, c_q=CQ, c_s=CS)[0]:.2f} |")
+    L += ["", "T73 (spend-free bound pi E[(M-c_s)^+], no q1 needed):", "", "| pi | window, offset 24 | offset 0 |", "|---|---|---|"]
+    M0 = []
+    for k in rev:
+        z = np.load(P.R / f"{k[0]}.npz"); d = (z["l1"][k[1]][1000:2000].astype(int) - z["l0"][k[1]][1000:2000].astype(int))
+        s_ = np.append(np.cumsum(d[::-1])[::-1], 0.0); M0.append(max(0.0, s_.max()))
+    M0 = np.array(M0)
+    for p in (0.021, len(rev) / len(keys), 0.17):
+        L.append(f"| {p:.4f} | {p * np.maximum(M - CS, 0).mean():.2f} | {p * np.maximum(M0 - CS, 0).mean():.2f} |")
     (HERE.parents[2] / "docs/promising_directions/ijcai27/T72_RESULTS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
