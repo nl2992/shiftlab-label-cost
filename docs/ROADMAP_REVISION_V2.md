@@ -104,3 +104,6 @@ Reviewer found T76 split mixed streams (beijing stations, insects variants). T77
 
 ## Iteration 43 (T78, Opus round 14 = 6.8)
 T78 preregistered replication, primary endpoint (plug-in minus blind with same estimated prevalence, cut 20) +2.27 [0.90, 3.71], positive with any family dropped; plug-in minus always +6.50; area 0.957 vs 0.854; mismatch removes the advantage (onset +0.10, joint -2.19). Text: Claim scope, audit interval, body T78 sentence, supplement T78 paragraph, neutral headings.
+
+## Iteration 44 (T78b post hoc, Opus round 15 = 7.0)
+Post hoc on saved T78 cells: gain concentrated in late onset (+5.96; without late +0.43), mean-onset closed form 11.12 vs plug-in 10.69 (area 0.961), cut sweep. Body claim reworded (timing information carries the ranking; bound adds validity and exclusion); abstract break-even sentence disambiguated; supplement labels fixed.
