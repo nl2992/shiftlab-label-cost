@@ -107,3 +107,6 @@ T78 preregistered replication, primary endpoint (plug-in minus blind with same e
 
 ## Iteration 44 (T78b post hoc, Opus round 15 = 7.0)
 Post hoc on saved T78 cells: gain concentrated in late onset (+5.96; without late +0.43), mean-onset closed form 11.12 vs plug-in 10.69 (area 0.961), cut sweep. Body claim reworded (timing information carries the ranking; bound adds validity and exclusion); abstract break-even sentence disambiguated; supplement labels fixed.
+
+## Iteration 45 (Opus round 16 = 7.2)
+Text: closed form "does slightly better", bound adds cap on every label-driven monitor with known law, cut sweep sentence, endpoint marked preregistered, VE5b-specific ranking wording, abstract ends with the screen gain (T78) and drops the 1.03-1.74 range, VE4 description cut for space.
