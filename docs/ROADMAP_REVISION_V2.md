@@ -116,3 +116,6 @@ Fig 2 moved to supplement, Fig 3 enlarged, abstract wording on what is estimated
 
 ## Iteration 47 (Opus round 18 = 7.4)
 Exclusion inequality printed in body, regime-map figure regenerated (larger text) at 0.85 column width, closed-form interval, input qualifiers in intro/conclusion, audit caption cleaned, C1-C4 detail moved to supplement.
+
+## Iteration 48 (Opus round 19 = 7.4)
+Supplement support for pointers: T04 weak-null runs and shared-sign counterexample, T26-A delay-24 table; unsupported pointers removed; 197/199 reconciled in Table 1 caption; replication heading.
