@@ -35,4 +35,11 @@ if __name__ == "__main__":
         L.append("")
         if "plus" in name:
             rt = sv[pay & (v > 0)] / v[pay & (v > 0)]; L.append(f"Saving divided by bound among payers: median {np.median(rt):.2f}, maximum {rt.max():.2f}.\n")
+    v = np.array(comp); on = np.array([r["cell"]["proc"] for r in res]); cs_ = np.array([r["cell"]["cs"] for r in res])
+    L.append("## Breakdown by onset (spend-free plus stable term)\n")
+    for o in ("immediate", "uniform", "late"):
+        ix = on == o; hi = ix & (v > 20)
+        L.append(f"- {o}: cells {int(ix.sum())}, area {R.auc(v[ix], pay[ix]):.3f}; above 20: cells {int(hi.sum())}, pays {int((pay & hi).sum())}, harmful {int((harm & hi).sum())}")
+    simple = np.array([r["cell"]["pi"] * (S.POOL[r["fam"]]["rho"] * (2 * (1 - r["cell"]["p1"]) - 1) * (S.T - S.D) - r["cell"]["cs"]) for r in res])
+    L.append(f"\nComparator without the bound's machinery, pi (rho (2 q1 - 1)(T - D) - c_s): area {R.auc(simple, pay):.3f}.")
     (OUT / "T75B_RESULTS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))

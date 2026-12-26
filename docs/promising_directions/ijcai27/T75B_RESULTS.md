@@ -26,3 +26,10 @@ Area 0.977; family bootstrap 5th percentile 0.951; intervals above 0; point savi
 
 Saving divided by bound among payers: median 0.46, maximum 0.93.
 
+## Breakdown by onset (spend-free plus stable term)
+
+- immediate: cells 43, area 0.958; above 20: cells 29, pays 19, harmful 5
+- uniform: cells 42, area 0.970; above 20: cells 23, pays 9, harmful 7
+- late: cells 43, area nan; above 20: cells 14, pays 0, harmful 13
+
+Comparator without the bound's machinery, pi (rho (2 q1 - 1)(T - D) - c_s): area 0.893.
