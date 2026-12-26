@@ -95,3 +95,6 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 - Iteration 38: ARIS round 12 (Opus) 7/10, 7.5 not reached. Added the pathwise bound for the semi-real test, onset breakdown, onset-blind comparator (0.893), wording fixes.
 - Iteration 39: notation cleanup (presentation only): path omega, onset law Q, budget terms A_1/A_2, remaining budget B_rem, log threshold ell (was kappa), per-step g_d and H_d in the bounded-bet proposition and the DP, likelihood ratio L_N. No result or claim changed.
 - Iteration 40: ARIS via Codex 6.5/10. Fixed: 198 of 250 cells above 20, support-supremum exclusion 197 (T71b, none paying), interval wording for cells 17 and 27, pre-onset rollback wording. Open (Codex): chronological pilot with coverage, preregistered corrected pathwise bound on untouched families, budget constraints in the screen, audit window from the matched promotion.
+
+## Iteration 41 (T76)
+Codex items 2, 3, 4: chronological pilot, frozen upper confidence bound, held-out test on later episodes, budget-restricted bound. Results in docs/promising_directions/ijcai27/T76_RESULTS.md: UCB area 0.931 (5th pct 0.878), blind comparator 0.865, no interval above; budget constraints never bind. Text: body semi-real paragraph, supplement "Held-out version (T76)"; A3 conditional-kernel wording and concavity wording fixed in the supplement proofs.
