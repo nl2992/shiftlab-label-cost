@@ -101,3 +101,6 @@ Codex items 2, 3, 4: chronological pilot, frozen upper confidence bound, held-ou
 
 ## Iteration 42 (T77, Opus round 13 = 6.5)
 Reviewer found T76 split mixed streams (beijing stations, insects variants). T77 (preregistered): within-stream chronological split, paired intervals, decision value at fixed cut 20, onset-mismatch pilot. Results: plug-in area 0.953, UCB 0.891, blind 0.909 (paired differences include 0), reserve-iff-bound>20 beats always by +3.96 (plug-in) / +2.75 (UCB), blind difference not significant; 9-11 intervals above the estimated bounds; mismatched pilot onset law 0.665. T76 text replaced. Abstract: scope of 45 of 49 stated (immediate onset, post hoc cut), q0 listed, audit conclusion rests on matched break-even; Ranking: exactness qualified.
+
+## Iteration 43 (T78, Opus round 14 = 6.8)
+T78 preregistered replication, primary endpoint (plug-in minus blind with same estimated prevalence, cut 20) +2.27 [0.90, 3.71], positive with any family dropped; plug-in minus always +6.50; area 0.957 vs 0.854; mismatch removes the advantage (onset +0.10, joint -2.19). Text: Claim scope, audit interval, body T78 sentence, supplement T78 paragraph, neutral headings.
