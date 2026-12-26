@@ -18,3 +18,7 @@ T73 (spend-free bound pi E[(M-c_s)^+], no q1 needed):
 | 0.0210 | 1.73 | 1.77 |
 | 0.0633 | 5.21 | 5.33 |
 | 0.1700 | 13.99 | 14.30 |
+
+T74 (all eligible episodes' realised paths, no envelope):
+
+Episodes 379; with positive net excess loss 50; mean (M - c_s)^+ at offset 24: 8.96; at offset 0: 9.10.
