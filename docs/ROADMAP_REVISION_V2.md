@@ -119,3 +119,6 @@ Exclusion inequality printed in body, regime-map figure regenerated (larger text
 
 ## Iteration 48 (Opus round 19 = 7.4)
 Supplement support for pointers: T04 weak-null runs and shared-sign counterexample, T26-A delay-24 table; unsupported pointers removed; 197/199 reconciled in Table 1 caption; replication heading.
+
+## Iteration 49 (Opus round 20 = 7.0)
+Abstract rewritten around the ceiling with fewer numbers; pilot described as reversal paths from the deployment law; unsupported burst pointer removed; variable-delay wording 'can fail'; VE3 named for T04.
