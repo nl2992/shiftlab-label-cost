@@ -98,3 +98,6 @@ Status key: [ ] open, [~] in progress, [x] done, [b] blocked (reason given).
 
 ## Iteration 41 (T76)
 Codex items 2, 3, 4: chronological pilot, frozen upper confidence bound, held-out test on later episodes, budget-restricted bound. Results in docs/promising_directions/ijcai27/T76_RESULTS.md: UCB area 0.931 (5th pct 0.878), blind comparator 0.865, no interval above; budget constraints never bind. Text: body semi-real paragraph, supplement "Held-out version (T76)"; A3 conditional-kernel wording and concavity wording fixed in the supplement proofs.
+
+## Iteration 42 (T77, Opus round 13 = 6.5)
+Reviewer found T76 split mixed streams (beijing stations, insects variants). T77 (preregistered): within-stream chronological split, paired intervals, decision value at fixed cut 20, onset-mismatch pilot. Results: plug-in area 0.953, UCB 0.891, blind 0.909 (paired differences include 0), reserve-iff-bound>20 beats always by +3.96 (plug-in) / +2.75 (UCB), blind difference not significant; 9-11 intervals above the estimated bounds; mismatched pilot onset law 0.665. T76 text replaced. Abstract: scope of 45 of 49 stated (immediate onset, post hoc cut), q0 listed, audit conclusion rests on matched break-even; Ranking: exactness qualified.
